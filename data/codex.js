@@ -68,19 +68,19 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "Volatile 324x TNT siege charge. Deals 28 wall HP damage in a 3.5-block radius and suppresses durability regen for 5 minutes (5-block radius). Prime with Fire Charge; defuse with Shears.",
       grid: [
-        "NETHERITE_INGOT", "double_compressed_tnt", "NETHERITE_INGOT",
-        "double_compressed_tnt", "NETHER_STAR", "double_compressed_tnt",
-        "NETHERITE_INGOT", "double_compressed_tnt", "NETHERITE_INGOT"
+        "GOLD_BLOCK", "double_compressed_tnt", "GOLD_BLOCK",
+        "double_compressed_tnt", "DIAMOND_BLOCK", "double_compressed_tnt",
+        "GOLD_BLOCK", "double_compressed_tnt", "GOLD_BLOCK"
       ],
       ingredients: {
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
         double_compressed_tnt: { label: "Double-Compressed TNT", custom: true, texture: "assets/textures/item/double_compressed_tnt.png" },
-        NETHER_STAR: { label: "Nether Star", custom: false }
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false }
       },
       rawMaterials: [
         { item: "TNT", count: 324 },
-        { item: "Netherite Ingot", count: 4 },
-        { item: "Nether Star", count: 1 }
+        { item: "Block of Gold", count: 4 },
+        { item: "Block of Diamond", count: 1 }
       ]
     },
     {
@@ -92,21 +92,21 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "Plant in Wilderness within 64 blocks of an online enemy claim. After a 2-minute alert warmup, grants 4.0x reinforced explosion damage and pauses wall regen for 30 minutes.",
       grid: [
-        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT",
+        "GOLD_BLOCK", "DIAMOND_BLOCK", "GOLD_BLOCK",
         "compressed_tnt", "WHITE_BANNER", "compressed_tnt",
         "OBSIDIAN", "OBSIDIAN", "OBSIDIAN"
       ],
       ingredients: {
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
-        NETHER_STAR: { label: "Nether Star", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
         compressed_tnt: { label: "Compressed TNT", custom: true, texture: "assets/textures/item/compressed_tnt.png" },
         WHITE_BANNER: { label: "White Banner", custom: false },
         OBSIDIAN: { label: "Obsidian", custom: false }
       },
       rawMaterials: [
         { item: "TNT", count: 18 },
-        { item: "Netherite Ingot", count: 2 },
-        { item: "Nether Star", count: 1 },
+        { item: "Block of Gold", count: 2 },
+        { item: "Block of Diamond", count: 1 },
         { item: "Obsidian", count: 3 },
         { item: "White Banner", count: 1 }
       ]
@@ -120,20 +120,20 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "Unbreakable stealth heist tool. Silently channels open online enemy doors (20s), chests (35s), or walls (60s). You take 2.25x Exposed damage while channeling; getting interrupted triggers a 5-minute Caught Red-Handed alert.",
       grid: [
-        "NETHERITE_BLOCK", "NETHER_STAR", "NETHERITE_BLOCK",
-        "ECHO_SHARD", "TRIPWIRE_HOOK", "ECHO_SHARD",
-        "NETHERITE_BLOCK", "NETHER_STAR", "NETHERITE_BLOCK"
+        "DIAMOND_BLOCK", "GOLD_BLOCK", "DIAMOND_BLOCK",
+        "AMETHYST_SHARD", "TRIPWIRE_HOOK", "AMETHYST_SHARD",
+        "DIAMOND_BLOCK", "GOLD_BLOCK", "DIAMOND_BLOCK"
       ],
       ingredients: {
-        NETHERITE_BLOCK: { label: "Block of Netherite", custom: false },
-        NETHER_STAR: { label: "Nether Star", custom: false },
-        ECHO_SHARD: { label: "Echo Shard", custom: false },
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
+        AMETHYST_SHARD: { label: "Amethyst Shard", custom: false },
         TRIPWIRE_HOOK: { label: "Tripwire Hook", custom: false }
       },
       rawMaterials: [
-        { item: "Block of Netherite", count: 4 },
-        { item: "Nether Star", count: 2 },
-        { item: "Echo Shard", count: 2 },
+        { item: "Block of Diamond", count: 4 },
+        { item: "Block of Gold", count: 2 },
+        { item: "Amethyst Shard", count: 2 },
         { item: "Tripwire Hook", count: 1 }
       ]
     },
@@ -146,23 +146,23 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "Silently melts a single online enemy wall block over 45 seconds with no explosion. Extinguishable with a Water Bucket. Cannot melt containers or Bedrock/Reinforced Deepslate.",
       grid: [
-        "BLAZE_ROD", "ECHO_SHARD", "MAGMA_CREAM",
-        "compressed_tnt", "NETHERITE_INGOT", "compressed_tnt",
-        "MAGMA_CREAM", "ECHO_SHARD", "BLAZE_ROD"
+        "REDSTONE_BLOCK", "GOLD_BLOCK", "FLINT_AND_STEEL",
+        "compressed_tnt", "DIAMOND_BLOCK", "compressed_tnt",
+        "FLINT_AND_STEEL", "GOLD_BLOCK", "REDSTONE_BLOCK"
       ],
       ingredients: {
-        BLAZE_ROD: { label: "Blaze Rod", custom: false },
-        ECHO_SHARD: { label: "Echo Shard", custom: false },
-        MAGMA_CREAM: { label: "Magma Cream", custom: false },
+        REDSTONE_BLOCK: { label: "Block of Redstone", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
+        FLINT_AND_STEEL: { label: "Flint and Steel", custom: false },
         compressed_tnt: { label: "Compressed TNT", custom: true, texture: "assets/textures/item/compressed_tnt.png" },
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false }
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false }
       },
       rawMaterials: [
         { item: "TNT", count: 18 },
-        { item: "Netherite Ingot", count: 1 },
-        { item: "Blaze Rod", count: 2 },
-        { item: "Echo Shard", count: 2 },
-        { item: "Magma Cream", count: 2 }
+        { item: "Block of Diamond", count: 1 },
+        { item: "Block of Redstone", count: 2 },
+        { item: "Block of Gold", count: 2 },
+        { item: "Flint and Steel", count: 2 }
       ]
     },
     {
@@ -174,21 +174,21 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "3-charge directional tracker with a 60-minute cooldown. Right-click for a fuzzy ping (~400b offset, +/-100b jitter) toward an online enemy claim. Consumed when empty.",
       grid: [
-        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT",
-        "ECHO_SHARD", "RECOVERY_COMPASS", "ECHO_SHARD",
-        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT"
+        "GOLD_BLOCK", "DIAMOND_BLOCK", "GOLD_BLOCK",
+        "AMETHYST_SHARD", "COMPASS", "AMETHYST_SHARD",
+        "GOLD_BLOCK", "DIAMOND_BLOCK", "GOLD_BLOCK"
       ],
       ingredients: {
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
-        NETHER_STAR: { label: "Nether Star", custom: false },
-        ECHO_SHARD: { label: "Echo Shard", custom: false },
-        RECOVERY_COMPASS: { label: "Recovery Compass", custom: false }
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
+        AMETHYST_SHARD: { label: "Amethyst Shard", custom: false },
+        COMPASS: { label: "Compass", custom: false }
       },
       rawMaterials: [
-        { item: "Netherite Ingot", count: 4 },
-        { item: "Nether Star", count: 2 },
-        { item: "Echo Shard", count: 2 },
-        { item: "Recovery Compass", count: 1 }
+        { item: "Block of Gold", count: 4 },
+        { item: "Block of Diamond", count: 2 },
+        { item: "Amethyst Shard", count: 2 },
+        { item: "Compass", count: 1 }
       ]
     },
     {
@@ -223,18 +223,18 @@ window.SLOP_CODEX = {
       description: "Perimeter alarm placed inside your own mature claim. Silently alerts online faction members when an enemy enters within 10 blocks (60s cooldown).",
       grid: [
         "OBSIDIAN", "AMETHYST_SHARD", "OBSIDIAN",
-        "AMETHYST_SHARD", "SCULK_SENSOR", "AMETHYST_SHARD",
+        "AMETHYST_SHARD", "REDSTONE_BLOCK", "AMETHYST_SHARD",
         "OBSIDIAN", "AMETHYST_SHARD", "OBSIDIAN"
       ],
       ingredients: {
         OBSIDIAN: { label: "Obsidian", custom: false },
         AMETHYST_SHARD: { label: "Amethyst Shard", custom: false },
-        SCULK_SENSOR: { label: "Sculk Sensor", custom: false }
+        REDSTONE_BLOCK: { label: "Block of Redstone", custom: false }
       },
       rawMaterials: [
         { item: "Obsidian", count: 4 },
         { item: "Amethyst Shard", count: 4 },
-        { item: "Sculk Sensor", count: 1 }
+        { item: "Block of Redstone", count: 1 }
       ]
     },
     {
@@ -273,19 +273,19 @@ window.SLOP_CODEX = {
       description: "Zero-spread long-range hitscan rifle. 5-round mag, 16.0 base dmg, 1.5x headshot, 100b range. Fires Spicy Pellets.",
       grid: [
         null, "SPYGLASS", null,
-        "IRON_INGOT", "NETHERITE_INGOT", "IRON_INGOT",
+        "IRON_INGOT", "DIAMOND_BLOCK", "IRON_INGOT",
         null, "REDSTONE", null
       ],
       ingredients: {
         SPYGLASS: { label: "Spyglass", custom: false },
         IRON_INGOT: { label: "Iron Ingot", custom: false },
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
         REDSTONE: { label: "Redstone Dust", custom: false }
       },
       rawMaterials: [
         { item: "Spyglass", count: 1 },
         { item: "Iron Ingot", count: 2 },
-        { item: "Netherite Ingot", count: 1 },
+        { item: "Block of Diamond", count: 1 },
         { item: "Redstone Dust", count: 1 }
       ]
     },
@@ -298,18 +298,18 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "Double-barrel 6-pellet close-quarters shotgun (21.6 max dmg up close, falloff past 7b). Fires Buckshot Slop.",
       grid: [
-        "NETHERITE_SCRAP", null, "NETHERITE_SCRAP",
+        "GOLD_BLOCK", null, "GOLD_BLOCK",
         "IRON_INGOT", "TNT", "IRON_INGOT",
         null, "COPPER_INGOT", null
       ],
       ingredients: {
-        NETHERITE_SCRAP: { label: "Netherite Scrap", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
         IRON_INGOT: { label: "Iron Ingot", custom: false },
         TNT: { label: "TNT", custom: false },
         COPPER_INGOT: { label: "Copper Ingot", custom: false }
       },
       rawMaterials: [
-        { item: "Netherite Scrap", count: 2 },
+        { item: "Block of Gold", count: 2 },
         { item: "Iron Ingot", count: 2 },
         { item: "TNT", count: 1 },
         { item: "Copper Ingot", count: 1 }
@@ -324,20 +324,20 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "2-round explosive launcher. 18.0 blast dmg, 3.2b radius, and deals 4 HP siege damage to reinforced walls. Fires Forbidden Potatoes.",
       grid: [
-        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT",
+        "DIAMOND_BLOCK", "GOLD_BLOCK", "DIAMOND_BLOCK",
         "IRON_INGOT", "compressed_tnt", "IRON_INGOT",
         null, "IRON_INGOT", null
       ],
       ingredients: {
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
-        NETHER_STAR: { label: "Nether Star", custom: false },
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
         IRON_INGOT: { label: "Iron Ingot", custom: false },
         compressed_tnt: { label: "Compressed TNT", custom: true, texture: "assets/textures/item/compressed_tnt.png" }
       },
       rawMaterials: [
         { item: "TNT", count: 9 },
-        { item: "Netherite Ingot", count: 2 },
-        { item: "Nether Star", count: 1 },
+        { item: "Block of Diamond", count: 2 },
+        { item: "Block of Gold", count: 1 },
         { item: "Iron Ingot", count: 3 }
       ]
     },
@@ -345,76 +345,74 @@ window.SLOP_CODEX = {
       id: "slop_bullets",
       name: "Spicy Pellets",
       category: "ammo",
-      yield: 16,
+      yield: 4,
       texture: "assets/textures/item/slop_bullets.png",
       pdcCustom: true,
-      description: "Standard ammunition for the Slop Glock 9000 and No-Scope 3600.",
+      description: "Standard ammunition for the Slop Glock 9000 and No-Scope 3600 (4 rounds per craft).",
       grid: [
-        null, "IRON_INGOT", null,
-        "GUNPOWDER", "COPPER_INGOT", "GUNPOWDER",
-        null, "IRON_INGOT", null
+        null, "IRON_BLOCK", null,
+        "TNT", "COPPER_BLOCK", "TNT",
+        null, "IRON_BLOCK", null
       ],
       ingredients: {
-        IRON_INGOT: { label: "Iron Ingot", custom: false },
-        GUNPOWDER: { label: "Gunpowder", custom: false },
-        COPPER_INGOT: { label: "Copper Ingot", custom: false }
+        IRON_BLOCK: { label: "Block of Iron", custom: false },
+        TNT: { label: "TNT", custom: false },
+        COPPER_BLOCK: { label: "Block of Copper", custom: false }
       },
       rawMaterials: [
-        { item: "Iron Ingot", count: 2 },
-        { item: "Gunpowder", count: 2 },
-        { item: "Copper Ingot", count: 1 }
+        { item: "Iron Ingot", count: 18 },
+        { item: "Copper Ingot", count: 9 },
+        { item: "TNT", count: 2 }
       ]
     },
     {
       id: "shotgun_shells",
       name: "Buckshot Slop",
       category: "ammo",
-      yield: 8,
+      yield: 2,
       texture: "assets/textures/item/shotgun_shells.png",
       pdcCustom: true,
-      description: "Spread shells for Grandpa's Blunderbuss.",
+      description: "Spread shells for Grandpa's Blunderbuss (2 shells per craft).",
       grid: [
         "PAPER", null, "PAPER",
-        "COPPER_INGOT", "GUNPOWDER", "COPPER_INGOT",
-        null, "IRON_NUGGET", null
+        "COPPER_BLOCK", "TNT", "COPPER_BLOCK",
+        null, "IRON_BLOCK", null
       ],
       ingredients: {
         PAPER: { label: "Paper", custom: false },
-        COPPER_INGOT: { label: "Copper Ingot", custom: false },
-        GUNPOWDER: { label: "Gunpowder", custom: false },
-        IRON_NUGGET: { label: "Iron Nugget", custom: false }
+        COPPER_BLOCK: { label: "Block of Copper", custom: false },
+        TNT: { label: "TNT", custom: false },
+        IRON_BLOCK: { label: "Block of Iron", custom: false }
       },
       rawMaterials: [
         { item: "Paper", count: 2 },
-        { item: "Copper Ingot", count: 2 },
-        { item: "Gunpowder", count: 1 },
-        { item: "Iron Nugget", count: 1 }
+        { item: "Copper Ingot", count: 18 },
+        { item: "Iron Ingot", count: 9 },
+        { item: "TNT", count: 1 }
       ]
     },
     {
       id: "launcher_shells",
       name: "Forbidden Potatoes",
       category: "ammo",
-      yield: 4,
+      yield: 1,
       texture: "assets/textures/item/launcher_shells.png",
       pdcCustom: true,
-      description: "Explosive ordnance for The Tater Cannon and The Slop Obliterator.",
+      description: "Explosive ordnance for The Tater Cannon and The Slop Obliterator (1 shell per craft).",
       grid: [
-        null, "GUNPOWDER", null,
-        "IRON_INGOT", "TNT", "IRON_INGOT",
-        null, "BLAZE_POWDER", null
+        null, "TNT", null,
+        "IRON_BLOCK", "TNT", "IRON_BLOCK",
+        null, "REDSTONE_BLOCK", null
       ],
       ingredients: {
-        GUNPOWDER: { label: "Gunpowder", custom: false },
-        IRON_INGOT: { label: "Iron Ingot", custom: false },
         TNT: { label: "TNT", custom: false },
-        BLAZE_POWDER: { label: "Blaze Powder", custom: false }
+        IRON_BLOCK: { label: "Block of Iron", custom: false },
+        REDSTONE_BLOCK: { label: "Block of Redstone", custom: false }
       },
       rawMaterials: [
-        { item: "Gunpowder", count: 1 },
-        { item: "Iron Ingot", count: 2 },
-        { item: "TNT", count: 1 },
-        { item: "Blaze Powder", count: 1 }
+        { item: "Iron Ingot", count: 18 },
+        { item: "TNT", count: 2 },
+        { item: "Redstone Dust", count: 9 }
       ]
     },
     {
@@ -473,21 +471,21 @@ window.SLOP_CODEX = {
       grid: [
         "IRON_BLOCK", "GLASS", "IRON_BLOCK",
         "REDSTONE_BLOCK", "FURNACE", "REDSTONE_BLOCK",
-        "IRON_BLOCK", "NETHERITE_INGOT", "IRON_BLOCK"
+        "IRON_BLOCK", "GOLD_BLOCK", "IRON_BLOCK"
       ],
       ingredients: {
         IRON_BLOCK: { label: "Block of Iron", custom: false },
         GLASS: { label: "Glass", custom: false },
         REDSTONE_BLOCK: { label: "Block of Redstone", custom: false },
         FURNACE: { label: "Furnace", custom: false },
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false }
+        GOLD_BLOCK: { label: "Block of Gold", custom: false }
       },
       rawMaterials: [
         { item: "Block of Iron", count: 4 },
         { item: "Block of Redstone", count: 2 },
         { item: "Glass", count: 1 },
         { item: "Furnace", count: 1 },
-        { item: "Netherite Ingot", count: 1 }
+        { item: "Block of Gold", count: 1 }
       ]
     },
     {
@@ -500,21 +498,21 @@ window.SLOP_CODEX = {
       description: "3D-steerable bush plane (100 HP, 120 fuel, 19.0 b/s cruise, safe unpowered glide). Look up/down to climb & descend.",
       grid: [
         "IRON_BLOCK", "GLASS", "IRON_BLOCK",
-        "DIAMOND_BLOCK", "NETHER_STAR", "DIAMOND_BLOCK",
+        "DIAMOND_BLOCK", "GOLD_BLOCK", "DIAMOND_BLOCK",
         "IRON_BLOCK", "REDSTONE_BLOCK", "IRON_BLOCK"
       ],
       ingredients: {
         IRON_BLOCK: { label: "Block of Iron", custom: false },
         GLASS: { label: "Glass", custom: false },
         DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
-        NETHER_STAR: { label: "Nether Star", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
         REDSTONE_BLOCK: { label: "Block of Redstone", custom: false }
       },
       rawMaterials: [
         { item: "Block of Iron", count: 4 },
         { item: "Block of Diamond", count: 2 },
         { item: "Glass", count: 1 },
-        { item: "Nether Star", count: 1 },
+        { item: "Block of Gold", count: 1 },
         { item: "Block of Redstone", count: 1 }
       ]
     },
@@ -527,19 +525,19 @@ window.SLOP_CODEX = {
       pdcCustom: true,
       description: "5-star prehistoric delicacy used to tame Velociraptor (3 feeds), Ankylosaurus (4 feeds), and Pterodactyl (3 feeds).",
       grid: [
-        "NETHERITE_INGOT", "COOKED_BEEF", "NETHERITE_INGOT",
-        "COOKED_BEEF", "ENCHANTED_GOLDEN_APPLE", "COOKED_BEEF",
-        "NETHERITE_INGOT", "COOKED_BEEF", "NETHERITE_INGOT"
+        "GOLD_BLOCK", "COOKED_BEEF", "GOLD_BLOCK",
+        "COOKED_BEEF", "GOLDEN_APPLE", "COOKED_BEEF",
+        "GOLD_BLOCK", "COOKED_BEEF", "GOLD_BLOCK"
       ],
       ingredients: {
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        GOLD_BLOCK: { label: "Block of Gold", custom: false },
         COOKED_BEEF: { label: "Steak", custom: false },
-        ENCHANTED_GOLDEN_APPLE: { label: "Enchanted Golden Apple", custom: false }
+        GOLDEN_APPLE: { label: "Golden Apple", custom: false }
       },
       rawMaterials: [
-        { item: "Netherite Ingot", count: 4 },
+        { item: "Block of Gold", count: 4 },
         { item: "Steak", count: 4 },
-        { item: "Enchanted Golden Apple", count: 1 }
+        { item: "Golden Apple", count: 1 }
       ]
     },
     {
@@ -549,23 +547,23 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/apex_trex_feast.png",
       pdcCustom: true,
-      description: "Includes a Nether Star toy inside. Required to tame Chonkzilla (Apex T-Rex, 3 feasts).",
+      description: "Includes a solid Gold Block toy inside. Required to tame Chonkzilla (Apex T-Rex, 3 feasts).",
       grid: [
-        "NETHERITE_INGOT", "ENCHANTED_GOLDEN_APPLE", "NETHERITE_INGOT",
-        "GOLDEN_CARROT", "NETHER_STAR", "GOLDEN_CARROT",
-        "NETHERITE_INGOT", "ENCHANTED_GOLDEN_APPLE", "NETHERITE_INGOT"
+        "DIAMOND_BLOCK", "GOLDEN_APPLE", "DIAMOND_BLOCK",
+        "GOLDEN_CARROT", "GOLD_BLOCK", "GOLDEN_CARROT",
+        "DIAMOND_BLOCK", "GOLDEN_APPLE", "DIAMOND_BLOCK"
       ],
       ingredients: {
-        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
-        ENCHANTED_GOLDEN_APPLE: { label: "Enchanted Golden Apple", custom: false },
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
+        GOLDEN_APPLE: { label: "Golden Apple", custom: false },
         GOLDEN_CARROT: { label: "Golden Carrot", custom: false },
-        NETHER_STAR: { label: "Nether Star", custom: false }
+        GOLD_BLOCK: { label: "Block of Gold", custom: false }
       },
       rawMaterials: [
-        { item: "Netherite Ingot", count: 4 },
-        { item: "Enchanted Golden Apple", count: 2 },
+        { item: "Block of Diamond", count: 4 },
+        { item: "Golden Apple", count: 2 },
         { item: "Golden Carrot", count: 2 },
-        { item: "Nether Star", count: 1 }
+        { item: "Block of Gold", count: 1 }
       ]
     }
   ],
@@ -1051,7 +1049,7 @@ window.SLOP_CODEX = {
         regenSuppressionSeconds: 300,
         waterBlocks: true,
         defusableWithShears: true,
-        riskPenalty: "324 TNT + 4 Netherite + 1 Nether Star per block. 8s fuse can be defused with Shears (drops intact). Blocked by water.",
+        riskPenalty: "324 TNT + 4 Gold Blocks + 1 Diamond Block per block. 8s fuse can be defused with Shears (drops intact). Blocked by water.",
         bestFor: "Chunking through high-HP Obsidian walls and locking down wall regeneration for 5 minutes."
       }
     ]

@@ -1,7 +1,8 @@
 /* ==========================================================================
    SlopFactions Friends Guide — Interactive Logic (Zero External Dependencies)
-   Handles: 3x3 Crafting Workbench, Tooltips, Command Search/Filter,
-            Click-to-Copy, Mobile Nav, and Active Section Highlighting.
+   Handles: 3x3 Crafting Workbench (Siege, Guns & Ammo, Dino Taming),
+            Tooltips, Command Search/Filter, Click-to-Copy, Mobile Nav,
+            and Active Section Highlighting.
    ========================================================================== */
 
 (function () {
@@ -13,7 +14,7 @@
   const ITEMS = {
     tnt: {
       name: "TNT",
-      desc: "Standard Minecraft TNT block. Base ingredient for the 3-tier Breach TNT chain.",
+      desc: "Standard Minecraft TNT block. Base ingredient for Breach TNT, Grandpa's Blunderbuss, and Forbidden Potatoes.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
         <rect x="4" y="4" width="24" height="24" rx="2" fill="#c93b34" stroke="#7c1d19" stroke-width="1.5"/>
         <rect x="4" y="12" width="24" height="8" fill="#eceff4"/>
@@ -24,7 +25,7 @@
     compressed_tnt: {
       name: "Compressed TNT",
       tier: "T1",
-      desc: "Tier 1 crafting component (9x TNT). Cannot be placed or dispensed; also drops from Tank Mobs & Slop Drops.",
+      desc: "Tier 1 crafting component (9x TNT). Cannot be placed or dispensed; also used in The Tater Cannon and drops from Tank Mobs & Slop Drops.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
         <rect x="3" y="3" width="26" height="26" rx="3" fill="#b8322c" stroke="#d98a42" stroke-width="2"/>
         <rect x="4" y="11.5" width="24" height="9" fill="#f3e5d0"/>
@@ -57,11 +58,19 @@
     },
     netherite_ingot: {
       name: "Netherite Ingot",
-      desc: "Ancient alloy ingot used to craft Breach TNT and Scout Compasses.",
+      desc: "Ancient alloy ingot used in Breach TNT, Scout Compass, high-tier guns, and dino taming delicacies.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M6 19l6-9h12l2 5-6 9H8l-2-5Z" fill="#47424a" stroke="#857b8c" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M12 10h12l-5 7H7l5-7Z" fill="#635c68"/>
         <path d="M10 13h8" stroke="#a69aad" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>`
+    },
+    netherite_scrap: {
+      name: "Netherite Scrap",
+      desc: "Smelted Ancient Debris (also guaranteed from Slop Titan & Nether Colossus). Used in Grandpa's Blunderbuss.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 18l5-8 9-2 6 6-4 10-11 2-5-8Z" fill="#5b433a" stroke="#9a7263" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M11 13l7-1 3 5-6 4-4-8Z" fill="#7c5b4f"/>
       </svg>`
     },
     nether_star: {
@@ -160,14 +169,198 @@
         <circle cx="16" cy="16" r="3" fill="#38bdf8"/>
         <path d="M16 6v2M16 24v2M6 16h2M24 16h2" stroke="#f2be66" stroke-width="1.8" stroke-linecap="round"/>
       </svg>`
+    },
+    iron_ingot: {
+      name: "Iron Ingot",
+      desc: "Core metal used to forge firearm barrels and ammunition casings.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 19l6-9h12l2 5-6 9H8l-2-5Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M12 10h12l-5 7H7l5-7Z" fill="#f1f5f9"/>
+      </svg>`
+    },
+    copper_ingot: {
+      name: "Copper Ingot",
+      desc: "Conductive alloy used in gun receivers and bullet/shell casings.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 19l6-9h12l2 5-6 9H8l-2-5Z" fill="#c86d3b" stroke="#7c3e1d" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M12 10h12l-5 7H7l5-7Z" fill="#e6915c"/>
+      </svg>`
+    },
+    gunpowder: {
+      name: "Gunpowder",
+      desc: "Propellant charge required for custom firearms and all three ammo types.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 22l5-10 4-3 5 4 4 9H7Z" fill="#475569" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="14" cy="17" r="1.5" fill="#cbd5e1"/>
+        <circle cx="19" cy="19" r="1.5" fill="#94a3b8"/>
+        <circle cx="16" cy="13" r="1.2" fill="#e2e8f0"/>
+      </svg>`
+    },
+    flint_and_steel: {
+      name: "Flint and Steel",
+      desc: "Ignition striker for crafting the Slop Glock 9000.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M10 10c4-4 10-3 12 1s1 9-3 11" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+        <path d="M8 20l6-6 4 4-6 6H8v-4Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+        <circle cx="21" cy="12" r="2.2" fill="#f2be66"/>
+      </svg>`
+    },
+    spyglass: {
+      name: "Spyglass",
+      desc: "Long-range optic mounted on the No-Scope 3600 Marksman Rifle.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 22l14-14 4 4-14 14-4-4Z" fill="#c86d3b" stroke="#f2be66" stroke-width="1.5"/>
+        <circle cx="22.5" cy="9.5" r="3.2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.3"/>
+      </svg>`
+    },
+    redstone: {
+      name: "Redstone Dust",
+      desc: "Precision trigger component for the No-Scope 3600.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 22l5-9 4-4 5 5 4 8H7Z" fill="#dc2626" stroke="#f87171" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="15" cy="16" r="1.8" fill="#fca5a5"/>
+        <circle cx="19" cy="19" r="1.4" fill="#fee2e2"/>
+      </svg>`
+    },
+    paper: {
+      name: "Paper",
+      desc: "Shell wadding used to craft Buckshot Slop.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M8 6h12l4 4v16H8V6Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
+        <path d="M12 13h8M12 17h8M12 21h5" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>`
+    },
+    iron_nugget: {
+      name: "Iron Nugget",
+      desc: "Pellet shot packed into Buckshot Slop shells.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M11 11l7-3 5 6-3 9-8 1-4-7 3-6Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>`
+    },
+    blaze_powder: {
+      name: "Blaze Powder",
+      desc: "High-heat booster for Forbidden Potatoes explosive shells.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 5c4 5 8 8 8 14a8 8 0 1 1-16 0c0-5 4-9 8-14Z" fill="#f97316" stroke="#fde047" stroke-width="1.6"/>
+        <circle cx="16" cy="19" r="3.2" fill="#fef08a"/>
+      </svg>`
+    },
+    cooked_beef: {
+      name: "Cooked Beef (Steak)",
+      desc: "Prime base protein for Michelin-Star Slop.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="16" cy="16" rx="11" ry="8" fill="#7c3f2c" stroke="#d98a42" stroke-width="1.6"/>
+        <path d="M10 14c3-2 9-2 12 0M11 18c3 1.5 7 1.5 10 0" stroke="#e2a684" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>`
+    },
+    enchanted_golden_apple: {
+      name: "Enchanted Golden Apple",
+      desc: "Ultra-rare luxury ingredient for both dino taming delicacies (also drops from Tank Mobs & Slop Drops).",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="18" r="9.5" fill="#f2be66" stroke="#c084fc" stroke-width="2"/>
+        <path d="M16 8c0-2 2-4 4-4" stroke="#86efac" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="13" cy="15" r="2.2" fill="#fef08a"/>
+      </svg>`
+    },
+    golden_carrot: {
+      name: "Golden Carrot",
+      desc: "Gilded side dish inside The $10,000 Happy Meal.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M8 24l11-14 4 4-14 11-1-1Z" fill="#f2be66" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M20 9l4-4M22 11l5-1M19 8l1-5" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`
+    },
+    slop_pistol: {
+      name: "Slop Glock 9000",
+      desc: "Sidearm (10-round mag, Spicy Pellets). 9.0 dmg (1.25x headshot), 45b hitscan, 0.35s fire delay.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 10h19v5H14l-2 9H7l2-9H6v-5Z" fill="#e2e8f0" stroke="#f2be66" stroke-width="1.7" stroke-linejoin="round"/>
+        <rect x="9" y="11.5" width="12" height="2" fill="#64748b"/>
+      </svg>`
+    },
+    marksman_rifle: {
+      name: "No-Scope 3600",
+      desc: "Marksman Rifle (5-round mag, Spicy Pellets). 16.0 dmg (1.5x headshot), 100b zero-spread hitscan.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M3 16h26v3H16l-3 5H9l2-5H3v-3Z" fill="#1e293b" stroke="#38bdf8" stroke-width="1.7" stroke-linejoin="round"/>
+        <rect x="11" y="10" width="9" height="4" rx="1.5" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.2"/>
+      </svg>`
+    },
+    boomstick_shotgun: {
+      name: "Grandpa's Blunderbuss",
+      desc: "Double-barrel Shotgun (2-round mag, Buckshot Slop). 6 pellets x 3.6 dmg = 21.6 close-range.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 17l7-3h16v4H13l-5 5-4-6Z" fill="#b45309" stroke="#f2be66" stroke-width="1.7" stroke-linejoin="round"/>
+        <rect x="12" y="12.5" width="15" height="3.5" fill="#94a3b8"/>
+      </svg>`
+    },
+    grenade_launcher: {
+      name: "The Tater Cannon",
+      desc: "Explosive Launcher (2-round mag, Forbidden Potatoes). 18.0 dmg, 3.2b blast, 4 HP wall damage!",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="5" y="11" width="22" height="7" rx="2" fill="#3f1d2e" stroke="#f87171" stroke-width="1.8"/>
+        <circle cx="15" cy="14.5" r="2.8" fill="#f2be66"/>
+        <path d="M9 18v7h4v-7" fill="#475569" stroke="#94a3b8" stroke-width="1.4"/>
+      </svg>`
+    },
+    slop_bullets: {
+      name: "Spicy Pellets",
+      desc: "Yields 16x. Standard ammo for Slop Glock 9000 and No-Scope 3600.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="8" y="12" width="5" height="12" rx="2" fill="#d98a42" stroke="#f2be66" stroke-width="1.4"/>
+        <rect x="14" y="8" width="5" height="16" rx="2" fill="#cbd5e1" stroke="#f2be66" stroke-width="1.4"/>
+        <rect x="20" y="12" width="5" height="12" rx="2" fill="#d98a42" stroke="#f2be66" stroke-width="1.4"/>
+      </svg>`
+    },
+    shotgun_shells: {
+      name: "Buckshot Slop",
+      desc: "Yields 8x. Heavy shotgun shells for Grandpa's Blunderbuss.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="8" y="9" width="7" height="15" rx="1.5" fill="#dc2626" stroke="#f87171" stroke-width="1.4"/>
+        <rect x="8" y="20" width="7" height="4" fill="#f2be66"/>
+        <rect x="17" y="9" width="7" height="15" rx="1.5" fill="#dc2626" stroke="#f87171" stroke-width="1.4"/>
+        <rect x="17" y="20" width="7" height="4" fill="#f2be66"/>
+      </svg>`
+    },
+    launcher_shells: {
+      name: "Forbidden Potatoes",
+      desc: "Yields 4x. Explosive rounds for The Tater Cannon and The Slop Obliterator.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="17" r="9" fill="#7c2d12" stroke="#f87171" stroke-width="2"/>
+        <path d="M16 8l2-4M13 14h6M16 11v6" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`
+    },
+    prime_dino_bait: {
+      name: "Michelin-Star Slop",
+      desc: "5-star prehistoric delicacy. Tames Turbo Chicken (3x), Angry Roomba (4x), and Sky Rat (3x).",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="16" cy="18" rx="11" ry="7.5" fill="#6b21a8" stroke="#e879f9" stroke-width="1.8"/>
+        <ellipse cx="16" cy="16" rx="7.5" ry="4.5" fill="#9a3412" stroke="#f2be66" stroke-width="1.4"/>
+        <path d="M16 6l1.5 3.5L21 11l-3.5 1.5L16 16l-1.5-3.5L11 11l3.5-1.5L16 6Z" fill="#fde047"/>
+      </svg>`
+    },
+    apex_trex_feast: {
+      name: "The $10,000 Happy Meal",
+      desc: "Includes a Nether Star toy inside. Feed 3x to tame Chonkzilla (2.2x Apex T-Rex).",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="6" y="11" width="20" height="15" rx="3" fill="#b91c1c" stroke="#f2be66" stroke-width="2"/>
+        <path d="M11 11c0-4 10-4 10 0" fill="none" stroke="#f2be66" stroke-width="2.2"/>
+        <path d="M16 14l1.6 3.4 3.4 1.6-3.4 1.6L16 24l-1.6-3.4L11 19l3.4-1.6L16 14Z" fill="#fef08a"/>
+      </svg>`
     }
   };
 
   /* ------------------------------------------------------------------------
-     Custom Recipes Dataset (Exact values from config.yml & CustomItemService)
+     Custom Recipes Dataset (Exact values from config.yml, guns.yml, dinos.yml)
      ------------------------------------------------------------------------ */
   const RECIPES = {
+    // --- SIEGE & UTILITY ---
     "compressed-tnt": {
+      category: "siege",
+      tabKicker: "Tier 1",
+      tabKickerClass: "",
+      tabTitle: "Compressed TNT",
+      tabSub: "9 TNT",
       title: "Compressed TNT",
       tagText: "Tier 1 • Breach Chain",
       tagClass: "kicker-copper",
@@ -177,7 +370,7 @@
         "tnt", "tnt", "tnt"
       ],
       output: { item: "compressed_tnt", count: 1 },
-      summary: "Step 1 of the 3-tier Breach TNT crafting chain. Compresses 9 regular TNT into 1 crafting component (also drops directly from Tank Mobs and Slop Drops).",
+      summary: "Step 1 of the 3-tier Breach TNT chain (and also used to craft The Tater Cannon). Compresses 9 regular TNT into 1 crafting component.",
       stats: [
         { label: "TNT Value", value: "9 TNT" },
         { label: "Can Place?", value: "No (crafting only)" },
@@ -190,12 +383,17 @@
       howtoHeading: "How to Use It",
       howto: [
         "Fill all 9 slots of a Crafting Table with regular <strong>TNT</strong> to make 1x Compressed TNT.",
-        "Do not try to place or dispense it—it is strictly an intermediate crafting item.",
+        "Do not try to place or dispense it—it is strictly a crafting component.",
         "Want to skip gunpowder farming? Hunt <strong>Tank Mobs</strong> (25%–35% drop) or contest <strong>Slop Drops</strong> (45% drop) for ready-made Compressed TNT.",
-        "Save up <strong>9x Compressed TNT</strong> to craft Tier 2 Double-Compressed TNT."
+        "Use 1x inside <strong>The Tater Cannon</strong>, or save up <strong>9x</strong> to craft Double-Compressed TNT."
       ]
     },
     "double-compressed-tnt": {
+      category: "siege",
+      tabKicker: "Tier 2",
+      tabKickerClass: "",
+      tabTitle: "Double-Compressed",
+      tabSub: "81 TNT",
       title: "Double-Compressed TNT",
       tagText: "Tier 2 • Breach Chain",
       tagClass: "kicker-copper",
@@ -224,6 +422,11 @@
       ]
     },
     "breach-tnt": {
+      category: "siege",
+      tabKicker: "Tier 3 Siege",
+      tabKickerClass: "kicker-crimson",
+      tabTitle: "Breach TNT",
+      tabSub: "324 TNT total",
       title: "Breach TNT",
       tagText: "Tier 3 • Volatile Siege",
       tagClass: "kicker-crimson",
@@ -255,6 +458,11 @@
       ]
     },
     "scout-compass": {
+      category: "siege",
+      tabKicker: "Recon",
+      tabKickerClass: "kicker-purple",
+      tabTitle: "Scout Compass",
+      tabSub: "3 charges • 60m CD",
       title: "Scout Compass",
       tagText: "Intel & Tracking",
       tagClass: "kicker-purple",
@@ -286,6 +494,11 @@
       ]
     },
     "elevator-block": {
+      category: "siege",
+      tabKicker: "Mobility",
+      tabKickerClass: "kicker-green",
+      tabTitle: "Elevator Block",
+      tabSub: "Yields 2x",
       title: "Elevator Block",
       tagText: "Base Mobility",
       tagClass: "kicker-green",
@@ -315,6 +528,11 @@
       ]
     },
     "stealth-watchstone": {
+      category: "siege",
+      tabKicker: "Defense",
+      tabKickerClass: "kicker-aqua",
+      tabTitle: "Watchstone",
+      tabSub: "10b silent alarm",
       title: "Stealth Watchstone",
       tagText: "Perimeter Defense",
       tagClass: "kicker-aqua",
@@ -343,6 +561,316 @@
         "Whenever a non-member/non-ally walks within <strong>10 blocks</strong>, all online faction members get a quiet chat alert with exact coordinates.",
         "Immediately run <code>/f home</code>, grab <strong>Shears</strong>, and defend inside your Core chunk!"
       ]
+    },
+
+    // --- GUNS & AMMO ---
+    "slop-glock-9000": {
+      category: "guns",
+      tabKicker: "Sidearm",
+      tabKickerClass: "",
+      tabTitle: "Slop Glock 9000",
+      tabSub: "9 dmg • 10 mag",
+      title: "Slop Glock 9000",
+      tagText: "Custom Firearm • Sidearm",
+      tagClass: "kicker-copper",
+      grid: [
+        "iron_ingot", "iron_ingot", "flint_and_steel",
+        null, "copper_ingot", null,
+        null, "gunpowder", null
+      ],
+      output: { item: "slop_pistol", count: 1 },
+      summary: "Fast, reliable everyday sidearm firing Spicy Pellets with crisp hitscan accuracy out to 45 blocks.",
+      stats: [
+        { label: "Damage", value: "9.0 (1.25x Headshot)" },
+        { label: "Ammo & Mag", value: "Spicy Pellets (10)" },
+        { label: "Fire / Reload", value: "0.35s / 1.6s" },
+        { label: "Range", value: "45b Hitscan" }
+      ],
+      materials: [
+        "2x Iron Ingot",
+        "1x Flint and Steel",
+        "1x Copper Ingot",
+        "1x Gunpowder"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Keep <strong>Spicy Pellets</strong> in your inventory and <strong>right-click</strong> to fire.",
+        "Aim for the head to trigger the <strong>1.25&times; headshot multiplier</strong>.",
+        "Disabled inside SafeZone and never hurts faction members or allies."
+      ]
+    },
+    "no-scope-3600": {
+      category: "guns",
+      tabKicker: "Sniper",
+      tabKickerClass: "kicker-aqua",
+      tabTitle: "No-Scope 3600",
+      tabSub: "16 dmg • 100b",
+      title: "No-Scope 3600",
+      tagText: "Custom Firearm • Marksman",
+      tagClass: "kicker-aqua",
+      grid: [
+        null, "spyglass", null,
+        "iron_ingot", "netherite_ingot", "iron_ingot",
+        null, "redstone", null
+      ],
+      output: { item: "marksman_rifle", count: 1 },
+      summary: "Zero-spread 100-block hitscan marksman rifle built for punishing long-range headshots.",
+      stats: [
+        { label: "Damage", value: "16.0 (1.5x Headshot)" },
+        { label: "Ammo & Mag", value: "Spicy Pellets (5)" },
+        { label: "Fire / Reload", value: "1.25s / 2.6s" },
+        { label: "Range / Spread", value: "100b / 0.0 (Pinpoint)" }
+      ],
+      materials: [
+        "1x Spyglass",
+        "2x Iron Ingot",
+        "1x Netherite Ingot",
+        "1x Redstone Dust"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Load with <strong>Spicy Pellets</strong> and line up long-distance shots out to <strong>100 blocks</strong>.",
+        "Land headshots for a massive <strong>1.5&times; damage boost</strong> (24.0 raw dmg).",
+        "Pairs well with an elevated perch or Sky Rat mount during Wilderness fights."
+      ]
+    },
+    "grandpas-blunderbuss": {
+      category: "guns",
+      tabKicker: "Shotgun",
+      tabKickerClass: "",
+      tabTitle: "Blunderbuss",
+      tabSub: "6 pellets • 2 mag",
+      title: "Grandpa's Blunderbuss",
+      tagText: "Custom Firearm • Shotgun",
+      tagClass: "kicker-copper",
+      grid: [
+        "netherite_scrap", null, "netherite_scrap",
+        "iron_ingot", "tnt", "iron_ingot",
+        null, "copper_ingot", null
+      ],
+      output: { item: "boomstick_shotgun", count: 1 },
+      summary: "Devastating close-quarters double-barrel shotgun firing 6 Buckshot Slop pellets per pull.",
+      stats: [
+        { label: "Damage", value: "3.6 x 6 Pellets (21.6 max)" },
+        { label: "Ammo & Mag", value: "Buckshot Slop (2)" },
+        { label: "Fire / Reload", value: "1.15s / 2.2s" },
+        { label: "Range / Falloff", value: "20b (falloff > 7b to 40%)" }
+      ],
+      materials: [
+        "2x Netherite Scrap",
+        "2x Iron Ingot",
+        "1x TNT",
+        "1x Copper Ingot"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Stock up on <strong>Buckshot Slop</strong> shells and fight within <strong>7 blocks</strong> for full pellet damage.",
+        "Great for hallway base defense and ambush bursts—just mind the 2-shell reload rhythm."
+      ]
+    },
+    "tater-cannon": {
+      category: "guns",
+      tabKicker: "Siege Gun",
+      tabKickerClass: "kicker-crimson",
+      tabTitle: "The Tater Cannon",
+      tabSub: "4 HP wall dmg",
+      title: "The Tater Cannon",
+      tagText: "Custom Firearm • Siege Launcher",
+      tagClass: "kicker-crimson",
+      grid: [
+        "netherite_ingot", "nether_star", "netherite_ingot",
+        "iron_ingot", "compressed_tnt", "iron_ingot",
+        null, "iron_ingot", null
+      ],
+      output: { item: "grenade_launcher", count: 1 },
+      summary: "Lobbed explosive launcher firing Forbidden Potatoes—deals 18.0 blast damage plus 4 HP wall damage to raidable claims.",
+      stats: [
+        { label: "Damage / Blast", value: "18.0 dmg / 3.2b radius" },
+        { label: "Wall Damage", value: "4 HP per dry hit" },
+        { label: "Ammo & Mag", value: "Forbidden Potatoes (2)" },
+        { label: "Fire / Reload", value: "1.0s / 3.8s" }
+      ],
+      materials: [
+        "2x Netherite Ingot",
+        "1x Nether Star",
+        "3x Iron Ingot",
+        "1x Compressed TNT"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Craft <strong>Forbidden Potatoes</strong> ammo and arc shots up to <strong>45 blocks</strong>.",
+        "Follows all raid rules: deals <strong>4 HP wall damage</strong> only against raidable (online / 20m grace) claims and respects water protection.",
+        "Awesome for finishing off weakened walls or keeping wall regen paused between cannon shots!"
+      ]
+    },
+    "spicy-pellets": {
+      category: "guns",
+      tabKicker: "Ammo • 16x",
+      tabKickerClass: "kicker-green",
+      tabTitle: "Spicy Pellets",
+      tabSub: "Glock & No-Scope",
+      title: "Spicy Pellets",
+      tagText: "Ammunition • Yields 16x",
+      tagClass: "kicker-green",
+      grid: [
+        null, "iron_ingot", null,
+        "gunpowder", "copper_ingot", "gunpowder",
+        null, "iron_ingot", null
+      ],
+      output: { item: "slop_bullets", count: 16 },
+      summary: "Standard bullet ammunition used by both the Slop Glock 9000 and the No-Scope 3600.",
+      stats: [
+        { label: "Craft Yield", value: "16x Spicy Pellets" },
+        { label: "Max Stack", value: "64" },
+        { label: "Used By", value: "Slop Glock 9000, No-Scope 3600" },
+        { label: "Base Cost", value: "2 Iron, 2 Gunpowder, 1 Copper" }
+      ],
+      materials: [
+        "2x Iron Ingot",
+        "2x Gunpowder",
+        "1x Copper Ingot"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Keep Spicy Pellets anywhere in your inventory—your gun pulls from them automatically when reloading."
+      ]
+    },
+    "buckshot-slop": {
+      category: "guns",
+      tabKicker: "Ammo • 8x",
+      tabKickerClass: "kicker-green",
+      tabTitle: "Buckshot Slop",
+      tabSub: "Blunderbuss",
+      title: "Buckshot Slop",
+      tagText: "Ammunition • Yields 8x",
+      tagClass: "kicker-green",
+      grid: [
+        "paper", null, "paper",
+        "copper_ingot", "gunpowder", "copper_ingot",
+        null, "iron_nugget", null
+      ],
+      output: { item: "shotgun_shells", count: 8 },
+      summary: "Close-range shotgun shells crafted exclusively for Grandpa's Blunderbuss.",
+      stats: [
+        { label: "Craft Yield", value: "8x Buckshot Slop" },
+        { label: "Max Stack", value: "64" },
+        { label: "Used By", value: "Grandpa's Blunderbuss" },
+        { label: "Pellets / Shell", value: "6 Pellets per shot" }
+      ],
+      materials: [
+        "2x Paper",
+        "2x Copper Ingot",
+        "1x Gunpowder",
+        "1x Iron Nugget"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Carry Buckshot Slop in your inventory to reload <strong>Grandpa's Blunderbuss</strong>."
+      ]
+    },
+    "forbidden-potatoes": {
+      category: "guns",
+      tabKicker: "Ammo • 4x",
+      tabKickerClass: "kicker-crimson",
+      tabTitle: "Forbidden Potatoes",
+      tabSub: "Tater & Obliterator",
+      title: "Forbidden Potatoes",
+      tagText: "Heavy Ammo • Yields 4x",
+      tagClass: "kicker-crimson",
+      grid: [
+        null, "gunpowder", null,
+        "iron_ingot", "tnt", "iron_ingot",
+        null, "blaze_powder", null
+      ],
+      output: { item: "launcher_shells", count: 4 },
+      summary: "Explosive ordnance rounds powering both The Tater Cannon and the mythic non-craftable Slop Obliterator.",
+      stats: [
+        { label: "Craft Yield", value: "4x Forbidden Potatoes" },
+        { label: "Max Stack", value: "64" },
+        { label: "Used By", value: "Tater Cannon, Slop Obliterator" },
+        { label: "Key Reagent", value: "1x TNT + 1x Blaze Powder" }
+      ],
+      materials: [
+        "1x Gunpowder",
+        "2x Iron Ingot",
+        "1x TNT",
+        "1x Blaze Powder"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Keep Forbidden Potatoes in your inventory to feed <strong>The Tater Cannon</strong> or the ultra-rare <strong>Slop Obliterator</strong>."
+      ]
+    },
+
+    // --- DINO TAMING ---
+    "michelin-star-slop": {
+      category: "dinos",
+      tabKicker: "Dino Bait",
+      tabKickerClass: "kicker-purple",
+      tabTitle: "Michelin-Star Slop",
+      tabSub: "Raptor, Anky, Ptero",
+      title: "Michelin-Star Slop",
+      tagText: "Dino Taming • 5-Star Delicacy",
+      tagClass: "kicker-purple",
+      grid: [
+        "netherite_ingot", "cooked_beef", "netherite_ingot",
+        "cooked_beef", "enchanted_golden_apple", "cooked_beef",
+        "netherite_ingot", "cooked_beef", "netherite_ingot"
+      ],
+      output: { item: "prime_dino_bait", count: 1 },
+      summary: "5-star prehistoric delicacy required to tame wild Velociraptors, Ankylosauruses, and Pterodactyls in the Wilderness.",
+      stats: [
+        { label: "Turbo Chicken", value: "3x Feeds to Tame" },
+        { label: "Sky Rat", value: "3x Feeds to Tame" },
+        { label: "Angry Roomba", value: "4x Feeds to Tame" },
+        { label: "Craft Yield", value: "1x per craft" }
+      ],
+      materials: [
+        "4x Netherite Ingot",
+        "4x Cooked Beef",
+        "1x Enchanted Golden Apple"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Craft <strong>3x</strong> (for Turbo Chicken or Sky Rat) or <strong>4x</strong> (for Angry Roomba).",
+        "Venture into Overworld Wilderness (&gt;550–600b from spawn) and <strong>right-click</strong> a wild dinosaur with Michelin-Star Slop until tamed.",
+        "Equip a Saddle to ride and use your dinosaur's active ability!"
+      ]
+    },
+    "happy-meal": {
+      category: "dinos",
+      tabKicker: "Apex T-Rex",
+      tabKickerClass: "kicker-crimson",
+      tabTitle: "$10,000 Happy Meal",
+      tabSub: "Tames Chonkzilla (3x)",
+      title: "The $10,000 Happy Meal",
+      tagText: "Apex Taming • Includes Nether Star Toy",
+      tagClass: "kicker-crimson",
+      grid: [
+        "netherite_ingot", "enchanted_golden_apple", "netherite_ingot",
+        "golden_carrot", "nether_star", "golden_carrot",
+        "netherite_ingot", "enchanted_golden_apple", "netherite_ingot"
+      ],
+      output: { item: "apex_trex_feast", count: 1 },
+      summary: "The ultimate flex recipe—complete with a Nether Star toy inside. Feed 3 feasts to tame Chonkzilla, the 2.2x-scale 500 HP Apex T-Rex.",
+      stats: [
+        { label: "Tames", value: "Chonkzilla (Apex T-Rex)" },
+        { label: "Feeds Needed", value: "3x Happy Meals" },
+        { label: "Total Netherite", value: "12x Ingots (for 3x)" },
+        { label: "Total Stars", value: "3x Nether Stars (for 3x)" }
+      ],
+      materials: [
+        "4x Netherite Ingot",
+        "2x Enchanted Golden Apple",
+        "2x Golden Carrot",
+        "1x Nether Star"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Craft <strong>3x The $10,000 Happy Meal</strong> before hunting Chonkzilla (&gt;750b from spawn in Overworld Wilderness).",
+        "Approach carefully and feed all 3 feasts to claim your <strong>500 HP</strong> 2.2&times;-scale Apex T-Rex mount.",
+        "Trigger <strong>Stomp Roar</strong> (10s CD) for a 7-block shockwave dealing 8 dmg + massive knockback!"
+      ]
     }
   };
 
@@ -362,7 +890,7 @@
     { cmd: "/f leave", category: "factions", label: "Factions", desc: "Leave your current faction." },
     { cmd: "/f disband", category: "factions", label: "Factions", desc: "Permanently disband your faction and unclaim all chunks (Leader only)." },
     { cmd: "/f claim", category: "factions", label: "Factions", desc: "Claim your current chunk (10m warmup, within 2 chunks of own claims, 3-chunk enemy buffer)." },
-    { cmd: "/f core", category: "factions", label: "Factions", desc: "Toggle your current claimed chunk between Standard and Core/Citadel (max 4, 2x wall HP, 97% DR, 0 extra power)." },
+    { cmd: "/f core", category: "factions", label: "Factions", desc: "Toggle your current claimed chunk between Standard and Core/Citadel (max 4, 2x wall HP, 25% DR + Res I/Regen I/Str I, 0 extra power)." },
     { cmd: "/f citadel", category: "factions", label: "Factions", desc: "Alias for /f core — upgrades or downgrades the chunk you're standing in." },
     { cmd: "/f unclaim", category: "factions", label: "Factions", desc: "Unclaim the chunk you are standing in (or cancel its pending warmup)." },
     { cmd: "/f unclaimall", category: "factions", label: "Factions", desc: "Unclaim every chunk owned by your faction (Leader only)." },
@@ -372,20 +900,22 @@
     { cmd: "/f info [faction]", category: "factions", label: "Factions", desc: "View faction power, claims, Core count, allies, members, and raidable status." },
     { cmd: "/f power [player]", category: "factions", label: "Factions", desc: "Check your power (or another player's) out of 20.0 max." },
     { cmd: "/f list", category: "factions", label: "Factions", desc: "List all factions on the server with member, claim, and power counts." },
-    { cmd: "/f ally <faction>", category: "factions", label: "Factions", desc: "Request or accept a mutual alliance (allies share Elevators and don't trip Watchstones)." },
+    { cmd: "/f ally <faction>", category: "factions", label: "Factions", desc: "Request or accept a mutual alliance (allies share Elevators, don't trip Watchstones, and have gun friendly-fire off)." },
     { cmd: "/f neutral <faction>", category: "factions", label: "Factions", desc: "End an alliance (aliases: /f unally, /f enemy)." },
     { cmd: "/f promote <player>", category: "factions", label: "Factions", desc: "Promote a Member to Officer, or transfer leadership from Officer to Leader." },
     { cmd: "/f demote <player>", category: "factions", label: "Factions", desc: "Demote an Officer back to Member (Leader only)." },
     { cmd: "/f kick <player>", category: "factions", label: "Factions", desc: "Remove a member from your faction." },
 
-    // Personal Homes
+    // Homes & Spawn
+    { cmd: "/spawn", category: "homes", label: "Spawn", desc: "Teleport to Oak Village Spawn SafeZone at 0, 0 (10s stand-still warmup, 2-min cooldown)." },
     { cmd: "/sethome [name]", category: "homes", label: "Homes", desc: "Save a personal home (up to 3 total; blocked inside enemy claims)." },
     { cmd: "/home [name]", category: "homes", label: "Homes", desc: "Teleport to your personal home (10s stand-still warmup, 2-min cooldown)." },
     { cmd: "/homes", category: "homes", label: "Homes", desc: "List all of your saved personal homes." },
     { cmd: "/delhome [name]", category: "homes", label: "Homes", desc: "Delete one of your saved personal homes." },
 
-    // Economy & Bounties
-    { cmd: "/shop", category: "economy", label: "Economy", desc: "Open the SlopFactions Market GUI (Building, Redstone, Farm/Ore, Rare Raid Mats)." },
+    // Economy, Contracts & Bounties
+    { cmd: "/contracts", category: "economy", label: "Economy", desc: "View your 3 daily SlopCoins contracts and progress (UTC reset, zero diminishing returns; aliases: /contract, /daily)." },
+    { cmd: "/shop", category: "economy", label: "Economy", desc: "Open the SlopFactions Market GUI (includes Daily 2x Hot Item; Daily/Monthly/Yearly sell diminishing returns)." },
     { cmd: "/bal [player]", category: "economy", label: "Economy", desc: "Check your SlopCoins balance or another player's (alias: /balance)." },
     { cmd: "/pay <player> <amount>", category: "economy", label: "Economy", desc: "Send SlopCoins directly to another player." },
     { cmd: "/bounty set <player> <amount>", category: "economy", label: "Economy", desc: "Post a SlopCoins bounty on a player (min $10). Killer earns cash + Trophy Head." },
@@ -396,6 +926,7 @@
   /* ------------------------------------------------------------------------
      DOM References
      ------------------------------------------------------------------------ */
+  const recipeCatBarEl = document.getElementById("recipe-cat-bar");
   const recipeTabsEl = document.getElementById("recipe-tabs");
   const breachChainBarEl = document.getElementById("breach-chain-bar");
   const craftingGridEl = document.getElementById("crafting-grid");
@@ -420,6 +951,7 @@
   const navLinksEl = document.getElementById("nav-links");
   const toastEl = document.getElementById("toast");
 
+  let activeRecipeCategory = "siege";
   let activeRecipeId = "breach-tnt";
   let activeCommandCategory = "all";
   let toastTimeout = null;
@@ -516,13 +1048,56 @@
   }
 
   /* ------------------------------------------------------------------------
-     Render 3x3 Crafting Workbench
+     Render Recipe Category Tabs & 3x3 Crafting Workbench
      ------------------------------------------------------------------------ */
+  function renderRecipeTabs(category) {
+    if (!recipeTabsEl) return;
+    activeRecipeCategory = category;
+
+    if (recipeCatBarEl) {
+      recipeCatBarEl.querySelectorAll(".recipe-cat-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.recipeCat === category);
+      });
+    }
+
+    if (breachChainBarEl) {
+      breachChainBarEl.hidden = category !== "siege";
+    }
+
+    const keys = Object.keys(RECIPES).filter(function (id) {
+      return RECIPES[id].category === category;
+    });
+
+    recipeTabsEl.innerHTML = keys
+      .map(function (id) {
+        const r = RECIPES[id];
+        const kickerCls = r.tabKickerClass ? `tab-kicker ${r.tabKickerClass}` : "tab-kicker";
+        return `<button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="${id}">
+          <span class="${kickerCls}">${r.tabKicker}</span>
+          <span class="tab-title">${r.tabTitle}</span>
+          <span class="tab-sub">${r.tabSub}</span>
+        </button>`;
+      })
+      .join("");
+
+    if (!RECIPES[activeRecipeId] || RECIPES[activeRecipeId].category !== category) {
+      const defaultId = category === "siege" ? "breach-tnt" : keys[0];
+      if (defaultId) selectRecipe(defaultId);
+    } else {
+      selectRecipe(activeRecipeId);
+    }
+  }
+
   function selectRecipe(recipeId) {
     const recipe = RECIPES[recipeId];
     const outEl = document.getElementById("crafting-output");
     if (!recipe || !outEl) return;
     activeRecipeId = recipeId;
+
+    if (recipe.category !== activeRecipeCategory) {
+      renderRecipeTabs(recipe.category);
+      return;
+    }
 
     if (recipeTabsEl) {
       recipeTabsEl.querySelectorAll(".recipe-tab").forEach(function (btn) {
@@ -549,6 +1124,14 @@
     if (craftingGridEl) {
       craftingGridEl.innerHTML = "";
       recipe.grid.forEach(function (itemKey, idx) {
+        if (!itemKey) {
+          const emptySlot = document.createElement("div");
+          emptySlot.className = "mc-slot mc-slot-empty";
+          emptySlot.setAttribute("role", "gridcell");
+          emptySlot.setAttribute("aria-label", `Slot ${idx + 1}: Empty`);
+          craftingGridEl.appendChild(emptySlot);
+          return;
+        }
         const item = ITEMS[itemKey];
         const slot = document.createElement("button");
         slot.type = "button";
@@ -657,6 +1240,15 @@
      Event Wiring & Scroll Spy
      ------------------------------------------------------------------------ */
   function initEvents() {
+    if (recipeCatBarEl) {
+      recipeCatBarEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".recipe-cat-btn");
+        if (btn && btn.dataset.recipeCat) {
+          renderRecipeTabs(btn.dataset.recipeCat);
+        }
+      });
+    }
+
     if (recipeTabsEl) {
       recipeTabsEl.addEventListener("click", function (e) {
         const btn = e.target.closest(".recipe-tab");
@@ -748,6 +1340,6 @@
      Boot
      ------------------------------------------------------------------------ */
   initEvents();
-  selectRecipe(activeRecipeId);
+  renderRecipeTabs(activeRecipeCategory);
   renderCommands();
 })();

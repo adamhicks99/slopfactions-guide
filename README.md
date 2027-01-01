@@ -4,15 +4,15 @@ A sleek, zero-dependency, dark-mode static guide for the **SlopFactions** Paper 
 
 ## What's Included
 
-- **Hero & Quick-Start**: Server specs (Paper 26.4.1, max 10 friends, Oak Village spawn at `0, 0` inside a 500-block SafeZone, 6,000-block World Border) and one-click copyable Discord controls (`/start`, `/stop`, `/status`).
-- **Interactive 3×3 Crafting Recipe Viewer**: Clickable Minecraft crafting workbench with item tooltips and raw material totals for:
-  - **3-Tier Breach TNT Chain**: Compressed TNT (9× TNT) → Double-Compressed TNT (81× TNT) → Breach TNT (324× TNT + 4× Netherite Ingot + 1× Nether Star) + volatile siege rules.
-  - **Scout Compass**: Recovery Compass + 4× Netherite Ingot + 2× Nether Star + 2× Echo Shard.
-  - **Elevator Block**: 8× Wool + 1× Ender Pearl → 2× faction-locked elevators.
-  - **Stealth Watchstone**: Sculk Sensor + 4× Amethyst Shard + 4× Obsidian.
-- **Raid & Territory Rules Cheatsheet**: Invisible enemy claims, 10-min warmup & anti-radar buffer, 15 HP Standard / 30 HP Core blocks + 3-min regen, 92% Home Turf defense buffs, Ironclad Offline Protection, and Anti-Lavacast.
-- **Random Tank Mobs Bestiary**: `Slop Titan`, `Iron Behemoth`, and `Nether Colossus` with drops (`SlopCoins`, `Compressed TNT`, `Echo Shards`, and the `Obsidian-Shredder Pickaxe`).
-- **Searchable Command Reference**: Live search, category filters, and click-to-copy for `/f`, `/sethome`/`/home`, `/shop`, `/bal`, `/pay`, `/bounty`, and Discord commands.
+- **Hero & Quick-Start**: Server specs (Paper 26.4.1, Oak Village spawn at `0, 0` inside a 500-block SafeZone, 6,000-block World Border) and one-click copyable Discord controls (`/mc start`, `/mc status`, `/mc stop`).
+- **Claiming & Defense**: Standard vs. Core/Citadel claims (up to 4 Core chunks, 2× wall HP, 0 extra power), slightly buffed Home Turf (15% DR + Res I + Regen I in Standard; 25% DR + Res I + Regen I + Strength I in Core; no 1-heart cap), wall durability math, invisible enemy claims, 10-min warmup & 3-chunk anti-radar buffer, Ironclad Offline Protection, and Anti-Lavacast.
+- **5 Custom Guns & 4 Rideable 3D Dinosaurs**:
+  - **Guns & Ammo**: `Slop Glock 9000`, `No-Scope 3600`, `Grandpa's Blunderbuss`, `The Tater Cannon` (4 HP wall damage), and the non-craftable mythic `The Slop Obliterator` + `Spicy Pellets`, `Buckshot Slop`, and `Forbidden Potatoes`.
+  - **Dinosaurs & Taming**: `Turbo Chicken` (Velociraptor), `Angry Roomba` (Ankylosaurus), `Sky Rat` (Pterodactyl), and `Chonkzilla` (2.2× T-Rex) + `Michelin-Star Slop` and `The $10,000 Happy Meal`.
+- **Interactive 3×3 Crafting Workbench**: Category-filtered (`Siege & Utility`, `Guns & Ammo`, `Dino Taming`) clickable Minecraft crafting workbench with item tooltips and raw material totals for all 15 custom craftable items.
+- **Random Tank Mobs & Slop Drops**: `Slop Titan` (140 HP / 24 dmg), `Iron Behemoth` (160 HP / 22 dmg), and `Nether Colossus` (150 HP / 25 dmg) with Protection I armor, Wilderness anti-trapping block smashing, and drops (`SlopCoins`, `Compressed TNT`, `Echo Shards`, `Obsidian-Shredder Pickaxe`, and mythic `The Slop Obliterator`).
+- **Economy, Active Earners & Homes**: 4 zero-diminishing-return active earners (Daily `/contracts`, Daily 2× Hot Item in `/shop`, First-Time Biome Discovery, Mining/Fishing Jackpots), `/shop` Daily/Monthly/Yearly diminishing returns, `player-idle-timeout=15`, Player `[Shop]` Chest Shops, Bounties, Personal/Faction Homes, and public `/spawn`.
+- **Searchable Command Reference**: Live search, category filters, and click-to-copy for `/mc`, `/f`, `/spawn`, `/sethome`/`/home`, `/contracts`, `/shop`, `/bal`, `/pay`, and `/bounty`.
 
 ## 1-Command Local Preview
 

@@ -99,6 +99,8 @@ code {
 .text-purple { color: var(--purple); }
 .text-aqua { color: var(--aqua); }
 .text-crimson { color: var(--crimson); }
+.text-gold { color: var(--gold); }
+.text-green { color: var(--green); }
 
 /* ==========================================================================
    Header & Navigation
@@ -730,9 +732,53 @@ code {
    Interactive 3x3 Crafting Workbench
    ========================================================================== */
 
+.mc-slot-empty {
+  cursor: default;
+  background: rgba(8, 10, 15, 0.55);
+  border-color: rgba(38, 48, 68, 0.45);
+}
+
+.mc-slot-empty:hover,
+.mc-slot-empty:focus-visible {
+  border-color: rgba(38, 48, 68, 0.45);
+  transform: none;
+}
+
+.recipe-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.recipe-cat-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.recipe-cat-btn:hover {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+.recipe-cat-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0c0f16;
+  font-weight: 600;
+}
+
 .recipe-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 0.6rem;
   margin-bottom: 0.9rem;
 }
@@ -1111,6 +1157,33 @@ code {
 
 .accent-top-copper {
   border-top: 3px solid var(--copper);
+}
+
+.accent-top-green {
+  border-top: 3px solid var(--green);
+}
+
+.accent-top-crimson {
+  border-top: 3px solid var(--crimson);
+}
+
+.mythic-callout {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-left: 4px solid var(--purple);
+  border-radius: var(--radius-md);
+}
+
+.mythic-callout h4 {
+  margin: 0.4rem 0 0.4rem;
+  font-size: 1.12rem;
+}
+
+.mythic-callout p {
+  margin: 0;
+  font-size: 0.93rem;
 }
 
 .nested-details {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SlopFactions — Friends Guide</title>
-  <meta name="description" content="Official Friends Guide for SlopFactions (Java 26.4.1): 60-second quick start, Standard vs. Core claims, wall durability math, cannon tactics, custom 3x3 recipes, tank mobs, economy, and commands." />
+  <meta name="description" content="Official Friends Guide for SlopFactions (Java 26.4.1): 60-second quick start, Standard vs. Core claims, wall durability math, cannon tactics, custom guns, rideable dinosaurs, 3x3 recipes, tank mobs, economy, and commands." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -24,11 +24,12 @@
       <nav class="main-nav" aria-label="Primary navigation">
         <ul id="nav-links" class="nav-links">
           <li><a href="#start-here" class="nav-link active">Start Here</a></li>
-          <li><a href="#claiming-defense" class="nav-link">Claiming &amp; Defense</a></li>
-          <li><a href="#raiding-cannons" class="nav-link">Raiding &amp; Cannons</a></li>
-          <li><a href="#recipes" class="nav-link">Custom Recipes</a></li>
+          <li><a href="#claiming-defense" class="nav-link">Claiming</a></li>
+          <li><a href="#raiding-cannons" class="nav-link">Raiding</a></li>
+          <li><a href="#guns-dinos" class="nav-link">Guns &amp; Dinos</a></li>
+          <li><a href="#recipes" class="nav-link">Recipes</a></li>
           <li><a href="#mobs-drops" class="nav-link">Mobs &amp; Drops</a></li>
-          <li><a href="#economy-homes" class="nav-link">Economy &amp; Homes</a></li>
+          <li><a href="#economy-homes" class="nav-link">Economy</a></li>
           <li><a href="#commands" class="nav-link">Commands</a></li>
         </ul>
       </nav>
@@ -137,7 +138,7 @@
           <p class="section-kicker">Territory &amp; Base Protection</p>
           <h2 class="section-title">Claiming &amp; Defense</h2>
           <p class="section-lead">
-            Your claimed land makes everyday building blocks genuinely tanky and turns defenders into raid bosses on home soil.
+            Your claimed land makes everyday building blocks genuinely tanky and gives defenders a fair home-turf edge on their own soil.
           </p>
         </div>
 
@@ -193,18 +194,18 @@
                 </tr>
                 <tr>
                   <td><strong>Home Turf Damage Reduction</strong></td>
-                  <td><strong>92% reduced</strong> (<code>0.08&times;</code> taken)</td>
-                  <td class="col-highlight"><strong>97% reduced</strong> (<code>0.03&times;</code> taken)</td>
+                  <td><strong>15% reduced</strong> (<code>0.85&times;</code> taken)</td>
+                  <td class="col-highlight"><strong>25% reduced</strong> (<code>0.75&times;</code> taken)</td>
                 </tr>
                 <tr>
-                  <td><strong>Max Damage Per Single Hit</strong></td>
-                  <td><code>1.0</code> heart (<code>2.0</code> HP) cap</td>
-                  <td class="col-highlight"><strong><code>0.5</code> heart (<code>1.0</code> HP)</strong> cap</td>
+                  <td><strong>Single-Hit Damage Cap</strong></td>
+                  <td>None (fair PvP &amp; gun fights)</td>
+                  <td class="col-highlight">None (no 1-heart cap)</td>
                 </tr>
                 <tr>
                   <td><strong>Passive Defender Buffs</strong></td>
-                  <td>Resistance III + Regeneration II</td>
-                  <td class="col-highlight"><strong>Resistance IV + Regeneration III + Strength II</strong></td>
+                  <td>Resistance I + Regeneration I</td>
+                  <td class="col-highlight"><strong>Resistance I + Regeneration I + Strength I</strong></td>
                 </tr>
                 <tr>
                   <td><strong><code>/f map</code> Symbol</strong></td>
@@ -490,7 +491,7 @@
                 <li><strong>2. Build a hidden Elevator basement vault:</strong> Dig your real treasure room <code>10–15</code> blocks underground with <em>zero stairs, ladders, or trapdoors</em>. Link it with a pair of <strong>faction-locked Elevator Blocks</strong> disguised under a rug or inside a closet. Even if raiders breach your living room, they can't ride your Elevator—and you can line the hidden basement with Deepslate Bricks (<code>50 HP</code>) or Obsidian (<code>90 HP</code>) with zero eyesore above ground.</li>
                 <li><strong>3. Conceal Stealth Watchstones:</strong> Hide one inside a central pillar/chimney and 1–2 under garden trees or path lamps in your outer buffer chunks. Never place them on exposed outer walls.</li>
                 <li><strong>4. Aesthetic water tricks:</strong> Use <strong>waterlogged stairs/slabs</strong> for your foundation, steps, and roof eaves, or build a 3-block exterior wall with a <strong>hidden 1-block water cavity</strong> inside the wall so cracking the outer wood floods the breach pocket.</li>
-                <li><strong>5. Never chase raiders outside your Core chunk:</strong> Inside Core turf you have <strong>97% damage reduction</strong> (<code>0.5</code> heart max per hit), Resistance IV, Regeneration III, and Strength II. Keep <strong>Shears</strong>, a <strong>Bow</strong>, a <strong>Water Bucket</strong>, and a <strong>Stick</strong> by your bed.</li>
+                <li><strong>5. Fight inside your Core chunk:</strong> Inside Core turf you get <strong>25% damage reduction</strong>, Resistance I, Regeneration I, and Strength I (a slight edge without making PvP unwinnable). Keep <strong>Shears</strong>, a <strong>Bow</strong> or <strong>Gun</strong>, a <strong>Water Bucket</strong>, and a <strong>Stick</strong> by your bed.</li>
               </ul>
             </div>
           </details>
@@ -527,51 +528,159 @@
     </section>
 
     <!-- ===================================================================
-         4. CUSTOM RECIPES (Interactive 3x3 Crafting Workbench)
+         4. CUSTOM GUNS & RIDEABLE DINOSAURS
          =================================================================== -->
-    <section id="recipes" class="section section-alt">
+    <section id="guns-dinos" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Firearms &amp; Prehistoric Mounts</p>
+          <h2 class="section-title">Custom Guns &amp; Rideable Dinosaurs</h2>
+          <p class="section-lead">
+            Zero client mods required. Craft 4 tactical firearms (or hunt the mythic 5th) and tame 4 scaled 3D dinosaurs roaming the Wilderness.
+          </p>
+        </div>
+
+        <!-- 5 Custom Guns -->
+        <div class="subsection" style="margin-top: 0;">
+          <div class="subsection-head">
+            <h3>5 Custom Guns &amp; 3 Ammo Types</h3>
+            <p>
+              Right-click to fire (magazines track per gun; guns are disabled in SafeZone and never deal friendly fire to faction members or allies).
+              Craft ammo—<strong>Spicy Pellets</strong> (16&times;), <strong>Buckshot Slop</strong> (8&times;), and <strong>Forbidden Potatoes</strong> (4&times;)—in the <a href="#recipes" style="color: var(--gold);">3&times;3 Workbench</a> below.
+            </p>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Weapon</th>
+                  <th scope="col">Ammo &amp; Mag</th>
+                  <th scope="col" class="num">Damage / Range</th>
+                  <th scope="col" class="num">Fire / Reload</th>
+                  <th scope="col">Role &amp; Special</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="text-gold">Slop Glock 9000</strong><br /><span class="muted">Craftable Sidearm</span></td>
+                  <td>Spicy Pellets<br /><span class="muted">10-round mag</span></td>
+                  <td class="num"><strong>9.0 dmg</strong> (1.25&times; HS)<br /><span class="muted">45b hitscan</span></td>
+                  <td class="num">0.35s / 1.6s</td>
+                  <td>Snappy everyday sidearm for Wilderness skirmishes.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-aqua">No-Scope 3600</strong><br /><span class="muted">Craftable Marksman</span></td>
+                  <td>Spicy Pellets<br /><span class="muted">5-round mag</span></td>
+                  <td class="num"><strong>16.0 dmg</strong> (1.5&times; HS)<br /><span class="muted">100b hitscan</span></td>
+                  <td class="num">1.25s / 2.6s</td>
+                  <td>Pinpoint zero-spread sniper rifle for long-range picks.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-gold">Grandpa's Blunderbuss</strong><br /><span class="muted">Craftable Shotgun</span></td>
+                  <td>Buckshot Slop<br /><span class="muted">2-round mag</span></td>
+                  <td class="num"><strong>3.6 &times; 6 pellets</strong><br /><span class="muted">20b (falloff &gt; 7b)</span></td>
+                  <td class="num">1.15s / 2.2s</td>
+                  <td>Close-quarters shredder (up to 21.6 dmg point-blank; 40% min at range).</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-crimson">The Tater Cannon</strong><br /><span class="muted">Craftable Launcher</span></td>
+                  <td>Forbidden Potatoes<br /><span class="muted">2-round mag</span></td>
+                  <td class="num"><strong>18.0 dmg</strong> (3.2b blast)<br /><span class="muted">45b lobbed</span></td>
+                  <td class="num">1.0s / 3.8s</td>
+                  <td>Explosive launcher that deals <strong>4 HP wall damage</strong> to raidable claims!</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-purple">The Slop Obliterator</strong><br /><span class="muted">Mythic Drop Only</span></td>
+                  <td>Forbidden Potatoes<br /><span class="muted">6-round mag</span></td>
+                  <td class="num"><strong>36.0 dmg</strong> (1.5&times; HS)<br /><span class="muted">120b hitscan</span></td>
+                  <td class="num">0.55s / 3.5s</td>
+                  <td><strong>Non-craftable.</strong> Explosive 3.5b railgun (0 wall dmg). Ultra-rare drop from Tank Mobs (0.5%–0.8%) &amp; Slop Drops (1.5%).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 Rideable 3D Dinosaurs -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>4 Rideable 3D Dinosaurs &amp; Expensive Taming</h3>
+            <p>
+              Wild dinosaurs spawn naturally in Overworld Wilderness only (never in SafeZone or claims; max <code>3</code> within <code>128</code> blocks).
+              Craft endgame delicacies—<strong>Michelin-Star Slop</strong> or <strong>The $10,000 Happy Meal</strong>—in the <a href="#recipes" style="color: var(--gold);">Workbench</a>, feed a wild dino until tamed, then saddle up and trigger its active ability!
+            </p>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dinosaur</th>
+                  <th scope="col" class="num">Size &amp; HP</th>
+                  <th scope="col">Spawn Zone</th>
+                  <th scope="col">Taming Cost</th>
+                  <th scope="col">Active Ability</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="text-green">Turbo Chicken</strong><br /><span class="muted">Velociraptor</span></td>
+                  <td class="num"><code>0.85&times;</code> scale<br /><strong>120 HP</strong></td>
+                  <td>Overworld<br /><span class="muted">&gt; 550b (3%)</span></td>
+                  <td><strong>3&times;</strong> Michelin-Star Slop</td>
+                  <td><strong>Dash Leap</strong> (<code>4s</code> CD) — Blazing forward pounce &amp; fastest sprint speed (<code>0.36</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-gold">Angry Roomba</strong><br /><span class="muted">Ankylosaurus</span></td>
+                  <td class="num"><code>1.35&times;</code> scale<br /><strong>350 HP</strong></td>
+                  <td>Overworld<br /><span class="muted">&gt; 600b (2%)</span></td>
+                  <td><strong>4&times;</strong> Michelin-Star Slop</td>
+                  <td><strong>Tail Slam</strong> (<code>8s</code> CD) — 5b AoE slam (<code>4 dmg</code> + heavy knockback) &amp; 95% KB resistance.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-aqua">Sky Rat</strong><br /><span class="muted">Pterodactyl</span></td>
+                  <td class="num"><code>1.40&times;</code> scale<br /><strong>220 HP</strong></td>
+                  <td>Overworld<br /><span class="muted">&gt; 600b (2%)</span></td>
+                  <td><strong>3&times;</strong> Michelin-Star Slop</td>
+                  <td><strong>Glide Flap</strong> (<code>3s</code> CD) — Aerial boost flap with <strong>zero fall damage</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-crimson">Chonkzilla</strong><br /><span class="muted">Apex T-Rex</span></td>
+                  <td class="num"><code>2.20&times;</code> scale<br /><strong>500 HP</strong></td>
+                  <td>Overworld<br /><span class="muted">&gt; 750b (1%)</span></td>
+                  <td><strong>3&times;</strong> The $10,000 Happy Meal</td>
+                  <td><strong>Stomp Roar</strong> (<code>10s</code> CD) — Massive 7b shockwave (<code>8 dmg</code> + huge knockback) &amp; 85% KB resist.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. CUSTOM RECIPES (Interactive 3x3 Crafting Workbench)
+         =================================================================== -->
+    <section id="recipes" class="section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Custom Workbench</p>
           <h2 class="section-title">Custom 3&times;3 Crafting Recipes</h2>
           <p class="section-lead">
-            Pick any custom item to view its exact 3&times;3 recipe, total material cost, and plain-English steps for how to use it.
+            Browse Siege &amp; Utility gear, Guns &amp; Ammo, or Dino Taming recipes to see exact 3&times;3 layouts, material costs, and how to use each item.
           </p>
         </div>
 
-        <!-- Recipe Selector Tabs -->
-        <div id="recipe-tabs" class="recipe-tabs" role="tablist" aria-label="Custom crafting recipes">
-          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="compressed-tnt">
-            <span class="tab-kicker">Tier 1</span>
-            <span class="tab-title">Compressed TNT</span>
-            <span class="tab-sub">9 TNT</span>
-          </button>
-          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="double-compressed-tnt">
-            <span class="tab-kicker">Tier 2</span>
-            <span class="tab-title">Double-Compressed</span>
-            <span class="tab-sub">81 TNT</span>
-          </button>
-          <button type="button" class="recipe-tab active" role="tab" aria-selected="true" data-recipe="breach-tnt">
-            <span class="tab-kicker kicker-crimson">Tier 3 Siege</span>
-            <span class="tab-title">Breach TNT</span>
-            <span class="tab-sub">324 TNT total</span>
-          </button>
-          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="scout-compass">
-            <span class="tab-kicker kicker-purple">Recon</span>
-            <span class="tab-title">Scout Compass</span>
-            <span class="tab-sub">3 charges &bull; 60m CD</span>
-          </button>
-          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="elevator-block">
-            <span class="tab-kicker kicker-green">Mobility</span>
-            <span class="tab-title">Elevator Block</span>
-            <span class="tab-sub">Yields 2&times;</span>
-          </button>
-          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="stealth-watchstone">
-            <span class="tab-kicker kicker-aqua">Defense</span>
-            <span class="tab-title">Watchstone</span>
-            <span class="tab-sub">10b silent alarm</span>
-          </button>
+        <!-- Recipe Category Switcher -->
+        <div id="recipe-cat-bar" class="recipe-cat-bar" role="group" aria-label="Recipe categories">
+          <button type="button" class="recipe-cat-btn active" data-recipe-cat="siege">Siege &amp; Utility (6)</button>
+          <button type="button" class="recipe-cat-btn" data-recipe-cat="guns">Guns &amp; Ammo (7)</button>
+          <button type="button" class="recipe-cat-btn" data-recipe-cat="dinos">Dino Taming (2)</button>
         </div>
+
+        <!-- Recipe Selector Tabs (populated dynamically by category) -->
+        <div id="recipe-tabs" class="recipe-tabs" role="tablist" aria-label="Custom crafting recipes"></div>
 
         <!-- 3-Tier Breach Chain Stepper -->
         <div id="breach-chain-bar" class="chain-bar" aria-label="Breach TNT 3-tier crafting chain">
@@ -636,15 +745,15 @@
     </section>
 
     <!-- ===================================================================
-         5. MOBS & DROPS
+         6. MOBS & DROPS
          =================================================================== -->
-    <section id="mobs-drops" class="section">
+    <section id="mobs-drops" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Wilderness Bosses &amp; Supply Drops</p>
           <h2 class="section-title">Tank Mobs &amp; Slop Drops</h2>
           <p class="section-lead">
-            Venture outside SafeZone and claims to hunt rare glowing Tank Mobs, or race other factions to timed Wilderness Slop Drops for siege loot.
+            Venture outside SafeZone and claims to hunt rare glowing Tank Mobs, or race other factions to timed Wilderness Slop Drops for siege loot and mythic weapons.
           </p>
         </div>
 
@@ -654,7 +763,8 @@
             <h3>Random Tank Mobs</h3>
             <p>
               Spawn naturally in Wilderness only (never in SafeZone or claims; max <code>4</code> custom mobs within <code>96</code> blocks).
-              All three glow, wear enchanted Netherite armor, have <strong>100% knockback resistance</strong>, and carry <strong>Resistance II</strong>.
+              Tuned for <strong>faster, deadlier fights</strong> (lower HP, higher damage, <strong>Protection I</strong> Netherite armor, 100% knockback resistance).
+              <strong>Anti-Trapping:</strong> If you try to box-trap or pillar-cheese a Tank Mob in Wilderness, it smashes blocking blocks (up to <code>6</code> every <code>2s</code>) and lunges—<em>never breaks blocks in SafeZone or faction claims</em>.
             </p>
           </div>
 
@@ -666,19 +776,19 @@
                   <th scope="col">Where It Spawns</th>
                   <th scope="col" class="num">Stats &amp; Payout</th>
                   <th scope="col">Regular Drops</th>
-                  <th scope="col">Rare Drops</th>
+                  <th scope="col">Rare &amp; Mythic Drops</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>
                     <strong class="text-purple">Slop Titan</strong><br />
-                    <span class="muted">Zombie &bull; Netherite Axe (Sharp V)</span>
+                    <span class="muted">Zombie &bull; Prot I &bull; Axe (Sharp V)</span>
                   </td>
                   <td>Overworld<br /><span class="muted">&gt; 600b from spawn (1.5%)</span></td>
                   <td class="num">
-                    <strong>500 HP</strong> (250 &hearts;)<br />
-                    <span class="muted">16 dmg &bull; <strong>$250</strong></span>
+                    <strong>140 HP</strong> (70 &hearts;)<br />
+                    <span class="muted"><strong>24 dmg</strong> &bull; Fire Res &bull; <strong>$250</strong></span>
                   </td>
                   <td>
                     1–3 Netherite Scrap <span class="muted">(100%)</span><br />
@@ -688,18 +798,19 @@
                   <td>
                     1–2 Compressed TNT <span class="muted">(30%)</span><br />
                     1–2 Echo Shards <span class="muted">(50%)</span><br />
-                    <strong>Obsidian-Shredder</strong> <span class="muted">(10%)</span>
+                    <strong>Obsidian-Shredder</strong> <span class="muted">(10%)</span><br />
+                    <strong class="text-purple">The Slop Obliterator</strong> <span class="muted">(0.5%)</span>
                   </td>
                 </tr>
                 <tr>
                   <td>
                     <strong class="text-aqua">Iron Behemoth</strong><br />
-                    <span class="muted">Husk &bull; Netherite Sword (Sharp V, KB II)</span>
+                    <span class="muted">Husk &bull; Prot I &bull; Sword (Sharp V, KB II)</span>
                   </td>
                   <td>Overworld<br /><span class="muted">&gt; 750b from spawn (1.0%)</span></td>
                   <td class="num">
-                    <strong>600 HP</strong> (300 &hearts;)<br />
-                    <span class="muted">14 dmg &bull; Strength I &bull; <strong>$300</strong></span>
+                    <strong>160 HP</strong> (80 &hearts;)<br />
+                    <span class="muted"><strong>22 dmg</strong> &bull; Strength I &bull; <strong>$300</strong></span>
                   </td>
                   <td>
                     3–6 Iron Blocks <span class="muted">(100%)</span><br />
@@ -709,18 +820,19 @@
                   <td>
                     1 Compressed TNT <span class="muted">(25%)</span><br />
                     1–2 Echo Shards <span class="muted">(45%)</span><br />
-                    <strong>Obsidian-Shredder</strong> <span class="muted">(8%)</span>
+                    <strong>Obsidian-Shredder</strong> <span class="muted">(8%)</span><br />
+                    <strong class="text-purple">The Slop Obliterator</strong> <span class="muted">(0.5%)</span>
                   </td>
                 </tr>
                 <tr>
                   <td>
                     <strong class="text-crimson">Nether Colossus</strong><br />
-                    <span class="muted">Wither Skeleton &bull; Sword (Sharp V, Fire II)</span>
+                    <span class="muted">Wither Skeleton &bull; Prot I + Fire Prot IV</span>
                   </td>
                   <td>The Nether<br /><span class="muted">&gt; 200b from spawn (2.0%)</span></td>
                   <td class="num">
-                    <strong>550 HP</strong> (275 &hearts;)<br />
-                    <span class="muted">15 dmg &bull; Fire Res &bull; <strong>$350</strong></span>
+                    <strong>150 HP</strong> (75 &hearts;)<br />
+                    <span class="muted"><strong>25 dmg</strong> &bull; Fire Res &bull; <strong>$350</strong></span>
                   </td>
                   <td>
                     2–4 Netherite Scrap <span class="muted">(100%)</span><br />
@@ -730,7 +842,8 @@
                   <td>
                     1–2 Compressed TNT <span class="muted">(35%)</span><br />
                     1–2 Echo Shards <span class="muted">(55%)</span><br />
-                    <strong>Obsidian-Shredder</strong> <span class="muted">(12%)</span>
+                    <strong>Obsidian-Shredder</strong> <span class="muted">(12%)</span><br />
+                    <strong class="text-purple">The Slop Obliterator</strong> <span class="muted">(0.8%)</span>
                   </td>
                 </tr>
               </tbody>
@@ -741,15 +854,14 @@
         <!-- Obsidian-Shredder & Slop Drops Side-by-Side -->
         <div class="two-col-cards">
           <article class="info-card accent-top-purple">
-            <span class="kicker-pill kicker-purple">Non-Craftable Unique Drop</span>
-            <h3>Obsidian-Shredder Pickaxe</h3>
+            <span class="kicker-pill kicker-purple">Non-Craftable Unique Drops</span>
+            <h3>Obsidian-Shredder &amp; The Slop Obliterator</h3>
             <p>
-              Dropped exclusively by Tank Mobs (<code>8%–12%</code> chance; highest from the <strong>Nether Colossus</strong>).
-              Cannot be crafted.
+              Both mythic items are <strong>non-craftable</strong>—you can only earn them by hunting Wilderness Tank Mobs (or contesting Slop Drops for the Obliterator).
             </p>
             <ul class="clean-list">
-              <li><strong>Base Tool:</strong> Netherite Pickaxe with <strong>Efficiency V</strong> &amp; <strong>Unbreaking III</strong>.</li>
-              <li><strong>Special Perk:</strong> Automatically grants <strong>Haste III</strong> (<code>3s</code>, refreshed while swinging) whenever you mine <strong>Obsidian</strong> or <strong>Crying Obsidian</strong> anywhere you have permission to break blocks.</li>
+              <li><strong>Obsidian-Shredder Pickaxe (8%–12%):</strong> Netherite Pickaxe (Efficiency V, Unbreaking III) that grants <strong>Haste III</strong> (<code>3s</code>, refreshed while swinging) whenever you mine Obsidian or Crying Obsidian.</li>
+              <li><strong>The Slop Obliterator (0.5%–0.8% Mobs / 1.5% Slop Drops):</strong> 6-round hitscan explosive railgun (<code>36.0 dmg</code>, <code>1.5&times;</code> headshot, <code>120b</code> range, <code>3.5b</code> blast, fires Forbidden Potatoes).</li>
             </ul>
           </article>
 
@@ -772,6 +884,7 @@
                 <li><code>2–5 Echo Shards</code> — 75%</li>
                 <li><code>1–2 Compressed TNT</code> — 45%</li>
                 <li><code>1–2 Enchanted Golden Apples</code> — 35%</li>
+                <li><strong class="text-purple">The Slop Obliterator</strong> — 1.5%</li>
               </ul>
             </details>
           </article>
@@ -780,29 +893,60 @@
     </section>
 
     <!-- ===================================================================
-         6. ECONOMY & HOMES
+         7. ECONOMY & HOMES
          =================================================================== -->
-    <section id="economy-homes" class="section section-alt">
+    <section id="economy-homes" class="section">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">Trading, Bounties &amp; Fast Travel</p>
+          <p class="section-kicker">Active Earning, Trading &amp; Fast Travel</p>
           <h2 class="section-title">Economy, Chest Shops &amp; Homes</h2>
           <p class="section-lead">
-            Everyone starts with <strong>$100 SlopCoins</strong>. Earn more by selling crops/ores in <code>/shop</code>, running a player Chest Shop, hunting Tank Mobs, looting Slop Drops, or collecting player bounties.
+            Everyone starts with <strong>$100 SlopCoins</strong>. Active gameplay pays best (with zero diminishing returns), while server <code>/shop</code> selling scales down to prevent AFK mega-farming.
           </p>
+        </div>
+
+        <!-- 4 Active SlopCoins Earners -->
+        <div class="mini-cards-4">
+          <div class="mini-card">
+            <h4>1. Daily <code>/contracts</code></h4>
+            <p>Complete <strong>3 daily contracts</strong> (UTC reset) for guaranteed cash—<strong>zero</strong> diminishing returns.</p>
+          </div>
+          <div class="mini-card">
+            <h4>2. Daily 2&times; Hot Item</h4>
+            <p>One rotating <code>/shop</code> item pays <strong>2&times; sell value</strong> each UTC day with <strong>zero</strong> sell penalty.</p>
+          </div>
+          <div class="mini-card">
+            <h4>3. Biome Discovery</h4>
+            <p>Earn <strong>+$25 SlopCoins</strong> the first time you explore and discover each new biome.</p>
+          </div>
+          <div class="mini-card">
+            <h4>4. Mining &amp; Fishing Jackpots</h4>
+            <p><strong>8%</strong> chance on natural ores (<code>$15–$65</code>, no Silk Touch) &amp; <strong>25%</strong> while fishing (<code>$20–$80</code>).</p>
+          </div>
         </div>
 
         <div class="two-col-cards">
           <!-- /shop Server Market -->
           <article class="info-card">
-            <h3>Server Market (<code>/shop</code>)</h3>
+            <h3>Server Market (<code>/shop</code>) &amp; Anti-AFK Rules</h3>
             <p>
               Open the built-in GUI anywhere with <button type="button" class="cmd-inline" data-copy="/shop"><code>/shop</code></button>.
               Covers 4 categories: <strong>Building Blocks</strong>, <strong>Redstone &amp; Cannon Supplies</strong>, <strong>Farm &amp; Ore Sellback</strong>, and <strong>Rare Raid Materials</strong>.
             </p>
             <p class="muted-note">
-              Regular TNT, Breach TNT, and Scout Compasses are intentionally <strong>not sold</strong> so siege gear stays earned (though Gunpowder, Sand, and Fire Charges are available at a premium).
+              Regular TNT, Breach TNT, and Scout Compasses are intentionally <strong>not sold</strong>. Idle players are kicked after <strong>15 minutes</strong> (<code>player-idle-timeout=15</code>) to keep AFK farms fair.
             </p>
+
+            <details class="nested-details">
+              <summary>View <code>/shop</code> diminishing returns (Daily / Monthly / Yearly)</summary>
+              <ul class="clean-list compact-list">
+                <li><strong>Applies to server <code>/shop</code> selling only</strong> (Player <code>[Shop]</code> Chest Shops, Daily 2&times; Hot Item, <code>/contracts</code>, Tank Mobs, Bounties, and Slop Drops are never penalized).</li>
+                <li><strong>Daily (UTC):</strong> <code>$0–$500</code> = 100% &bull; <code>$500+</code> = 60% &bull; <code>$1,000+</code> = 25% &bull; <code>$1,500+</code> = 10%</li>
+                <li><strong>Monthly (UTC):</strong> <code>$10,000+</code> = 50% &bull; <code>$20,000+</code> = 20%</li>
+                <li><strong>Yearly (UTC):</strong> <code>$100,000+</code> = 50% &bull; <code>$200,000+</code> = 25%</li>
+                <li>Multipliers stack (<code>daily &times; monthly &times; yearly</code>).</li>
+              </ul>
+            </details>
 
             <details class="nested-details">
               <summary>View key <code>/shop</code> buy &amp; sell prices</summary>
@@ -860,10 +1004,10 @@
             </ul>
           </article>
 
-          <!-- Personal Homes vs. Faction Home -->
+          <!-- Personal Homes, Faction Home & /spawn -->
           <article class="info-card">
-            <h3>Personal Homes vs. Faction Home</h3>
-            <p>Stand still during teleport warmups—moving cancels the teleport so raids stay fair.</p>
+            <h3>Homes &amp; Public <code>/spawn</code></h3>
+            <p>Stand still during teleport warmups—moving cancels the teleport so raids and PvP stay fair.</p>
             <div class="table-scroll">
               <table class="data-table compact-table">
                 <thead>
@@ -875,6 +1019,12 @@
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td><strong>Spawn</strong> (<code>/spawn</code>)</td>
+                    <td>Public</td>
+                    <td><code>10s</code></td>
+                    <td><code>2m</code> (120s)</td>
+                  </tr>
                   <tr>
                     <td><strong>Personal</strong> (<code>/sethome</code>, <code>/home</code>)</td>
                     <td><strong>3</strong> homes</td>
@@ -897,9 +1047,9 @@
     </section>
 
     <!-- ===================================================================
-         7. SEARCHABLE COMMAND CHEATSHEET
+         8. SEARCHABLE COMMAND CHEATSHEET
          =================================================================== -->
-    <section id="commands" class="section">
+    <section id="commands" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Quick Syntax Lookup</p>
@@ -915,7 +1065,7 @@
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" />
             </svg>
-            <input id="command-search" type="search" placeholder="Search commands (e.g. /mc, core, claim, bounty, home)..." aria-label="Search commands" autocomplete="off" />
+            <input id="command-search" type="search" placeholder="Search commands (e.g. /mc, /spawn, /contracts, core, claim, bounty)..." aria-label="Search commands" autocomplete="off" />
             <button id="command-clear-btn" type="button" class="search-clear" aria-label="Clear search" hidden>&times;</button>
           </div>
 
@@ -923,7 +1073,7 @@
             <button type="button" class="filter-btn active" data-category="all">All</button>
             <button type="button" class="filter-btn" data-category="discord">Discord (/mc)</button>
             <button type="button" class="filter-btn" data-category="factions">Factions (/f)</button>
-            <button type="button" class="filter-btn" data-category="homes">Homes</button>
+            <button type="button" class="filter-btn" data-category="homes">Homes &amp; Spawn</button>
             <button type="button" class="filter-btn" data-category="economy">Economy &amp; Bounty</button>
           </div>
         </div>

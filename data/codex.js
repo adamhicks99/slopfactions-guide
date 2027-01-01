@@ -709,9 +709,11 @@ window.SLOP_CODEX = {
       stealableSummary: "Any player can steal, ride, pick up (Shift+Right-click when empty), or damage a parked vehicle in Wilderness or online-raidable claims. Parked vehicles are protected inside SafeZone (owner only) and inside offline faction claims (members & allies only).",
       controls: [
         "Right-click ground with key to deploy",
-        "Right-click vehicle to mount / drive",
-        "Shift + Right-click empty vehicle to pick up (preserves fuel)",
-        "Right-click vehicle with a Slop Gas Can to refuel (+60.0 fuel)"
+        "Click anywhere on the car or plane (wings, nose, cockpit, hood) to board immediately",
+        "Airplane Flight: Hold W to Throttle Up, Hold S to Airbrake / Slow Down, release for Cruise Hold",
+        "Airplane Takeoff & Climb: Hold Space or Look Up to take off and climb; Look Down to descend",
+        "Right-click with a Slop Gas Can (parked or while seated mid-flight) to refuel (+60.0 fuel)",
+        "Shift + Right-click empty vehicle with an empty hand to pick up (preserves fuel)"
       ]
     },
     items: [

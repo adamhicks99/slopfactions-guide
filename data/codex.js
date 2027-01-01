@@ -11,11 +11,52 @@ window.SLOP_CODEX = {
     packDownloadPath: "slopfactions-resourcepack-v5.zip",
     worldBorderRadius: 6000,
     safezoneRadius: 500,
+    onePlayerSleep: true,
     currencyName: "SlopCoins",
     currencySymbol: "$",
     startingBalance: 100,
     textureBaseUrl: "assets/textures/item/",
     modelBaseUrl: "assets/models/"
+  },
+
+  spawnCitadel: {
+    coordinates: "(0, 0)",
+    safezoneRadius: 500,
+    uneditable: true,
+    onePlayerSleep: true,
+    summary: "100% uneditable 500-block sanctuary centered at (0, 0). Block edits and PvP are disabled; public crafting, smithing, Lv.30 enchanting, pre-fueled brewing stands, and Ender Chests are open to all players.",
+    sleepSummary: "1 sleeping player in any Overworld bed skips night and thunderstorms to dawn.",
+    districts: [
+      {
+        name: "Arcane Athenaeum & Alchemist Apothecary",
+        zone: "North-West",
+        badge: "Lv.30 + Auto-Fuel",
+        details: "Full Lv.30 Enchanting Altar and pre-fueled public Alchemist Brewing Stands (auto-fueled; no Blaze Powder required at Spawn)."
+      },
+      {
+        name: "Master Blacksmith Great Forge",
+        zone: "North-East",
+        badge: "Public Forge",
+        details: "Public Anvils, Smithing Tables, Grindstones, Stonecutters, Looms, Crafting Tables, Cartography Table, and Ender Chests."
+      },
+      {
+        name: "Royal Slop Airfield & Civic Motor Court",
+        zone: "East",
+        badge: "East Runway",
+        details: "Unobstructed Bush Plane takeoff runway, ATC tower, and 3-bay Honda Civic deployment court."
+      },
+      {
+        name: "Hearth Tavern, Koi Lagoon & Nether Bastion",
+        zone: "South & West",
+        badge: "Portal & Tavern",
+        details: "Lakeside Hearth Tavern (with pre-fueled public Brewing Stand) and Koi Lagoon to the South; Nether Bastion Portal and Faction War Hall wall-tier display to the West."
+      }
+    ],
+    transit: [
+      "4 Cardinal Mountain Viaducts: Terrain-reaching stairways linking the citadel plaza to surrounding valleys and ridges.",
+      "Express Water Cliff Drops: Clear 3×3 vertical free-fall shafts into 2-block-deep water plunge pools at all 4 cardinal gates.",
+      "Soul-Sand Bubble Up-Elevators: Enclosed upward bubble columns returning from valley terrain directly to the gatehouse plaza."
+    ]
   },
 
   recipes: [
@@ -66,7 +107,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/breach_tnt.png",
       pdcCustom: true,
-      description: "Volatile 324x TNT siege charge. Deals 28 wall HP damage in a 3.5-block radius and suppresses durability regen for 5 minutes (5-block radius). Prime with Fire Charge; defuse with Shears.",
+      description: "324x TNT siege charge. Deals 28 wall HP damage in a 3.5-block radius and suppresses durability regen for 5 minutes (5-block radius). Prime with Fire Charge; defuse with Shears.",
       grid: [
         "GOLD_BLOCK", "double_compressed_tnt", "GOLD_BLOCK",
         "double_compressed_tnt", "DIAMOND_BLOCK", "double_compressed_tnt",
@@ -118,7 +159,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/lockpick.png",
       pdcCustom: true,
-      description: "Unbreakable stealth heist tool. Silently channels open online enemy doors (20s), chests (35s), or walls (60s). You take 2.25x Exposed damage while channeling; getting interrupted triggers a 5-minute Caught Red-Handed alert.",
+      description: "Unbreakable stealth infiltration tool. Channels open online enemy doors (20s), chests (35s), or walls (60s). User takes 2.25x Exposed damage while channeling; interruption triggers a 5-minute Caught Red-Handed alert.",
       grid: [
         "DIAMOND_BLOCK", "GOLD_BLOCK", "DIAMOND_BLOCK",
         "AMETHYST_SHARD", "TRIPWIRE_HOOK", "AMETHYST_SHARD",
@@ -144,7 +185,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/thermite_paste.png",
       pdcCustom: true,
-      description: "Silently melts a single online enemy wall block over 45 seconds with no explosion. Extinguishable with a Water Bucket. Cannot melt containers or Bedrock/Reinforced Deepslate.",
+      description: "Melts 1 online enemy wall block over 45 seconds with no explosion or global alert. Extinguishable with a Water Bucket. Cannot melt containers, Bedrock, or Reinforced Deepslate.",
       grid: [
         "REDSTONE_BLOCK", "GOLD_BLOCK", "FLINT_AND_STEEL",
         "compressed_tnt", "DIAMOND_BLOCK", "compressed_tnt",
@@ -244,7 +285,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/slop_pistol.png",
       pdcCustom: true,
-      description: "Fast-handling hitscan sidearm. 9.0 base dmg, 1.25x headshot, 45b range. Fires Spicy Pellets directly from your inventory on right-click.",
+      description: "Fast-handling hitscan sidearm. 9.0 base dmg, 1.25x headshot, 45b range. Fires Spicy Pellets directly from inventory, hotbar, or off-hand on right-click.",
       grid: [
         "IRON_INGOT", "IRON_INGOT", "FLINT_AND_STEEL",
         null, "COPPER_INGOT", null,
@@ -270,7 +311,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/marksman_rifle.png",
       pdcCustom: true,
-      description: "Zero-spread long-range hitscan rifle. 16.0 base dmg, 1.5x headshot, 100b range. Fires Spicy Pellets directly from your inventory on right-click.",
+      description: "Zero-spread long-range hitscan rifle. 16.0 base dmg, 1.5x headshot, 100b range. Fires Spicy Pellets directly from inventory, hotbar, or off-hand on right-click.",
       grid: [
         null, "SPYGLASS", null,
         "IRON_INGOT", "DIAMOND_BLOCK", "IRON_INGOT",
@@ -296,7 +337,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/boomstick_shotgun.png",
       pdcCustom: true,
-      description: "Double-barrel 6-pellet close-quarters shotgun (21.6 max dmg up close, falloff past 7b). Fires Buckshot Slop directly from your inventory on right-click.",
+      description: "Double-barrel 6-pellet close-quarters shotgun (21.6 max dmg up close, falloff past 7b). Fires Buckshot Slop directly from inventory, hotbar, or off-hand on right-click.",
       grid: [
         "GOLD_BLOCK", null, "GOLD_BLOCK",
         "IRON_INGOT", "TNT", "IRON_INGOT",
@@ -322,7 +363,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/grenade_launcher.png",
       pdcCustom: true,
-      description: "Explosive siege launcher. 18.0 blast dmg, 3.2b radius, and deals 4 HP siege damage to reinforced walls. Fires Forbidden Potatoes directly from your inventory on right-click.",
+      description: "Explosive siege launcher. 18.0 blast dmg, 3.2b radius, and 4 HP siege damage to reinforced walls. Fires Forbidden Potatoes directly from inventory, hotbar, or off-hand on right-click.",
       grid: [
         "DIAMOND_BLOCK", "GOLD_BLOCK", "DIAMOND_BLOCK",
         "IRON_INGOT", "compressed_tnt", "IRON_INGOT",
@@ -348,7 +389,7 @@ window.SLOP_CODEX = {
       yield: 4,
       texture: "assets/textures/item/slop_bullets.png",
       pdcCustom: true,
-      description: "Standard ammunition for the Slop Glock 9000 and No-Scope 3600 (4 rounds per craft). Feeds directly from your inventory on right-click.",
+      description: "Standard ammunition for the Slop Glock 9000 and No-Scope 3600 (4 rounds per craft). Feeds directly from inventory, hotbar, or off-hand on right-click.",
       grid: [
         null, "IRON_BLOCK", null,
         "TNT", "COPPER_BLOCK", "TNT",
@@ -372,7 +413,7 @@ window.SLOP_CODEX = {
       yield: 2,
       texture: "assets/textures/item/shotgun_shells.png",
       pdcCustom: true,
-      description: "Spread shells for Grandpa's Blunderbuss (2 shells per craft). Feeds directly from your inventory on right-click.",
+      description: "Spread shells for Grandpa's Blunderbuss (2 shells per craft). Feeds directly from inventory, hotbar, or off-hand on right-click.",
       grid: [
         "PAPER", null, "PAPER",
         "COPPER_BLOCK", "TNT", "COPPER_BLOCK",
@@ -398,7 +439,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/launcher_shells.png",
       pdcCustom: true,
-      description: "Explosive ordnance for The Tater Cannon and The Slop Obliterator (1 shell per craft). Feeds directly from your inventory on right-click.",
+      description: "Explosive ordnance for The Tater Cannon and The Slop Obliterator (1 shell per craft). Feeds directly from inventory, hotbar, or off-hand on right-click.",
       grid: [
         null, "TNT", null,
         "IRON_BLOCK", "TNT", "IRON_BLOCK",
@@ -523,7 +564,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/prime_dino_bait.png",
       pdcCustom: true,
-      description: "5-star prehistoric delicacy used to tame Velociraptor (3 feeds), Ankylosaurus (4 feeds), and Pterodactyl (3 feeds).",
+      description: "Taming bait for Turbo Chicken / Velociraptor (3 feeds), Angry Roomba / Ankylosaurus (4 feeds), and Sky Rat / Pterodactyl (3 feeds).",
       grid: [
         "GOLD_BLOCK", "COOKED_BEEF", "GOLD_BLOCK",
         "COOKED_BEEF", "GOLDEN_APPLE", "COOKED_BEEF",
@@ -547,7 +588,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/apex_trex_feast.png",
       pdcCustom: true,
-      description: "Includes a solid Gold Block toy inside. Required to tame Chonkzilla (Apex T-Rex, 3 feasts).",
+      description: "Apex taming feast required for Chonkzilla / T-Rex (3 feasts).",
       grid: [
         "DIAMOND_BLOCK", "GOLDEN_APPLE", "DIAMOND_BLOCK",
         "GOLDEN_CARROT", "GOLD_BLOCK", "GOLDEN_CARROT",
@@ -591,7 +632,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["Hitscan", "Fast 0.35s fire cycle", "1.25x headshot multiplier", "Fires directly from inventory on right-click"]
+      traits: ["Hitscan", "Fast 0.35s fire cycle", "1.25x headshot multiplier", "Fires directly from inventory, hotbar, or off-hand on right-click"]
     },
     {
       id: "marksman_rifle",
@@ -615,7 +656,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["Zero spread", "100-block hitscan range", "1.5x headshot (24.0 raw)", "Fires directly from inventory on right-click"]
+      traits: ["Zero spread", "100-block hitscan range", "1.5x headshot (24.0 raw)", "Fires directly from inventory, hotbar, or off-hand on right-click"]
     },
     {
       id: "boomstick_shotgun",
@@ -639,7 +680,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 7,
       falloffMinMultiplier: 0.4,
-      traits: ["6 pellets x 3.6 dmg (21.6 point-blank)", "Falloff past 7b (min 40%)", "Fires directly from inventory on right-click"]
+      traits: ["6 pellets x 3.6 dmg (21.6 point-blank)", "Falloff past 7b (min 40%)", "Fires directly from inventory, hotbar, or off-hand on right-click"]
     },
     {
       id: "grenade_launcher",
@@ -663,7 +704,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 4,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["3.2-block blast radius", "Deals 4 HP damage to reinforced walls", "Fires directly from inventory on right-click"]
+      traits: ["3.2-block blast radius", "Deals 4 HP damage to reinforced walls", "Fires directly from inventory, hotbar, or off-hand on right-click"]
     },
     {
       id: "slop_obliterator",
@@ -687,7 +728,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["Non-craftable Mythic drop (0.5%-0.8% Tank Mobs, 1.5% Slop Drops)", "120b zero-spread explosive hitscan (3.5b blast, 0 wall dmg)", "Fires directly from inventory on right-click"]
+      traits: ["Non-craftable Mythic drop (0.5%-0.8% Tank Mobs, 1.5% Slop Drops)", "120b zero-spread explosive hitscan (3.5b blast, 0 wall dmg)", "Fires directly from inventory, hotbar, or off-hand on right-click"]
     }
   ],
 
@@ -706,22 +747,22 @@ window.SLOP_CODEX = {
     rules: {
       allowInSafezone: false,
       allowInEnemyClaims: false,
-      stealableSummary: "Any player can steal, ride, pick up (Shift+Right-click when empty), or damage a parked vehicle in Wilderness or online-raidable claims. Parked vehicles are protected inside SafeZone (owner only) and inside offline faction claims (members & allies only).",
+      stealableSummary: "Parked vehicles in Wilderness or online-raidable claims can be boarded, damaged, or picked up (Shift+Right-click when empty) by any player. Parked vehicles are locked inside SafeZone (owner only) and inside offline faction claims (members and allies only).",
       controls: [
-        "Right-click ground with key to deploy",
-        "Click anywhere on the car or plane (wings, nose, cockpit, hood) to board immediately",
-        "Airplane Flight: Hold W to Throttle Up, Hold S to Airbrake / Slow Down, release for Cruise Hold",
-        "Airplane Takeoff & Climb: Hold Space or Look Up to take off and climb; Look Down to descend",
-        "Right-click with a Slop Gas Can (parked or while seated mid-flight) to refuel (+60.0 fuel)",
-        "Wear & Iron Block Repair: Driving/flying wears down vehicle Condition over time (smoke warning <35%, breaks down at 0% — airplanes safely glide). Right-click with a Block of Iron (parked or mid-flight) to channel a 4-second repair (+50 condition). Condition persists on pickup.",
-        "Shift + Right-click empty vehicle with an empty hand to pick up (preserves fuel)"
+        "Deploy: Right-click ground with vehicle key",
+        "Board: Right-click any part of the vehicle (hull, wings, nose, cockpit, or hood)",
+        "Airplane Throttle: Hold W to accelerate, hold S to airbrake, release for cruise hold",
+        "Airplane Pitch: Hold Space or look up to take off and climb; look down to descend",
+        "Refuel: Right-click with a Slop Gas Can while parked or seated (+60.0 fuel)",
+        "Condition & Repair: Operation degrades condition (smoke below 35%, breakdown at 0%; airplanes glide safely). Right-click with a Block of Iron (parked or mid-flight) for a 4s repair channel (+50 condition). Condition persists on pickup.",
+        "Pickup: Shift+Right-click an empty vehicle with an empty hand (preserves fuel and condition)"
       ]
     },
     items: [
       {
         id: "civic",
         name: "Grey Honda Civic",
-        role: "All-Terrain Ground Whip",
+        role: "All-Terrain Ground Sedan",
         hp: 80,
         maxFuel: 100.0,
         fuelBurnPerSecond: 0.45,
@@ -802,7 +843,7 @@ window.SLOP_CODEX = {
       tameFeeds: 4,
       abilityName: "Tail Slam",
       abilityCooldown: 8,
-      abilitySummary: "5-block AoE tail slam dealing 4.0 damage with heavy 1.60 knockback every 8s.",
+      abilitySummary: "5-block AoE tail slam dealing 4.0 damage and 1.60 knockback every 8s.",
       minDistanceFromSpawn: 540,
       spawnChance: "8.0%",
       worlds: ["Overworld"],
@@ -823,7 +864,7 @@ window.SLOP_CODEX = {
       tameFeeds: 3,
       abilityName: "Stomp Roar",
       abilityCooldown: 10,
-      abilitySummary: "7-block AoE seismic stomp dealing 8.0 damage with massive 1.80 knockback every 10s.",
+      abilitySummary: "7-block AoE seismic stomp dealing 8.0 damage and 1.80 knockback every 10s.",
       minDistanceFromSpawn: 650,
       spawnChance: "4.0%",
       worlds: ["Overworld"],
@@ -859,7 +900,7 @@ window.SLOP_CODEX = {
       intervalSeconds: 2.0,
       maxBlocksPerSmash: 12,
       lungeVerticalThreshold: 2.5,
-      summary: "100% Untrappable: Overworld bosses spawn strictly on the open surface (never in caves) with max 1 boss per 160 blocks. They shatter Boats & Minecarts on contact, remember attackers through half-slab gaps, unleash a 3x4x3 Creeper-style breach blast (up to 12 blocks every 2s in Wilderness and engaged online claims — never SafeZone, containers, or offline claims), and phase-slam directly next to anyone trying to cheese them from pits, cages, or pillars."
+      summary: "Overworld bosses spawn strictly on the open surface (never underground in caves, max 1 boss per 160 blocks, no X-ray glow). Every boss features a scaled 3D hitbox, 6 Armor / 2 Toughness (~24% DR), and a live Boss HP ActionBar readout on hit. Bosses are 100% untrappable: they shatter Boats and Minecarts on contact, track attackers across half-slab gaps, detonate 3×4×3 Creeper-style breach blasts (up to 12 blocks every 2s in Wilderness and engaged online claims; never SafeZone, containers, or offline claims), and execute a Phase-Slam teleport strike (4.0 shockwave damage) onto players attacking from pits, cages, water currents, or pillars."
     },
     uniqueDrops: [
       {
@@ -886,7 +927,8 @@ window.SLOP_CODEX = {
         attackDamage: 24,
         speed: 0.28,
         knockbackResistance: 1.0,
-        armor: "6 Armor / 2 Toughness (~24% DR, scaled 3D hitbox)",
+        hitboxScale: 1.75,
+        armor: "6 Armor / 2 Toughness (~24% DR · 1.75× 3D hitbox)",
         weapon: "Heavy Battleaxe (24 Base Melee)",
         buffs: ["Fire Resistance I"],
         spawnWorld: "Overworld (Surface Only)",
@@ -915,7 +957,8 @@ window.SLOP_CODEX = {
         attackDamage: 22,
         speed: 0.24,
         knockbackResistance: 1.0,
-        armor: "6 Armor / 2 Toughness (~24% DR, scaled 3D hitbox)",
+        hitboxScale: 1.85,
+        armor: "6 Armor / 2 Toughness (~24% DR · 1.85× 3D hitbox)",
         weapon: "Siege Broadsword (22 Base Melee + Strength I)",
         buffs: ["Strength I"],
         spawnWorld: "Overworld (Surface Only)",
@@ -944,7 +987,8 @@ window.SLOP_CODEX = {
         attackDamage: 25,
         speed: 0.3,
         knockbackResistance: 1.0,
-        armor: "6 Armor / 2 Toughness (~24% DR, scaled 3D hitbox)",
+        hitboxScale: 1.55,
+        armor: "6 Armor / 2 Toughness (~24% DR · 1.55× 3D hitbox)",
         weapon: "Molten Greatsword (25 Base Melee)",
         buffs: ["Fire Resistance I"],
         spawnWorld: "The Nether",
@@ -972,7 +1016,7 @@ window.SLOP_CODEX = {
       silentRaids: true,
       waterBlocksExplosions: true,
       allowEnemyContainerAccess: false,
-      summary: "Bases can ONLY be raided while at least 1 defender is online, or within 20 minutes after the last member logs off (prevents combat-logging). Past that window, offline bases are 100% untouchable."
+      summary: "Claims can only be raided while at least 1 defender is online, or within 20 minutes after the last member disconnects. Outside that window, offline claims are 100% immune to raid damage and infiltration."
     },
     homeTurf: {
       standardDamageMultiplier: 0.85,
@@ -1058,7 +1102,7 @@ window.SLOP_CODEX = {
         regenSuppressionSeconds: 300,
         waterBlocks: true,
         defusableWithShears: true,
-        riskPenalty: "324 TNT + 4 Gold Blocks + 1 Diamond Block per block. 8s fuse can be defused with Shears (drops intact). Blocked by water.",
+        riskPenalty: "Costs 324 TNT, 4 Gold Blocks, and 1 Diamond Block per charge. 8s fuse can be defused with Shears (drops intact). Blocked by water.",
         bestFor: "Chunking through high-HP Obsidian walls and locking down wall regeneration for 5 minutes."
       }
     ]
@@ -1071,10 +1115,10 @@ window.SLOP_CODEX = {
     dailyHotItem: {
       enabled: true,
       multiplier: 2.0,
-      summary: "One deterministic /shop sellable item per UTC day pays 2.0x with ZERO diminishing-return penalty."
+      summary: "One deterministic /shop sell item per UTC day pays 2.0× base price with zero diminishing returns."
     },
     diminishingReturns: {
-      appliesTo: "Server /shop selling ONLY (Chest Shops, Contracts, Biome Discovery, Jackpots, Tank Mobs, Bounties, and Slop Drops are NEVER penalized).",
+      appliesTo: "Applies only to server /shop selling. Player [Shop] Chest Shops, Daily Contracts, Biome Discovery, Jackpots, Tank Mobs, Bounties, and Slop Drops always pay 100%.",
       formula: "Effective Multiplier = Daily × Monthly × Yearly (UTC calendar windows)",
       daily: [
         { threshold: 0, multiplier: 1.0, label: "$0 – $500" },
@@ -1135,7 +1179,7 @@ window.SLOP_CODEX = {
         "B <buy> : S <sell>",
         "<optional item name>"
       ],
-      summary: "Place a sign on any chest inside your faction claim using [Shop] format (Spawn SafeZone is 100% uneditable; public Crafting, Anvil, Lv.30 Enchanting, Brewing Stand & Ender Chest stations are open to all at Spawn). Zero diminishing returns — player-to-player trade is always 100% full value."
+      summary: "Mount a [Shop] sign on any chest inside your own faction claim (never inside the uneditable Spawn SafeZone, which provides public Crafting, Anvil, Smithing, Lv.30 Enchanting, pre-fueled Brewing Stands, and Ender Chests). Player-to-player trade pays 100% value with zero diminishing returns."
     }
   },
 
@@ -1159,12 +1203,13 @@ window.SLOP_CODEX = {
       regenAmountPer15s: 2,
       antiLavacastMaxLavaY: 95,
       antiLavacastMaxCobbleY: 85,
-      summary: "Claims are invisible (no wilderness border spam). New claims mature after 10 minutes, must stay within 2 chunks of your existing territory, and maintain a 3-chunk anti-radar buffer from enemy claims."
+      diplomacySummary: "Manage relations via /f ally <faction>, /f neutral <faction> (alias /f unally), and /f enemy <faction>. Mutual ENEMY status is displayed on /f info, while /f map keeps enemy claims hidden from radar.",
+      summary: "Claims are invisible (no wilderness border alerts). New claims mature after 10 minutes, must stay within 2 chunks of your existing territory, and maintain a 3-chunk anti-radar buffer from enemy claims."
     },
     durability: {
       defaultHp: 15,
       defaultCoreHp: 30,
-      normalHouseNote: "Every claimed block has at least 15 HP (30 HP in Core/Citadel claims), so normal survival houses built from planks, logs, stone, bricks, or glass are genuinely raid-viable bases.",
+      normalHouseNote: "Every claimed block has at least 15 HP (30 HP in Core/Citadel claims), making wood, stone, brick, and glass survival builds raid-viable without requiring obsidian boxes.",
       blocks: [
         { block: "Wood / Glass / Terracotta (Default)", standardHp: 15, coreHp: 30 },
         { block: "Chests & Barrels", standardHp: 10, coreHp: 20 },
@@ -1211,10 +1256,11 @@ window.SLOP_CODEX = {
         { cmd: "/f unclaim", desc: "Unclaim the chunk you are standing in." },
         { cmd: "/f unclaimall", desc: "Release every chunk claimed by your faction." },
         { cmd: "/f core", desc: "Toggle Core/Citadel status on your current claim (up to 4 chunks, 2x block HP, 25% DR). Alias: /f citadel." },
-        { cmd: "/f ally <faction>", desc: "Request or accept a faction alliance." },
-        { cmd: "/f neutral <faction>", desc: "Reset diplomacy with a faction to neutral (aliases: /f unally, /f enemy)." },
-        { cmd: "/f map", desc: "Display a local chunk territory map around you." },
-        { cmd: "/f info [faction]", desc: "Inspect faction members, power, claims, and raid status." },
+        { cmd: "/f ally <faction>", desc: "Propose or accept an alliance with another faction." },
+        { cmd: "/f neutral <faction>", desc: "Reset alliance or enemy status with a faction to neutral. Alias: /f unally." },
+        { cmd: "/f enemy <faction>", desc: "Declare mutual ENEMY status with a faction (shown on /f info; enemy claims stay hidden on /f map)." },
+        { cmd: "/f map", desc: "Display nearby owned and allied chunk claims (enemy claims remain hidden from radar)." },
+        { cmd: "/f info [faction]", desc: "Inspect faction members, power, claim count, diplomacy status (ALLY / ENEMY), and raid state." },
         { cmd: "/f power [player]", desc: "Check your current power or another player's power." },
         { cmd: "/f list", desc: "List all active factions on the server." }
       ]
@@ -1228,7 +1274,8 @@ window.SLOP_CODEX = {
         { cmd: "/home [name]", desc: "Teleport to a personal home (10s warmup, 2m cooldown)." },
         { cmd: "/delhome [name]", desc: "Delete one of your personal homes." },
         { cmd: "/homes", desc: "List all of your saved personal homes." },
-        { cmd: "/spawn", desc: "Teleport to the central SafeZone hub (10s warmup, 2m cooldown)." }
+        { cmd: "/spawn", desc: "Teleport to the Grand Spawn Citadel at (0, 0) inside the 500b SafeZone (10s warmup, 2m cooldown)." },
+        { cmd: "Sleep in Overworld Bed", desc: "1-player sleep: 1 sleeping player skips night and thunderstorms to dawn." }
       ]
     },
     {
@@ -1246,6 +1293,7 @@ window.SLOP_CODEX = {
     {
       category: "Raiding & Defense",
       items: [
+        { cmd: "Right-click with Firearm", desc: "Fire weapon; feeds matching custom ammo directly from inventory, hotbar, or off-hand." },
         { cmd: "Right-click with Stick", desc: "Inspect remaining explosion durability HP on any claimed block." },
         { cmd: "Place Siege Banner", desc: "Plant in Wilderness within 64b of an online enemy claim to start a Loud Siege (2m warmup, 30m active, 4.0x wall dmg)." },
         { cmd: "Right-click with Lockpick", desc: "Silently channel open an online enemy door (20s), chest (35s), or wall (60s)." },
@@ -1258,8 +1306,9 @@ window.SLOP_CODEX = {
       category: "Vehicles & Mounts",
       items: [
         { cmd: "Right-click Ground (Vehicle Key)", desc: "Deploy your Grey Honda Civic or Slop Bush Plane." },
-        { cmd: "Shift + Right-click Vehicle", desc: "Pick up an empty vehicle back into your inventory (fuel preserved)." },
-        { cmd: "Right-click Vehicle (Slop Gas Can)", desc: "Refuel a vehicle (+60.0 fuel)." },
+        { cmd: "Shift + Right-click Vehicle", desc: "Pick up an empty vehicle into your inventory (fuel and condition preserved)." },
+        { cmd: "Right-click Vehicle (Slop Gas Can)", desc: "Refuel a vehicle while parked or seated (+60.0 fuel)." },
+        { cmd: "Right-click Vehicle (Block of Iron)", desc: "Channel a 4s repair (+50 vehicle condition; works parked or mid-flight)." },
         { cmd: "Left-click in Civic", desc: "Honk the horn while driving." },
         { cmd: "Right-click Wild Dino (Bait / Feast)", desc: "Feed Michelin-Star Slop (3-4x) or The $10,000 Happy Meal (3x) to tame." }
       ]

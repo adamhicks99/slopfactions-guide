@@ -250,6 +250,24 @@
       });
     });
 
+    if (CODEX.spawnCitadel) {
+      var sc = CODEX.spawnCitadel;
+      list.push({
+        title: 'Grand Spawn Citadel ' + (sc.coordinates || '(0, 0)'),
+        sub: (sc.safezoneRadius || 500) + 'b SafeZone · Lv.30 Enchanting · Pre-Fueled Brewing · Airfield · Cardinal Viaducts',
+        cat: 'Spawn',
+        route: 'overview',
+        keywords: ('grand spawn citadel safezone 0 0 sanctuary uneditable lv.30 enchanting altar brewing stand alchemist blaze powder great forge anvil smithing airfield runway bush plane tavern koi lagoon nether bastion portal viaduct water cliff drop bubble elevator').toLowerCase()
+      });
+      list.push({
+        title: '1-Player Sleep',
+        sub: sc.sleepSummary || '1 sleeping player skips night and thunderstorms to dawn.',
+        cat: 'Rule',
+        route: 'overview',
+        keywords: '1-player one player sleep bed dawn night skip thunderstorm overworld'
+      });
+    }
+
     (CODEX.recipes || []).forEach(function (rec) {
       list.push({
         title: rec.name,
@@ -408,17 +426,33 @@
      ======================================================================== */
   function renderOverview(article) {
     var meta = CODEX.meta || {};
+    var citadel = CODEX.spawnCitadel || {};
     var packVer = meta.packVersion || 'v5';
     var packPath = meta.packDownloadPath || 'slopfactions-resourcepack-v5.zip';
+
+    var districtCardsHtml = (citadel.districts || []).map(function (d) {
+      return '<div class="panel">'
+        + '<div class="panel-header"><h3 class="panel-title">' + esc(d.name) + '</h3><span class="badge badge--accent">' + esc(d.badge || d.zone) + '</span></div>'
+        + '<p style="margin:0;font-size:0.86rem;">' + esc(d.details) + '</p>'
+        + '</div>';
+    }).join('');
+
+    var transitListHtml = (citadel.transit || []).map(function (t) {
+      var parts = String(t).split(':');
+      if (parts.length > 1) {
+        return '<li><strong>' + esc(parts[0]) + ':</strong>' + esc(parts.slice(1).join(':')) + '</li>';
+      }
+      return '<li>' + esc(t) + '</li>';
+    }).join('');
 
     article.innerHTML = ''
       + '<div class="page-kicker">Start Here &middot; Field Manual</div>'
       + '<h1 class="page-title">SlopFactions Codex</h1>'
-      + '<p class="page-lead">Technical reference for the SlopFactions Paper ' + esc(meta.serverVersion ? meta.serverVersion.replace(/^Paper\s+/i, '') : '26.4.1') + ' survival factions server. Every stat, crafting recipe, damage formula, and 3D model in this codex is extracted directly from live server configs and the ' + esc(packVer) + ' resource pack.</p>'
+      + '<p class="page-lead">Technical field manual for the SlopFactions ' + esc(meta.serverVersion || 'Paper 26.4.1') + ' survival factions server. Stats, 3&times;3 recipes, damage formulas, and 3D models reflect live server configuration and the ' + esc(packVer) + ' resource pack.</p>'
 
       + '<div class="spec-strip">'
       + '  <div class="spec-cell"><div class="spec-label">Engine</div><div class="spec-value">' + esc(meta.serverVersion || 'Paper 26.4.1') + '</div><div class="spec-note">Custom Factions Plugin</div></div>'
-      + '  <div class="spec-cell"><div class="spec-label">SafeZone</div><div class="spec-value">' + fmtNum(meta.safezoneRadius || 500) + 'b</div><div class="spec-note">Central hub at 0, 0</div></div>'
+      + '  <div class="spec-cell"><div class="spec-label">SafeZone</div><div class="spec-value">' + fmtNum(meta.safezoneRadius || 500) + 'b</div><div class="spec-note">Grand Citadel at 0, 0</div></div>'
       + '  <div class="spec-cell"><div class="spec-label">World Border</div><div class="spec-value">' + fmtNum(meta.worldBorderRadius || 6000) + 'b</div><div class="spec-note">Radius from origin</div></div>'
       + '  <div class="spec-cell"><div class="spec-label">Currency</div><div class="spec-value">' + esc(meta.currencyName || 'SlopCoins') + '</div><div class="spec-note">' + esc(meta.currencySymbol || '$') + fmtNum(meta.startingBalance || 100) + ' starting balance</div></div>'
       + '</div>'
@@ -434,31 +468,49 @@
       + '<section class="doc-section">'
       + '  <h2 id="quick-start">4-Step Quick Start</h2>'
       + '  <div class="step-list">'
-      + '    <div class="step-item"><div class="step-num">STEP 01</div><h3 class="step-title">Install Resource Pack ' + esc(packVer) + '</h3><p class="step-desc">Accept the server prompt or install <code class="inline-code">' + esc(packPath) + '</code> manually so custom guns, 3D Honda Civics, Bush Planes, 3D Dinosaurs, and 3D Tank Bosses render properly.</p></div>'
-      + '    <div class="step-item"><div class="step-num">STEP 02</div><h3 class="step-title">Found &amp; Claim Territory</h3><p class="step-desc">Travel past the 500-block SafeZone, run <code class="inline-code">/f create &lt;name&gt;</code>, and claim your base with <code class="inline-code">/f claim</code>. Promote up to 4 vital chunks with <code class="inline-code">/f core</code> for 2&times; block HP.</p></div>'
-      + '    <div class="step-item"><div class="step-num">STEP 03</div><h3 class="step-title">Earn Active SlopCoins</h3><p class="step-desc">Check <code class="inline-code">/contracts</code> for 3 daily zero-penalty tasks, sell today&rsquo;s 2&times; Hot Item in <code class="inline-code">/shop</code>, explore new biomes ($25 each), or hunt Tank Mobs past 600b.</p></div>'
-      + '    <div class="step-item"><div class="step-num">STEP 04</div><h3 class="step-title">Gear Up &amp; Defend</h3><p class="step-desc">Craft custom firearms, Watchstone perimeter alarms, or a 3D vehicle in the <a href="#/crafting">Crafting Workbench</a>. Keep a Stick handy to inspect wall HP.</p></div>'
+      + '    <div class="step-item"><div class="step-num">STEP 01</div><h3 class="step-title">Install Resource Pack ' + esc(packVer) + '</h3><p class="step-desc">Accept the server prompt or install <code class="inline-code">' + esc(packPath) + '</code> manually to render custom firearms, 3D Honda Civics, Bush Planes, Dinosaurs, and Tank Bosses.</p></div>'
+      + '    <div class="step-item"><div class="step-num">STEP 02</div><h3 class="step-title">Found &amp; Claim Territory</h3><p class="step-desc">Exit the 500-block SafeZone via any cardinal viaduct or cliff drop, run <code class="inline-code">/f create &lt;name&gt;</code>, and claim chunks with <code class="inline-code">/f claim</code>. Promote up to 4 chunks with <code class="inline-code">/f core</code> for 2&times; block HP.</p></div>'
+      + '    <div class="step-item"><div class="step-num">STEP 03</div><h3 class="step-title">Earn SlopCoins</h3><p class="step-desc">Complete 3 daily <code class="inline-code">/contracts</code>, sell today&rsquo;s 2&times; Hot Item in <code class="inline-code">/shop</code>, build <code class="inline-code">[Shop]</code> chests inside your faction claim, discover biomes ($25 each), or hunt Tank Bosses past 600b.</p></div>'
+      + '    <div class="step-item"><div class="step-num">STEP 04</div><h3 class="step-title">Arm &amp; Fortify</h3><p class="step-desc">Craft direct-feed firearms, Watchstone perimeter alarms, and 3D vehicles in the <a href="#/crafting">Crafting Workbench</a>. Right-click claimed blocks with a Stick to inspect remaining HP.</p></div>'
       + '  </div>'
       + '</section>'
 
       + '<section class="doc-section">'
-      + '  <h2 id="core-rules">Key Server Rules at a Glance</h2>'
+      + '  <h2 id="spawn-citadel">Grand Spawn Citadel (' + esc(citadel.coordinates || '(0, 0)') + ' &middot; ' + fmtNum(citadel.safezoneRadius || 500) + 'b SafeZone)</h2>'
+      + '  <p>' + esc(citadel.summary || '') + '</p>'
+      + '  <div class="split-grid">' + districtCardsHtml + '</div>'
+      + '  <div class="panel">'
+      + '    <div class="panel-header"><h3 class="panel-title">Cardinal Mountain Transit (All 4 Gates)</h3><span class="badge badge--info">N &middot; S &middot; E &middot; W</span></div>'
+      + '    <ul style="margin:0;">' + transitListHtml + '</ul>'
+      + '  </div>'
+      + '</section>'
+
+      + '<section class="doc-section">'
+      + '  <h2 id="core-rules">Core Server Rules</h2>'
       + '  <div class="split-grid">'
       + '    <div class="panel">'
-      + '      <div class="panel-header"><h3 class="panel-title">Offline Immunity</h3><span class="badge badge--safe">Protected</span></div>'
-      + '      <p>Bases can only be raided while at least 1 defender is online, or within <strong>20 minutes</strong> after the last defender logs out. Offline raiding is completely disabled.</p>'
+      + '      <div class="panel-header"><h3 class="panel-title">Offline Raid Immunity</h3><span class="badge badge--safe">Protected</span></div>'
+      + '      <p>Claims can only be raided while at least 1 member is online, or within <strong>20 minutes</strong> after the last member logs out. Offline raiding is disabled.</p>'
       + '    </div>'
       + '    <div class="panel">'
-      + '      <div class="panel-header"><h3 class="panel-title">Normal-House Friendly</h3><span class="badge badge--accent">15 / 30 HP</span></div>'
-      + '      <p>Every claimed block starts with at least <strong>15 HP</strong> (<strong>30 HP</strong> in Core claims). Wood, stone, brick, and glass survival houses are viable bases without needing obsidian cubes.</p>'
+      + '      <div class="panel-header"><h3 class="panel-title">Normal-House Durability</h3><span class="badge badge--accent">15 / 30 HP</span></div>'
+      + '      <p>Every claimed block has at least <strong>15 HP</strong> (<strong>30 HP</strong> in Core claims). Wood, stone, brick, and glass survival builds hold up without requiring obsidian boxes.</p>'
+      + '    </div>'
+      + '    <div class="panel">'
+      + '      <div class="panel-header"><h3 class="panel-title">Invisible Claims &amp; Diplomacy</h3><span class="badge badge--info">Stealth</span></div>'
+      + '      <p>Claims emit zero border alerts, mature in 10 minutes, and keep a 3-chunk enemy buffer. <code class="inline-code">/f enemy</code> declares mutual <code class="inline-code">ENEMY</code> status on <code class="inline-code">/f info</code> while <code class="inline-code">/f map</code> hides enemy claims.</p>'
+      + '    </div>'
+      + '    <div class="panel">'
+      + '      <div class="panel-header"><h3 class="panel-title">Direct-Feed Firearms</h3><span class="badge badge--accent">Right-Click</span></div>'
+      + '      <p>All 5 custom guns fire matching custom ammunition directly from your inventory, hotbar, or off-hand on right-click.</p>'
       + '    </div>'
       + '    <div class="panel">'
       + '      <div class="panel-header"><h3 class="panel-title">Stealable Vehicles</h3><span class="badge badge--danger">High Risk</span></div>'
-      + '      <p>Parked Civics and Bush Planes can be stolen or picked up by anyone in Wilderness or online-raidable claims. Store them inside SafeZone or an offline claim when unattended.</p>'
+      + '      <p>Parked Civics and Bush Planes can be boarded or picked up by anyone in Wilderness or online-raidable claims. Park inside SafeZone or an offline claim when unattended.</p>'
       + '    </div>'
       + '    <div class="panel">'
-      + '      <div class="panel-header"><h3 class="panel-title">Invisible Claims</h3><span class="badge badge--info">Stealth</span></div>'
-      + '      <p>Enemy claims do not spam enter/leave titles. New claims require a 10-minute warmup, 2-chunk connected placement, and a 3-chunk anti-radar buffer from enemy land.</p>'
+      + '      <div class="panel-header"><h3 class="panel-title">1-Player Sleep</h3><span class="badge badge--safe">Dawn Skip</span></div>'
+      + '      <p>' + esc(citadel.sleepSummary || '1 sleeping player in any Overworld bed skips night and thunderstorms to dawn.') + '</p>'
       + '    </div>'
       + '  </div>'
       + '</section>';
@@ -498,7 +550,7 @@
       + '<p class="page-lead">SlopFactions splits raiding into two distinct playstyles: <strong>Loud Sieges</strong> for heavy demolition and <strong>Sneaky Heists</strong> for silent infiltration. Both require active online defenders.</p>'
 
       + '<div class="callout callout--safe">'
-      + '  <div class="callout-title">Ironclad Offline Protection</div>'
+      + '  <div class="callout-title">Offline Raid Immunity</div>'
       + '  <p>' + esc(offline.summary || '') + '</p>'
       + '</div>'
 
@@ -602,7 +654,15 @@
       + '</section>'
 
       + '<section class="doc-section">'
-      + '  <h2 id="anti-grief-teleports">Anti-Lavacast &amp; Teleport Timers</h2>'
+      + '  <h2 id="anti-grief-teleports">Diplomacy, Anti-Lavacast &amp; Teleport Timers</h2>'
+      + '  <div class="panel" style="margin-bottom:14px;">'
+      + '    <div class="panel-header"><h3 class="panel-title">Faction Diplomacy &amp; Radar Stealth</h3><span class="badge badge--info">Hidden Radar</span></div>'
+      + '    <ul class="kv-list">'
+      + '      <li><span class="kv-key">Alliance</span><span class="kv-val">/f ally &lt;faction&gt;</span></li>'
+      + '      <li><span class="kv-key">Neutral Reset</span><span class="kv-val">/f neutral &lt;faction&gt; (alias: /f unally)</span></li>'
+      + '      <li><span class="kv-key">Mutual Enemy</span><span class="kv-val">/f enemy &lt;faction&gt; (shown on /f info; hidden on /f map)</span></li>'
+      + '    </ul>'
+      + '  </div>'
       + '  <div class="split-grid">'
       + '    <div class="panel">'
       + '      <div class="panel-header"><h3 class="panel-title">Anti-Lavacast Guard</h3><span class="badge badge--info">Active</span></div>'
@@ -709,7 +769,12 @@
     article.innerHTML = ''
       + '<div class="page-kicker">Gear &amp; Vehicles &middot; Firearms</div>'
       + '<h1 class="page-title">Arsenal &amp; Guns</h1>'
-      + '<p class="page-lead">All 5 custom firearms with exact hitscan/projectile stats, headshot multipliers, magazine capacity, and reload timings. Click any column header to sort.</p>'
+      + '<p class="page-lead">All 5 custom firearms with hitscan/projectile ballistics, headshot multipliers, magazine capacity, and reload timings. Click any column header to sort.</p>'
+
+      + '<div class="callout callout--info">'
+      + '  <div class="callout-title">Direct Inventory Ammo Feed</div>'
+      + '  <p>Every firearm consumes its matching custom ammunition (<strong>Spicy Pellets</strong>, <strong>Buckshot Slop</strong>, or <strong>Forbidden Potatoes</strong>) directly from your inventory, hotbar, or off-hand on right-click.</p>'
+      + '</div>'
 
       + '<section class="doc-section">'
       + '  <h2 id="gun-catalog">Firearms Catalog</h2>'
@@ -718,7 +783,7 @@
 
       + '<section class="doc-section">'
       + '  <h2 id="ttk-calculator">Combat Damage &amp; TTK Calculator</h2>'
-      + '  <p>Simulate exact Minecraft 1.21+ armor, toughness, Protection IV, Home Turf DR, and Lockpick Exposed multipliers against a 20 HP player.</p>'
+      + '  <p>Simulate Paper 26.4.1 armor, toughness, Protection IV, Home Turf DR, and Lockpick Exposed multipliers against a 20 HP player.</p>'
       + '  <div class="tool-mount" id="combat-calc-mount"></div>'
       + '</section>';
 
@@ -949,10 +1014,20 @@
         + '</tr>';
     }).join('');
 
+    function recipeRawText(recipeId, fallback) {
+      var rec = (CODEX.recipes || []).find(function (r) { return r.id === recipeId; });
+      if (!rec || !rec.rawMaterials || !rec.rawMaterials.length) return fallback;
+      return rec.rawMaterials.map(function (m) { return m.count + '× ' + m.item; }).join(', ');
+    }
+
+    var minSpawn = dinos.reduce(function (acc, d) { return Math.min(acc, d.minDistanceFromSpawn || 9999); }, 9999);
+    var maxSpawn = dinos.reduce(function (acc, d) { return Math.max(acc, d.minDistanceFromSpawn || 0); }, 0);
+    var spawnSpan = (minSpawn <= maxSpawn) ? (minSpawn + '&ndash;' + maxSpawn) : '520&ndash;650';
+
     article.innerHTML = ''
       + '<div class="page-kicker">Gear &amp; Vehicles &middot; Rideable Mounts</div>'
       + '<h1 class="page-title">Dinosaurs</h1>'
-      + '<p class="page-lead">4 rideable prehistoric mounts rendered with custom 3D resource-pack models. Each spawns in the Overworld past 550&ndash;750 blocks and carries a dedicated active ability.</p>'
+      + '<p class="page-lead">4 rideable prehistoric mounts rendered with custom 3D resource-pack models. Each spawns in the Overworld past ' + spawnSpan + ' blocks and carries a dedicated active ability.</p>'
 
       + '<section class="doc-section">'
       + '  <h2 id="dino-3d-viewer">Interactive 3D Dinosaur Viewer</h2>'
@@ -978,11 +1053,11 @@
       + '  <div class="split-grid">'
       + '    <div class="panel">'
       + '      <div class="panel-header"><h3 class="panel-title">Michelin-Star Slop</h3><a href="#/crafting?recipe=prime_dino_bait" class="badge badge--accent">Open Workbench &rarr;</a></div>'
-      + '      <p>Used to tame <strong>Turbo Chicken</strong> (3 feeds), <strong>Angry Roomba</strong> (4 feeds), and <strong>Sky Rat</strong> (3 feeds). Crafted from 4 Netherite Ingots, 4 Steak, and 1 Enchanted Golden Apple.</p>'
+      + '      <p>Tames <strong>Turbo Chicken</strong> (3 feeds), <strong>Angry Roomba</strong> (4 feeds), and <strong>Sky Rat</strong> (3 feeds). Crafted from ' + esc(recipeRawText('prime_dino_bait', '4 Block of Gold, 4 Steak, 1 Golden Apple')) + '.</p>'
       + '    </div>'
       + '    <div class="panel">'
       + '      <div class="panel-header"><h3 class="panel-title">The $10,000 Happy Meal</h3><a href="#/crafting?recipe=apex_trex_feast" class="badge badge--accent">Open Workbench &rarr;</a></div>'
-      + '      <p>Required exclusively for <strong>Chonkzilla (T-Rex)</strong> (3 feasts). Crafted from 4 Netherite Ingots, 2 Enchanted Golden Apples, 2 Golden Carrots, and 1 Nether Star.</p>'
+      + '      <p>Required for <strong>Chonkzilla (T-Rex)</strong> (3 feasts). Crafted from ' + esc(recipeRawText('apex_trex_feast', '4 Block of Diamond, 2 Golden Apple, 2 Golden Carrot, 1 Block of Gold')) + '.</p>'
       + '    </div>'
       + '  </div>'
       + '</section>';
@@ -1071,7 +1146,14 @@
     article.innerHTML = ''
       + '<div class="page-kicker">Gear &amp; Vehicles &middot; World Bosses</div>'
       + '<h1 class="page-title">Tank Mobs</h1>'
-      + '<p class="page-lead">Rare armored wilderness elites (140&ndash;160 HP, 22&ndash;25 attack damage, custom 3D resource-pack boss models) that drop SlopCoins, Echo Shards, Compressed TNT, and non-craftable mythic gear.</p>'
+      + '<p class="page-lead">Armored world bosses (140&ndash;160 HP, 22&ndash;25 melee damage, 6 Armor / 2 Toughness, scaled 3D hitboxes, live Boss HP ActionBar) dropping SlopCoins, Echo Shards, Compressed TNT, and non-craftable mythic gear.</p>'
+
+      + '<div class="spec-strip">'
+      + '  <div class="spec-cell"><div class="spec-label">Overworld Spawns</div><div class="spec-value">Surface Only</div><div class="spec-note">Never underground &middot; No X-ray glow</div></div>'
+      + '  <div class="spec-cell"><div class="spec-label">Mitigation</div><div class="spec-value">6 Armor / 2 Tough</div><div class="spec-note">~24% DR &middot; 1.55&times;&ndash;1.85&times; 3D hitbox</div></div>'
+      + '  <div class="spec-cell"><div class="spec-label">Hit Telemetry</div><div class="spec-value">Live ActionBar</div><div class="spec-note">Real-time HP bar &amp; damage delta</div></div>'
+      + '  <div class="spec-cell"><div class="spec-label">Anti-Cheese</div><div class="spec-value">3&times;4&times;3 + Phase-Slam</div><div class="spec-note">Shatters boats &amp; minecarts</div></div>'
+      + '</div>'
 
       + '<section class="doc-section">'
       + '  <h2 id="mob-3d-viewer">Interactive 3D Tank Boss Viewer</h2>'
@@ -1083,7 +1165,7 @@
       + '</section>'
 
       + '<div class="callout callout--warn">'
-      + '  <div class="callout-title">Wilderness Anti-Trapping AI</div>'
+      + '  <div class="callout-title">100% Untrappable Boss AI</div>'
       + '  <p>' + esc(antiTrap.summary || '') + '</p>'
       + '</div>'
 

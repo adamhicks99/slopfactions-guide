@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlopFactions — Friends Guide &amp; Server Portal</title>
+  <meta name="description" content="Official Friends Guide & Server Portal for SlopFactions (Paper 26.4.1): custom Breach TNT &amp; stealth crafting recipes, territory rules, tank mob bestiary, and commands." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#quick-start" class="brand" aria-label="SlopFactions Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path d="M16 2L28 7V15.5C28 22.8 22.8 28.4 16 30C9.2 28.4 4 22.8 4 15.5V7L16 2Z" fill="#181c28" stroke="#d9823b" stroke-width="2" />
+            <path d="M16 7.5L22.5 16L16 24.5L9.5 16L16 7.5Z" fill="#a86bf5" fill-opacity="0.28" stroke="#c084fc" stroke-width="1.6" />
+            <circle cx="16" cy="16" r="2.6" fill="#f0b354" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SlopFactions</span>
+          <span class="brand-sub">Friends Guide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#quick-start" class="nav-link active">Quick-Start</a></li>
+          <li><a href="#crafting" class="nav-link">Crafting</a></li>
+          <li><a href="#rules" class="nav-link">Raid Rules</a></li>
+          <li><a href="#bestiary" class="nav-link">Tank Mobs</a></li>
+          <li><a href="#commands" class="nav-link">Commands</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="version-pill" title="Minecraft Server Edition">
+          <span class="status-dot" aria-hidden="true"></span>
+          Paper 26.4.1
+        </span>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Quick-Start -->
+    <section id="quick-start" class="section hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow-row">
+              <span class="badge badge-copper">Paper 26.4.1</span>
+              <span class="badge badge-amethyst">Max 10 Friends</span>
+              <span class="badge badge-emerald">Offline-Safe Raids</span>
+            </div>
+
+            <h1 class="hero-title">
+              Stealth Factions.<br />
+              <span class="gradient-text">Cozy Survival.</span>
+            </h1>
+
+            <p class="hero-lead">
+              A private, low-stress factions server built for our 10-player friend group.
+              Build normal houses instead of obsidian cubes, hunt hidden bases with stealth tech,
+              and spin the server up on-demand straight from Discord.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#crafting" class="btn btn-primary">Explore Custom Recipes</a>
+              <a href="#commands" class="btn btn-secondary">Browse Commands</a>
+            </div>
+
+            <div class="hero-stats" role="list" aria-label="Key server specifications">
+              <div class="stat-tile" role="listitem">
+                <span class="stat-label">Spawn Hub</span>
+                <strong class="stat-value">0, 0 Oak Village</strong>
+                <span class="stat-meta">500-block SafeZone</span>
+              </div>
+              <div class="stat-tile" role="listitem">
+                <span class="stat-label">World Border</span>
+                <strong class="stat-value">6,000 Blocks</strong>
+                <span class="stat-meta">Tight, active frontier</span>
+              </div>
+              <div class="stat-tile" role="listitem">
+                <span class="stat-label">Crew Size</span>
+                <strong class="stat-value">10 Players Max</strong>
+                <span class="stat-meta">Whitelisted friends only</span>
+              </div>
+              <div class="stat-tile" role="listitem">
+                <span class="stat-label">Power Control</span>
+                <strong class="stat-value">Discord Bot</strong>
+                <span class="stat-meta">/start &middot; /stop &middot; /status</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- World Ring Overview Card -->
+          <aside class="hero-card" aria-label="World layout and Discord server controls">
+            <div class="card-header-row">
+              <h2 class="card-title-sm">World Layout</h2>
+              <span class="mono-tag">Overworld Map</span>
+            </div>
+
+            <div class="world-diagram" aria-label="Concentric map showing 0,0 Oak Village inside 500-block SafeZone and 6,000-block World Border">
+              <svg viewBox="0 0 320 260" class="world-svg" role="img" aria-label="World zones diagram">
+                <defs>
+                  <radialGradient id="safeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#3fb984" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#3fb984" stop-opacity="0.03" />
+                  </radialGradient>
+                  <radialGradient id="wildGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#a86bf5" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#d9823b" stop-opacity="0.04" />
+                  </radialGradient>
+                </defs>
+                <!-- World Border -->
+                <circle cx="160" cy="130" r="112" fill="url(#wildGlow)" stroke="#d9823b" stroke-width="1.5" stroke-dasharray="5 4" />
+                <!-- Wilderness Orbit Dots -->
+                <circle cx="88" cy="76" r="3" fill="#c084fc" />
+                <circle cx="235" cy="96" r="3" fill="#f0b354" />
+                <circle cx="212" cy="196" r="3" fill="#e5534b" />
+                <circle cx="98" cy="186" r="3" fill="#c084fc" />
+                <!-- SafeZone -->
+                <circle cx="160" cy="130" r="46" fill="url(#safeGlow)" stroke="#3fb984" stroke-width="1.8" />
+                <!-- Oak Village 0,0 -->
+                <circle cx="160" cy="130" r="8" fill="#f0b354" stroke="#0b0d12" stroke-width="2" />
+
+                <!-- Labels -->
+                <text x="160" y="13" text-anchor="middle" fill="#f0b354" font-size="10.5" font-family="monospace">6,000-BLOCK WORLD BORDER</text>
+                <text x="160" y="76" text-anchor="middle" fill="#3fb984" font-size="10" font-family="monospace">500-BLOCK SAFEZONE</text>
+                <text x="160" y="154" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="600" font-family="sans-serif">Oak Village (0, 0)</text>
+                <text x="160" y="226" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="sans-serif">Hidden Claims &amp; Random Tank Mobs</text>
+              </svg>
+            </div>
+
+            <div class="discord-box">
+              <div class="discord-box-header">
+                <span class="discord-dot" aria-hidden="true"></span>
+                <span>Discord On-Demand Controls</span>
+              </div>
+              <p class="discord-desc">Anyone in the group can boot or stop the server from Discord—click a command to copy:</p>
+              <div class="discord-cmd-list">
+                <button type="button" class="cmd-chip" data-copy="/start" title="Copy /start">
+                  <code>/start</code>
+                  <span>Boot server</span>
+                </button>
+                <button type="button" class="cmd-chip" data-copy="/status" title="Copy /status">
+                  <code>/status</code>
+                  <span>Check uptime</span>
+                </button>
+                <button type="button" class="cmd-chip" data-copy="/stop" title="Copy /stop">
+                  <code>/stop</code>
+                  <span>Graceful stop</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Quick-Start 3-Step Strip -->
+        <div class="quickstart-steps">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Wake the Server</h3>
+            <p>Drop <code>/start</code> in our Discord channel and check <code>/status</code> until the Paper 26.4.1 world is live. When the last friend logs off, run <code>/stop</code>.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Gear Up at Oak Village</h3>
+            <p>You spawn at <code>0, 0</code> inside a cozy Oak Village surrounded by a <strong>500-block SafeZone</strong>. Trade with <code>/shop</code>, check <code>/bounty</code>, and team up safely.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Disappear Into the Frontier</h3>
+            <p>Travel past 500 blocks (within the <strong>6,000-block border</strong>), create a faction with <code>/f create</code>, and build a real house—enemy claims stay completely invisible.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3x3 Crafting Recipe Viewer -->
+    <section id="crafting" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Custom Workbench</span>
+            <h2 class="section-title">Interactive 3&times;3 Crafting Recipes</h2>
+          </div>
+          <p class="section-desc">
+            Select any SlopFactions custom item below to inspect its exact 3&times;3 crafting grid, raw material cost, and special rules. Hover or click any slot for item details.
+          </p>
+        </div>
+
+        <!-- Recipe Selector Tabs -->
+        <div id="recipe-tabs" class="recipe-tabs" role="tablist" aria-label="Custom crafting recipes">
+          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="compressed-tnt">
+            <span class="tab-tag tag-copper">Tier 1</span>
+            <span class="tab-name">Compressed TNT</span>
+            <span class="tab-sub">9&times; TNT</span>
+          </button>
+          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="double-compressed-tnt">
+            <span class="tab-tag tag-copper">Tier 2</span>
+            <span class="tab-name">Double-Compressed</span>
+            <span class="tab-sub">81&times; TNT</span>
+          </button>
+          <button type="button" class="recipe-tab active" role="tab" aria-selected="true" data-recipe="breach-tnt">
+            <span class="tab-tag tag-crimson">Tier 3 &bull; Siege</span>
+            <span class="tab-name">Breach TNT</span>
+            <span class="tab-sub">324&times; TNT!</span>
+          </button>
+          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="scout-compass">
+            <span class="tab-tag tag-amethyst">Intel</span>
+            <span class="tab-name">Scout Compass</span>
+            <span class="tab-sub">400-Block Ping</span>
+          </button>
+          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="elevator-block">
+            <span class="tab-tag tag-emerald">Utility</span>
+            <span class="tab-name">Elevator Block</span>
+            <span class="tab-sub">Jump / Sneak</span>
+          </button>
+          <button type="button" class="recipe-tab" role="tab" aria-selected="false" data-recipe="stealth-watchstone">
+            <span class="tab-tag tag-amethyst">Defense</span>
+            <span class="tab-name">Stealth Watchstone</span>
+            <span class="tab-sub">Silent Alarm</span>
+          </button>
+        </div>
+
+        <!-- Breach Chain Quick Stepper (visible/highlighted for TNT chain) -->
+        <div id="breach-chain-bar" class="chain-bar" aria-label="Breach TNT 3-tier progression">
+          <span class="chain-label">3-Tier Breach Chain:</span>
+          <button type="button" class="chain-step" data-recipe="compressed-tnt">
+            <strong>T1</strong> Compressed TNT <small>(9 TNT)</small>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="chain-step" data-recipe="double-compressed-tnt">
+            <strong>T2</strong> Double-Compressed <small>(81 TNT)</small>
+          </button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="chain-step active" data-recipe="breach-tnt">
+            <strong>T3</strong> Breach TNT <small>(324 TNT + 4 Netherite + 1 Star)</small>
+          </button>
+        </div>
+
+        <!-- Crafting Workbench Panel -->
+        <div class="workbench-panel">
+          <!-- Left: Minecraft 3x3 Grid & Output -->
+          <div class="workbench-left">
+            <div class="mc-window">
+              <div class="mc-window-top">
+                <span class="mc-window-title">Crafting Table</span>
+                <span id="recipe-category-badge" class="badge badge-crimson">Tier 3 Siege</span>
+              </div>
+
+              <div class="mc-craft-area">
+                <div id="crafting-grid" class="mc-grid" role="grid" aria-label="3 by 3 crafting grid">
+                  <!-- Populated by app.js -->
+                </div>
+
+                <div class="mc-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 42 28" width="42" height="28" fill="none">
+                    <path d="M2 14H36M36 14L26 5M36 14L26 23" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+
+                <div class="mc-output-wrap">
+                  <div id="crafting-output" class="mc-slot mc-slot-output" tabindex="0" aria-label="Crafting output">
+                    <!-- Populated by app.js -->
+                  </div>
+                  <span class="output-caption">Result</span>
+                </div>
+              </div>
+
+              <div id="slot-inspector" class="slot-inspector" aria-live="polite">
+                Hover or tap any crafting slot to inspect its ingredient.
+              </div>
+            </div>
+
+            <div class="materials-card">
+              <div class="materials-head">
+                <h3>Raw Materials Summary</h3>
+                <span class="mono-tag">Per Craft</span>
+              </div>
+              <ul id="recipe-raw-materials" class="materials-list">
+                <!-- Populated by app.js -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: Recipe Lore, Stats & Mechanics -->
+          <div class="workbench-right">
+            <h3 id="recipe-title" class="recipe-detail-title">Breach TNT</h3>
+            <p id="recipe-summary" class="recipe-detail-summary"></p>
+
+            <div id="recipe-stats" class="recipe-stats-grid">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="rules-callout">
+              <h4 id="recipe-rules-heading">Special Mechanics &amp; Rules</h4>
+              <ul id="recipe-rules-list" class="detail-rules-list">
+                <!-- Populated by app.js -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Raid & Territory Rules Cheatsheet -->
+    <section id="rules" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Territory &amp; Siege Mechanics</span>
+            <h2 class="section-title">Raid &amp; Territory Rules Cheatsheet</h2>
+          </div>
+          <p class="section-desc">
+            Designed so you can build actual architecture, sleep soundly offline, and fight high-stakes online sieges where defenders hold a huge advantage.
+          </p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card accent-amethyst">
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M4 4l16 16" />
+              </svg>
+            </div>
+            <div class="rule-meta">Stealth First</div>
+            <h3>Invisible Enemy Claims</h3>
+            <p>Enemy faction territory is <strong>completely invisible</strong>—no map radars or boundary popups betraying your hideout. Hide in mountains, under forests, or inside unassuming cottages.</p>
+          </article>
+
+          <article class="rule-card accent-copper">
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+            </div>
+            <div class="rule-meta">Anti-Exploit</div>
+            <h3>10-Min Warmup &amp; Anti-Radar Buffer</h3>
+            <p>Freshly claimed chunks undergo a <strong>10-minute claim warmup</strong> before full siege shields settle. An <strong>anti-radar buffer</strong> stops players from spamming claims to sniff out hidden enemy bases nearby.</p>
+          </article>
+
+          <article class="rule-card accent-copper">
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
+              </svg>
+            </div>
+            <div class="rule-meta">Build Pretty Bases</div>
+            <h3>Normal-House-Friendly Durability</h3>
+            <p>Oak planks, stone bricks, and glass hold real siege health inside claims: <strong>15 HP Standard</strong> blocks and <strong>30 HP Core</strong> blocks, with automatic <strong>3-minute regeneration</strong> after combat.</p>
+          </article>
+
+          <article class="rule-card accent-emerald">
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L20 6v6c0 5.2-3.5 8.8-8 10-4.5-1.2-8-4.8-8-10V6l8-4Z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div class="rule-meta">Defender Buffs</div>
+            <h3>OP Home Turf Advantage</h3>
+            <p>Fighting inside your own claimed land grants a massive <strong>92% damage reduction</strong> along with <strong>Resistance &amp; Regeneration</strong>—turning defenders into raid bosses on home soil.</p>
+          </article>
+
+          <article class="rule-card accent-emerald">
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </div>
+            <div class="rule-meta">Sleep Easy</div>
+            <h3>Ironclad Offline Protection</h3>
+            <p>Zero 3 AM offline griefing. While all members of a faction are offline, their claimed base is <strong>completely raid-proof</strong>. Raids only happen when defenders are awake to fight back.</p>
+          </article>
+
+          <article class="rule-card accent-crimson">
+            <div class="rule-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2c2.5 3.5 6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 3.5-7.5 6-11Z" />
+                <path d="M4 20L20 4" />
+              </svg>
+            </div>
+            <div class="rule-meta">Clean World</div>
+            <h3>Anti-Lavacast Safeguards</h3>
+            <p>Server-side <strong>Anti-Lavacast</strong> protection prevents giant cobblestone/lava grief pyramids around bases or spawn, keeping the frontier scenic and lag-free.</p>
+          </article>
+        </div>
+
+        <!-- Siege Durability & Combat Quick-Math Bar -->
+        <div class="siege-math-bar" aria-label="Siege block durability and damage quick reference">
+          <div class="siege-math-item">
+            <span class="math-label">Standard Claim Block</span>
+            <strong class="math-val text-copper">15 HP</strong>
+            <span class="math-sub">3-min auto-regen</span>
+          </div>
+          <div class="siege-math-divider" aria-hidden="true"></div>
+          <div class="siege-math-item">
+            <span class="math-label">Core Claim Block</span>
+            <strong class="math-val text-gold">30 HP</strong>
+            <span class="math-sub">3-min auto-regen</span>
+          </div>
+          <div class="siege-math-divider" aria-hidden="true"></div>
+          <div class="siege-math-item">
+            <span class="math-label">Breach TNT Blast</span>
+            <strong class="math-val text-crimson">28 HP</strong>
+            <span class="math-sub">5-min regen suppression</span>
+          </div>
+          <div class="siege-math-divider" aria-hidden="true"></div>
+          <div class="siege-math-item">
+            <span class="math-label">Home Turf Defense</span>
+            <strong class="math-val text-emerald">92% DR</strong>
+            <span class="math-sub">+ Resistance &amp; Regen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Random Tank Mobs Bestiary -->
+    <section id="bestiary" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Wilderness Encounters</span>
+            <h2 class="section-title">Random Tank Mobs Bestiary</h2>
+          </div>
+          <p class="section-desc">
+            Venture outside the <strong>500-block SafeZone</strong> to encounter rare, high-HP tank mobs roaming the frontier. Bring friends—they hit hard, but drop endgame raid progression loot.
+          </p>
+        </div>
+
+        <div class="bestiary-grid">
+          <!-- Slop Titan -->
+          <article class="mob-card mob-titan">
+            <div class="mob-banner">
+              <div class="mob-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                  <rect x="8" y="8" width="32" height="32" rx="6" fill="#18221e" stroke="#3fb984" stroke-width="2" />
+                  <rect x="14" y="18" width="6" height="6" rx="1" fill="#3fb984" />
+                  <rect x="28" y="18" width="6" height="6" rx="1" fill="#3fb984" />
+                  <rect x="16" y="30" width="16" height="4" rx="1" fill="#f0b354" />
+                </svg>
+              </div>
+              <div>
+                <span class="mob-tier">Overworld Juggernaut</span>
+                <h3 class="mob-name">Slop Titan</h3>
+              </div>
+            </div>
+            <p class="mob-desc">
+              A towering, sludge-forged bruiser patrolling wilderness biomes outside the SafeZone. Absorbs massive punishment and punishes solo players who get cornered.
+            </p>
+            <div class="mob-bars">
+              <div class="mob-bar-row">
+                <span>Durability</span>
+                <div class="bar-track"><div class="bar-fill fill-emerald" style="width: 88%"></div></div>
+              </div>
+              <div class="mob-bar-row">
+                <span>Knockback</span>
+                <div class="bar-track"><div class="bar-fill fill-copper" style="width: 82%"></div></div>
+              </div>
+            </div>
+            <div class="mob-meta-row">
+              <span class="mono-tag">Spawn: &gt; 500 blocks</span>
+              <span class="mono-tag">Threat: High</span>
+            </div>
+          </article>
+
+          <!-- Iron Behemoth -->
+          <article class="mob-card mob-behemoth">
+            <div class="mob-banner">
+              <div class="mob-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                  <rect x="8" y="8" width="32" height="32" rx="6" fill="#1e222e" stroke="#d9823b" stroke-width="2" />
+                  <rect x="13" y="17" width="8" height="4" rx="1" fill="#f0b354" />
+                  <rect x="27" y="17" width="8" height="4" rx="1" fill="#f0b354" />
+                  <path d="M21 21h6v10h-6z" fill="#94a3b8" />
+                </svg>
+              </div>
+              <div>
+                <span class="mob-tier">Armored Sentinel</span>
+                <h3 class="mob-name">Iron Behemoth</h3>
+              </div>
+            </div>
+            <p class="mob-desc">
+              An oversized reinforced iron construct built like a walking fortress. Heavy armor mitigation shrugs off unenchanted blades—bring sharp gear, shields, or a friend to flank it.
+            </p>
+            <div class="mob-bars">
+              <div class="mob-bar-row">
+                <span>Armor</span>
+                <div class="bar-track"><div class="bar-fill fill-copper" style="width: 96%"></div></div>
+              </div>
+              <div class="mob-bar-row">
+                <span>Melee Slam</span>
+                <div class="bar-track"><div class="bar-fill fill-crimson" style="width: 86%"></div></div>
+              </div>
+            </div>
+            <div class="mob-meta-row">
+              <span class="mono-tag">Spawn: &gt; 500 blocks</span>
+              <span class="mono-tag">Threat: Very High</span>
+            </div>
+          </article>
+
+          <!-- Nether Colossus -->
+          <article class="mob-card mob-colossus">
+            <div class="mob-banner">
+              <div class="mob-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                  <rect x="8" y="8" width="32" height="32" rx="6" fill="#231620" stroke="#e5534b" stroke-width="2" />
+                  <path d="M14 17l6 3-6 3v-6Z" fill="#f0b354" />
+                  <path d="M34 17l-6 3 6 3v-6Z" fill="#f0b354" />
+                  <path d="M15 31h18" stroke="#e5534b" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <span class="mob-tier">Infernal Boss Tank</span>
+                <h3 class="mob-name">Nether Colossus</h3>
+              </div>
+            </div>
+            <p class="mob-desc">
+              A scorching titan forged from gilded blackstone and ember cores. The fiercest random encounter in the frontier—pack Fire Resistance, golden apples, and coordinated focus fire.
+            </p>
+            <div class="mob-bars">
+              <div class="mob-bar-row">
+                <span>Durability</span>
+                <div class="bar-track"><div class="bar-fill fill-crimson" style="width: 95%"></div></div>
+              </div>
+              <div class="mob-bar-row">
+                <span>Burst Damage</span>
+                <div class="bar-track"><div class="bar-fill fill-amethyst" style="width: 94%"></div></div>
+              </div>
+            </div>
+            <div class="mob-meta-row">
+              <span class="mono-tag">Spawn: &gt; 500 blocks</span>
+              <span class="mono-tag">Threat: Extreme</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Shared Tank Mob Drops -->
+        <div class="loot-panel">
+          <div class="loot-header">
+            <div>
+              <h3>Tank Mob Loot Table</h3>
+              <p>Defeating a <strong>Slop Titan</strong>, <strong>Iron Behemoth</strong>, or <strong>Nether Colossus</strong> outside the SafeZone rewards siege &amp; economy drops:</p>
+            </div>
+            <span class="badge badge-copper">Outside SafeZone Only</span>
+          </div>
+          <div class="loot-grid">
+            <div class="loot-item">
+              <span class="loot-badge loot-gold">Currency</span>
+              <strong>SlopCoins</strong>
+              <p>Spend in <code>/shop</code>, trade via <code>/pay</code>, or fund player hits with <code>/bounty</code>.</p>
+            </div>
+            <div class="loot-item">
+              <span class="loot-badge loot-copper">Siege Mat</span>
+              <strong>Compressed TNT</strong>
+              <p>Tier-1 explosive block (9&times; TNT) to accelerate your Breach TNT crafting chain.</p>
+            </div>
+            <div class="loot-item">
+              <span class="loot-badge loot-amethyst">Intel Mat</span>
+              <strong>Echo Shards</strong>
+              <p>Key stealth reagent required to craft the <strong>Scout Compass</strong>.</p>
+            </div>
+            <div class="loot-item loot-featured">
+              <span class="loot-badge loot-crimson">Signature Rare</span>
+              <strong>Obsidian-Shredder Pickaxe</strong>
+              <p>Coveted boss-drop pickaxe engineered to chew through obsidian and hardened raid walls.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable Command Reference -->
+    <section id="commands" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Server &amp; Discord Syntax</span>
+            <h2 class="section-title">Searchable Command Reference</h2>
+          </div>
+          <p class="section-desc">
+            Filter by category or search any keyword. Click any command pill to copy it straight to your clipboard.
+          </p>
+        </div>
+
+        <div class="command-controls">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input id="command-search" type="search" placeholder="Search commands (e.g. claim, bounty, home, /start)..." aria-label="Search commands" autocomplete="off" />
+            <button id="command-clear-btn" type="button" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+
+          <div id="command-filters" class="filter-pills" role="group" aria-label="Filter commands by category">
+            <button type="button" class="filter-pill active" data-category="all">All</button>
+            <button type="button" class="filter-pill" data-category="factions">Factions (/f)</button>
+            <button type="button" class="filter-pill" data-category="homes">Homes</button>
+            <button type="button" class="filter-pill" data-category="economy">Economy &amp; Bounty</button>
+            <button type="button" class="filter-pill" data-category="discord">Discord</button>
+          </div>
+        </div>
+
+        <div class="command-meta-bar">
+          <span id="command-count" class="command-count">Showing commands</span>
+          <span class="command-hint">Tip: Click any command to copy</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="command-table">
+            <thead>
+              <tr>
+                <th scope="col">Command</th>
+                <th scope="col">Category</th>
+                <th scope="col">What It Does</th>
+              </tr>
+            </thead>
+            <tbody id="command-table-body">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+
+          <div id="command-empty" class="empty-state" hidden>
+            <p>No commands match your search. Try searching for <code>/f</code>, <code>home</code>, <code>shop</code>, or <code>start</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">SlopFactions</strong>
+        <span class="footer-sep">&bull;</span>
+        <span>Paper 26.4.1 &middot; Cozy Stealth Factions for Friends</span>
+      </div>
+      <a href="#quick-start" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Floating Tooltip & Copy Toast -->
+  <div id="craft-tooltip" class="mc-tooltip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

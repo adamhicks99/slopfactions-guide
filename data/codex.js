@@ -244,7 +244,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/slop_pistol.png",
       pdcCustom: true,
-      description: "Fast-handling hitscan sidearm. 10-round mag, 9.0 base dmg, 1.25x headshot, 45b range. Fires Spicy Pellets.",
+      description: "Fast-handling hitscan sidearm. 9.0 base dmg, 1.25x headshot, 45b range. Fires Spicy Pellets directly from your inventory on right-click.",
       grid: [
         "IRON_INGOT", "IRON_INGOT", "FLINT_AND_STEEL",
         null, "COPPER_INGOT", null,
@@ -270,7 +270,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/marksman_rifle.png",
       pdcCustom: true,
-      description: "Zero-spread long-range hitscan rifle. 5-round mag, 16.0 base dmg, 1.5x headshot, 100b range. Fires Spicy Pellets.",
+      description: "Zero-spread long-range hitscan rifle. 16.0 base dmg, 1.5x headshot, 100b range. Fires Spicy Pellets directly from your inventory on right-click.",
       grid: [
         null, "SPYGLASS", null,
         "IRON_INGOT", "DIAMOND_BLOCK", "IRON_INGOT",
@@ -296,7 +296,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/boomstick_shotgun.png",
       pdcCustom: true,
-      description: "Double-barrel 6-pellet close-quarters shotgun (21.6 max dmg up close, falloff past 7b). Fires Buckshot Slop.",
+      description: "Double-barrel 6-pellet close-quarters shotgun (21.6 max dmg up close, falloff past 7b). Fires Buckshot Slop directly from your inventory on right-click.",
       grid: [
         "GOLD_BLOCK", null, "GOLD_BLOCK",
         "IRON_INGOT", "TNT", "IRON_INGOT",
@@ -322,7 +322,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/grenade_launcher.png",
       pdcCustom: true,
-      description: "2-round explosive launcher. 18.0 blast dmg, 3.2b radius, and deals 4 HP siege damage to reinforced walls. Fires Forbidden Potatoes.",
+      description: "Explosive siege launcher. 18.0 blast dmg, 3.2b radius, and deals 4 HP siege damage to reinforced walls. Fires Forbidden Potatoes directly from your inventory on right-click.",
       grid: [
         "DIAMOND_BLOCK", "GOLD_BLOCK", "DIAMOND_BLOCK",
         "IRON_INGOT", "compressed_tnt", "IRON_INGOT",
@@ -348,7 +348,7 @@ window.SLOP_CODEX = {
       yield: 4,
       texture: "assets/textures/item/slop_bullets.png",
       pdcCustom: true,
-      description: "Standard ammunition for the Slop Glock 9000 and No-Scope 3600 (4 rounds per craft).",
+      description: "Standard ammunition for the Slop Glock 9000 and No-Scope 3600 (4 rounds per craft). Feeds directly from your inventory on right-click.",
       grid: [
         null, "IRON_BLOCK", null,
         "TNT", "COPPER_BLOCK", "TNT",
@@ -372,7 +372,7 @@ window.SLOP_CODEX = {
       yield: 2,
       texture: "assets/textures/item/shotgun_shells.png",
       pdcCustom: true,
-      description: "Spread shells for Grandpa's Blunderbuss (2 shells per craft).",
+      description: "Spread shells for Grandpa's Blunderbuss (2 shells per craft). Feeds directly from your inventory on right-click.",
       grid: [
         "PAPER", null, "PAPER",
         "COPPER_BLOCK", "TNT", "COPPER_BLOCK",
@@ -398,7 +398,7 @@ window.SLOP_CODEX = {
       yield: 1,
       texture: "assets/textures/item/launcher_shells.png",
       pdcCustom: true,
-      description: "Explosive ordnance for The Tater Cannon and The Slop Obliterator (1 shell per craft).",
+      description: "Explosive ordnance for The Tater Cannon and The Slop Obliterator (1 shell per craft). Feeds directly from your inventory on right-click.",
       grid: [
         null, "TNT", null,
         "IRON_BLOCK", "TNT", "IRON_BLOCK",
@@ -591,7 +591,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["Hitscan", "Fast 0.35s fire cycle", "1.25x headshot multiplier"]
+      traits: ["Hitscan", "Fast 0.35s fire cycle", "1.25x headshot multiplier", "Fires directly from inventory on right-click"]
     },
     {
       id: "marksman_rifle",
@@ -615,7 +615,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["Zero spread", "100-block hitscan range", "1.5x headshot (24.0 raw)"]
+      traits: ["Zero spread", "100-block hitscan range", "1.5x headshot (24.0 raw)", "Fires directly from inventory on right-click"]
     },
     {
       id: "boomstick_shotgun",
@@ -639,7 +639,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 7,
       falloffMinMultiplier: 0.4,
-      traits: ["6 pellets x 3.6 dmg (21.6 point-blank)", "Falloff past 7b (min 40%)", "Close-quarters breacher"]
+      traits: ["6 pellets x 3.6 dmg (21.6 point-blank)", "Falloff past 7b (min 40%)", "Fires directly from inventory on right-click"]
     },
     {
       id: "grenade_launcher",
@@ -663,7 +663,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 4,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["3.2-block blast radius", "Deals 4 HP damage to reinforced walls", "Arcing explosive projectile"]
+      traits: ["3.2-block blast radius", "Deals 4 HP damage to reinforced walls", "Fires directly from inventory on right-click"]
     },
     {
       id: "slop_obliterator",
@@ -687,7 +687,7 @@ window.SLOP_CODEX = {
       wallDamageHp: 0,
       falloffStart: 0,
       falloffMinMultiplier: 1.0,
-      traits: ["Non-craftable Mythic drop (0.5%-0.8% Tank Mobs, 1.5% Slop Drops)", "120b zero-spread explosive hitscan", "3.5b blast radius (0 wall damage)"]
+      traits: ["Non-craftable Mythic drop (0.5%-0.8% Tank Mobs, 1.5% Slop Drops)", "120b zero-spread explosive hitscan (3.5b blast, 0 wall dmg)", "Fires directly from inventory on right-click"]
     }
   ],
 
@@ -782,8 +782,8 @@ window.SLOP_CODEX = {
       abilityName: "Dash Leap",
       abilityCooldown: 4,
       abilitySummary: "Forward-upward pounce burst (1.35 power, 0.55 vertical) every 4s.",
-      minDistanceFromSpawn: 550,
-      spawnChance: "3.0%",
+      minDistanceFromSpawn: 520,
+      spawnChance: "12.0%",
       worlds: ["Overworld"],
       modelPath: "assets/models/dino_velociraptor.json",
       texturePath: "assets/textures/item/dino_velociraptor.png"
@@ -803,8 +803,8 @@ window.SLOP_CODEX = {
       abilityName: "Tail Slam",
       abilityCooldown: 8,
       abilitySummary: "5-block AoE tail slam dealing 4.0 damage with heavy 1.60 knockback every 8s.",
-      minDistanceFromSpawn: 600,
-      spawnChance: "2.0%",
+      minDistanceFromSpawn: 540,
+      spawnChance: "8.0%",
       worlds: ["Overworld"],
       modelPath: "assets/models/dino_ankylosaurus.json",
       texturePath: "assets/textures/item/dino_ankylosaurus.png"
@@ -824,8 +824,8 @@ window.SLOP_CODEX = {
       abilityName: "Stomp Roar",
       abilityCooldown: 10,
       abilitySummary: "7-block AoE seismic stomp dealing 8.0 damage with massive 1.80 knockback every 10s.",
-      minDistanceFromSpawn: 750,
-      spawnChance: "1.0%",
+      minDistanceFromSpawn: 650,
+      spawnChance: "4.0%",
       worlds: ["Overworld"],
       modelPath: "assets/models/dino_trex.json",
       texturePath: "assets/textures/item/dino_trex.png"
@@ -845,8 +845,8 @@ window.SLOP_CODEX = {
       abilityName: "Glide Flap",
       abilityCooldown: 3,
       abilitySummary: "Mid-air wing boost (0.65 forward, 0.75 lift) every 3s with zero fall damage.",
-      minDistanceFromSpawn: 600,
-      spawnChance: "2.0%",
+      minDistanceFromSpawn: 540,
+      spawnChance: "8.0%",
       worlds: ["Overworld"],
       modelPath: "assets/models/dino_pterodactyl.json",
       texturePath: "assets/textures/item/dino_pterodactyl.png"
@@ -857,9 +857,9 @@ window.SLOP_CODEX = {
     antiTrap: {
       enabled: true,
       intervalSeconds: 2.0,
-      maxBlocksPerSmash: 6,
+      maxBlocksPerSmash: 12,
       lungeVerticalThreshold: 2.5,
-      summary: "Wilderness Tank Mobs smash up to 6 obstructing soft blocks every 2s and lunge upward if you pillar >=2.5 blocks above them. Strictly forbidden from breaking blocks inside SafeZone, ANY faction claim, containers, Obsidian, or Bedrock."
+      summary: "100% Untrappable: Overworld bosses spawn strictly on the open surface (never in caves) with max 1 boss per 160 blocks. They shatter Boats & Minecarts on contact, remember attackers through half-slab gaps, unleash a 3x4x3 Creeper-style breach blast (up to 12 blocks every 2s in Wilderness and engaged online claims — never SafeZone, containers, or offline claims), and phase-slam directly next to anyone trying to cheese them from pits, cages, or pillars."
     },
     uniqueDrops: [
       {
@@ -886,12 +886,12 @@ window.SLOP_CODEX = {
         attackDamage: 24,
         speed: 0.28,
         knockbackResistance: 1.0,
-        armor: "Full Netherite (Protection I, Unbreaking III)",
-        weapon: "Netherite Axe (Sharpness V)",
-        buffs: ["Fire Resistance I", "Glowing"],
-        spawnWorld: "Overworld",
+        armor: "6 Armor / 2 Toughness (~24% DR, scaled 3D hitbox)",
+        weapon: "Heavy Battleaxe (24 Base Melee)",
+        buffs: ["Fire Resistance I"],
+        spawnWorld: "Overworld (Surface Only)",
         minDistanceFromSpawn: 600,
-        spawnChance: "1.5%",
+        spawnChance: "0.40%",
         coinReward: 250,
         drops: [
           "1-3x Netherite Scrap (100%)",
@@ -915,12 +915,12 @@ window.SLOP_CODEX = {
         attackDamage: 22,
         speed: 0.24,
         knockbackResistance: 1.0,
-        armor: "Full Netherite (Protection I, Unbreaking III)",
-        weapon: "Netherite Sword (Sharpness V, Knockback II)",
-        buffs: ["Strength I", "Glowing"],
-        spawnWorld: "Overworld",
+        armor: "6 Armor / 2 Toughness (~24% DR, scaled 3D hitbox)",
+        weapon: "Siege Broadsword (22 Base Melee + Strength I)",
+        buffs: ["Strength I"],
+        spawnWorld: "Overworld (Surface Only)",
         minDistanceFromSpawn: 750,
-        spawnChance: "1.0%",
+        spawnChance: "0.25%",
         coinReward: 300,
         drops: [
           "3-6x Block of Iron (100%)",
@@ -944,12 +944,12 @@ window.SLOP_CODEX = {
         attackDamage: 25,
         speed: 0.3,
         knockbackResistance: 1.0,
-        armor: "Full Netherite (Fire Protection IV, Protection I)",
-        weapon: "Netherite Sword (Sharpness V, Fire Aspect II)",
-        buffs: ["Fire Resistance I", "Glowing"],
+        armor: "6 Armor / 2 Toughness (~24% DR, scaled 3D hitbox)",
+        weapon: "Molten Greatsword (25 Base Melee)",
+        buffs: ["Fire Resistance I"],
         spawnWorld: "The Nether",
         minDistanceFromSpawn: 200,
-        spawnChance: "2.0%",
+        spawnChance: "0.30%",
         coinReward: 350,
         drops: [
           "2-4x Netherite Scrap (100%)",

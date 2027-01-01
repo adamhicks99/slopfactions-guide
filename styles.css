@@ -822,6 +822,7 @@ code {
 .tab-kicker.kicker-purple { color: var(--purple); background: none; border: 0; padding: 0; }
 .tab-kicker.kicker-green { color: var(--green); background: none; border: 0; padding: 0; }
 .tab-kicker.kicker-aqua { color: var(--aqua); background: none; border: 0; padding: 0; }
+.tab-kicker.kicker-copper { color: var(--gold); background: none; border: 0; padding: 0; }
 
 .tab-title {
   font-weight: 600;

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SlopFactions — Friends Guide</title>
-  <meta name="description" content="Official Friends Guide for SlopFactions (Java 26.4.1): 60-second quick start, Standard vs. Core claims, wall durability math, cannon tactics, custom guns, rideable dinosaurs, 3x3 recipes, tank mobs, economy, and commands." />
+  <meta name="description" content="Official Friends Guide for SlopFactions (Java 26.4.1): 60-second quick start, Standard vs. Core claims, Loud Siege vs. Sneaky Heist raiding, wall durability math, cannon tactics, custom guns, rideable dinosaurs, 18 interactive 3x3 recipes, tank mobs, economy, and commands." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -372,7 +372,7 @@
               <ul class="clean-list">
                 <li><strong>Online-Only Raiding + 20-Min Logout Grace:</strong> A faction's base can only take raid damage while at least 1 member is online, or for <strong>20 minutes</strong> after the last member logs out (prevents combat-logging).</li>
                 <li><strong>Ironclad Offline Immunity:</strong> Once 20 minutes pass with zero members online, your base is <strong>100% untouchable</strong> against TNT, Breach TNT, Creepers, Withers, End Crystals, griefing, and overclaiming.</li>
-                <li><strong>No Container Peeking:</strong> Enemies cannot directly open your chests or barrels inside claimed chunks—they have to blow them open while you're raidable.</li>
+                <li><strong>No Casual Container Peeking:</strong> Enemies cannot directly open your chests or barrels inside claimed chunks—they must either blow them open while you're raidable or risk a slow, high-vulnerability <strong>Lockpick</strong> while a defender is actively online (which tags stolen items as <strong>Hot Loot</strong>).</li>
                 <li><strong>Anti-Lavacast Safeguards:</strong> In Overworld Wilderness, placing lava above <strong><code>Y = 95</code></strong> and lava/water cobblestone formation above <strong><code>Y = 85</code></strong> are automatically blocked so nobody can grief the horizon with cobble monsters.</li>
               </ul>
             </div>
@@ -382,35 +382,109 @@
     </section>
 
     <!-- ===================================================================
-         3. RAIDING & CANNONS (Playbook Deep-Dive)
+         3. RAIDING & CANNONS (Loud Siege vs. Sneaky Heist + Playbook)
          =================================================================== -->
     <section id="raiding-cannons" class="section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Siege Tactics &amp; Defense Playbook</p>
-          <h2 class="section-title">Raiding &amp; Cannons</h2>
+          <h2 class="section-title">Raiding: Loud Siege vs. Sneaky Heist</h2>
           <p class="section-lead">
-            SlopFactions rewards smart engineering and stealth over brute force. Open any playbook guide below for step-by-step details.
+            Choose your approach: plant a <strong>Siege Banner</strong> for an announced, high-explosive <strong>Loud Siege</strong>, or slip in with a <strong>Lockpick</strong> and <strong>Silent Thermite Paste</strong> for a high-stakes <strong>Sneaky Heist</strong>.
           </p>
+        </div>
+
+        <!-- Loud Siege vs. Sneaky Heist Comparison Cards -->
+        <div class="two-col-cards" style="margin-top: 0; margin-bottom: 1.5rem;">
+          <article class="info-card accent-top-crimson">
+            <span class="kicker-pill kicker-crimson">Loud Siege &bull; 4&times; Explosives</span>
+            <h3>Siege Banner (Announced Raid)</h3>
+            <p>
+              Plant a <a href="#recipes" style="color: var(--gold);">Siege Banner</a> in Wilderness within <strong>64 blocks</strong> of an online enemy claim to trigger an all-out battle.
+            </p>
+            <ul class="clean-list">
+              <li><strong>2-Min Warning &rarr; 30-Min Active Siege:</strong> Defenders receive a <strong>2-minute</strong> (<code>120s</code>) BossBar warning before the <strong>30-minute</strong> (<code>1800s</code>) siege begins.</li>
+              <li><strong>4&times; Reinforced Wall Damage:</strong> During an active siege, explosions deal <strong>4&times; wall damage</strong> and <strong>wall durability regen pauses</strong>:
+                <br /><span class="muted">Standard house wall (15 HP): <strong>4 TNT</strong> / <strong>1 Tater Cannon shot</strong> &bull; Core house wall (30 HP): <strong>8 TNT</strong> / <strong>2 Tater Cannon shots</strong> &bull; Obsidian (45 HP): <strong>12 TNT</strong>.</span>
+              </li>
+              <li><strong>Defender Counterplay:</strong> Defenders keep full Home Turf buffs (<code>15%</code> / <code>25%</code> DR) and can break the Siege Banner in <strong>25 hits</strong> to end the siege early.</li>
+              <li><strong>24-Hour Post-Siege Shield:</strong> Once a siege ends, the defending faction receives a <strong>24-hour</strong> siege shield so they can rebuild.</li>
+            </ul>
+          </article>
+
+          <article class="info-card accent-top-purple">
+            <span class="kicker-pill kicker-purple">Sneaky Heist &bull; Silent &amp; High-Risk</span>
+            <h3>Lockpick, Thermite Paste &amp; Hot Loot</h3>
+            <p>
+              Infiltrate without firing a cannon using a permanent <a href="#recipes" style="color: var(--gold);">Lockpick</a> and <a href="#recipes" style="color: var(--gold);">Silent Thermite Paste</a>—at extreme personal risk.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Lockpick (Unbreakable Tool):</strong> Never wears out or shatters. Strictly <strong>online-only</strong> (at least 1 defender actively online right now). Pure slow channel (no minigame): <strong>20s</strong> doors/trapdoors/gates, <strong>35s</strong> chests/barrels/shulkers, <strong>60s</strong> any breakable claimed wall/floor block.</li>
+              <li><strong>Silent Thermite Paste:</strong> Silently melts <strong>1 claimed wall block</strong> over <strong>45s</strong>—can be extinguished by defenders with a <strong>Water Bucket</strong>.</li>
+              <li><strong>Hot Loot (5-Min Contraband):</strong> Items stolen from lockpicked enemy containers are tagged for <strong>5 minutes</strong>: cannot be stashed in <strong>Ender Chests</strong> and emit rough <strong>~150-block</strong> compass pulses to online victims until you escape <strong>400+ blocks</strong> away.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Lockpick Risk States Table -->
+        <div class="subsection" style="margin-top: 0; margin-bottom: 1.5rem;">
+          <div class="subsection-head">
+            <h3>Lockpick Vulnerability &amp; Caught Red-Handed Penalties</h3>
+            <p>
+              Lockpicking leaves you completely exposed—if a defender catches you mid-channel or you drift more than <strong>1.5 blocks</strong>, you are marked for a 5-minute manhunt.
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table compact-table">
+              <thead>
+                <tr>
+                  <th scope="col">Heist State</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col" class="num">Exposed Damage</th>
+                  <th scope="col">Debuffs &amp; Lockouts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="text-gold">While Channeling</strong><br /><span class="muted">20s door / 35s chest / 60s wall</span></td>
+                  <td>Active channel</td>
+                  <td class="num"><strong class="text-crimson">2.25&times;</strong> taken</td>
+                  <td>Pinned (<code>Slowness IV</code>, <code>Weakness II</code>, <code>Mining Fatigue II</code>); no attacks, guns, or Ender Pearls.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-aqua">Post-Use Vulnerability</strong><br /><span class="muted">On successful completion</span></td>
+                  <td><strong>3 minutes</strong></td>
+                  <td class="num"><strong>1.5&times;</strong> taken</td>
+                  <td><code>Slowness II</code>, <code>Weakness I</code>; no Ender Pearls, <code>/home</code>, <code>/f home</code>, or <code>/spawn</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-crimson">Caught Red-Handed</strong><br /><span class="muted">Move &gt;1.5b or get hit mid-channel</span></td>
+                  <td><strong>5 minutes</strong></td>
+                  <td class="num"><strong class="text-crimson">2.0&times;</strong> taken</td>
+                  <td><strong>2 hearts</strong> backlash, exact coordinates broadcast to online defenders, <code>Glowing</code>, <code>Slowness II</code>, <code>Weakness II</code>, full Ender Pearl / <code>/home</code> / <code>/f home</code> / <code>/spawn</code> lockout.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- 4 Fast Rules Strip -->
         <div class="mini-cards-4">
           <div class="mini-card">
-            <h4>Silent Raids</h4>
-            <p>Explosions send <strong>zero chat warnings</strong> to defenders. Stealth is huge—unless they hid Watchstones.</p>
+            <h4>Silent vs. Loud</h4>
+            <p>Normal blasts &amp; heists send <strong>zero chat warnings</strong> (unless Watchstones or Caught Red-Handed fire). <strong>Siege Banners</strong> announce a 2m BossBar.</p>
           </div>
           <div class="mini-card">
             <h4>Water Stops Blasts</h4>
-            <p>Any blast inside water, lava, or a waterlogged block deals <strong>0 HP</strong>—even Breach TNT.</p>
+            <p>Any blast inside water, lava, or a waterlogged block deals <strong>0 HP</strong>—even Breach TNT. Water Buckets also extinguish <strong>Thermite Paste</strong>.</p>
           </div>
           <div class="mini-card">
             <h4>Beat the 180s Clock</h4>
-            <p>Keep firing faster than once every <strong>3 minutes</strong>, or walls heal <code>+2 HP / 15s</code> right back up.</p>
+            <p>Keep firing faster than once every <strong>3 minutes</strong>, or walls heal <code>+2 HP / 15s</code>—unless a <strong>Siege Banner</strong> or Breach TNT pauses regen.</p>
           </div>
           <div class="mini-card">
             <h4>20-Min Logout Window</h4>
-            <p>If defenders log off mid-raid, you have a hard <strong>20-minute clock</strong> to punch through and loot.</p>
+            <p>Explosives work for <strong>20 min</strong> after the last defender logs off. <strong>Lockpicks</strong> require a defender actively online right now.</p>
           </div>
         </div>
 
@@ -491,7 +565,7 @@
                 <li><strong>2. Build a hidden Elevator basement vault:</strong> Dig your real treasure room <code>10–15</code> blocks underground with <em>zero stairs, ladders, or trapdoors</em>. Link it with a pair of <strong>faction-locked Elevator Blocks</strong> disguised under a rug or inside a closet. Even if raiders breach your living room, they can't ride your Elevator—and you can line the hidden basement with Deepslate Bricks (<code>50 HP</code>) or Obsidian (<code>90 HP</code>) with zero eyesore above ground.</li>
                 <li><strong>3. Conceal Stealth Watchstones:</strong> Hide one inside a central pillar/chimney and 1–2 under garden trees or path lamps in your outer buffer chunks. Never place them on exposed outer walls.</li>
                 <li><strong>4. Aesthetic water tricks:</strong> Use <strong>waterlogged stairs/slabs</strong> for your foundation, steps, and roof eaves, or build a 3-block exterior wall with a <strong>hidden 1-block water cavity</strong> inside the wall so cracking the outer wood floods the breach pocket.</li>
-                <li><strong>5. Fight inside your Core chunk:</strong> Inside Core turf you get <strong>25% damage reduction</strong>, Resistance I, Regeneration I, and Strength I (a slight edge without making PvP unwinnable). Keep <strong>Shears</strong>, a <strong>Bow</strong> or <strong>Gun</strong>, a <strong>Water Bucket</strong>, and a <strong>Stick</strong> by your bed.</li>
+                <li><strong>5. Fight inside your Core chunk:</strong> Inside Core turf you get <strong>25% damage reduction</strong>, Resistance I, Regeneration I, and Strength I (a slight edge without making PvP unwinnable). Keep <strong>Shears</strong> (defuses Breach TNT), a <strong>Water Bucket</strong> (extinguishes Thermite Paste &amp; stops blasts), a <strong>Bow</strong> or <strong>Gun</strong> (hits on a Lockpicker trigger 5m Caught Red-Handed!), and a <strong>Stick</strong> by your bed. If a <strong>Siege Banner</strong> goes up, rush it—<strong>25 hits</strong> ends the siege early.</li>
               </ul>
             </div>
           </details>
@@ -668,13 +742,13 @@
           <p class="section-kicker">Custom Workbench</p>
           <h2 class="section-title">Custom 3&times;3 Crafting Recipes</h2>
           <p class="section-lead">
-            Browse Siege &amp; Utility gear, Guns &amp; Ammo, or Dino Taming recipes to see exact 3&times;3 layouts, material costs, and how to use each item.
+            Browse all 18 custom recipes across Siege &amp; Heist gear, Guns &amp; Ammo, and Dino Taming to see exact 3&times;3 layouts, material costs, and how to use each item.
           </p>
         </div>
 
         <!-- Recipe Category Switcher -->
         <div id="recipe-cat-bar" class="recipe-cat-bar" role="group" aria-label="Recipe categories">
-          <button type="button" class="recipe-cat-btn active" data-recipe-cat="siege">Siege &amp; Utility (6)</button>
+          <button type="button" class="recipe-cat-btn active" data-recipe-cat="siege">Siege, Heist &amp; Utility (9)</button>
           <button type="button" class="recipe-cat-btn" data-recipe-cat="guns">Guns &amp; Ammo (7)</button>
           <button type="button" class="recipe-cat-btn" data-recipe-cat="dinos">Dino Taming (2)</button>
         </div>

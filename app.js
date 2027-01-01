@@ -347,6 +347,79 @@
         <path d="M11 11c0-4 10-4 10 0" fill="none" stroke="#f2be66" stroke-width="2.2"/>
         <path d="M16 14l1.6 3.4 3.4 1.6-3.4 1.6L16 24l-1.6-3.4L11 19l3.4-1.6L16 14Z" fill="#fef08a"/>
       </svg>`
+    },
+    white_banner: {
+      name: "White Banner",
+      desc: "Cloth centerpiece for crafting a Loud Siege Banner.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="10" y="5" width="12" height="18" rx="1.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+        <rect x="15" y="23" width="2" height="5" fill="#8b5a2b"/>
+        <path d="M9 5h14" stroke="#8b5a2b" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`
+    },
+    netherite_block: {
+      name: "Netherite Block",
+      desc: "Solid block of 9 Netherite Ingots. Four are forged into the permanent Lockpick.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#3a353d" stroke="#7c7382" stroke-width="1.8"/>
+        <rect x="8" y="8" width="16" height="16" rx="1.5" fill="#4f4854" stroke="#9e93a6" stroke-width="1.2"/>
+        <path d="M10 12h12M10 20h12" stroke="#2a262c" stroke-width="1.5"/>
+      </svg>`
+    },
+    tripwire_hook: {
+      name: "Tripwire Hook",
+      desc: "Precision tumbler mechanism at the center of the Lockpick recipe.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="11" y="5" width="10" height="7" rx="1.5" fill="#8b5a2b" stroke="#d98a42" stroke-width="1.4"/>
+        <path d="M16 12v8a4 4 0 1 1-4 4" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="16" cy="14" r="2" fill="#94a3b8"/>
+      </svg>`
+    },
+    blaze_rod: {
+      name: "Blaze Rod",
+      desc: "Intense thermal igniter used to craft Silent Thermite Paste.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M9 24L23 8" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M9 24L23 8" stroke="#fef08a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="22" cy="9" r="2" fill="#fffbeb"/>
+      </svg>`
+    },
+    magma_cream: {
+      name: "Magma Cream",
+      desc: "Sticky molten binder that keeps Silent Thermite Paste clinging to enemy walls.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="17" r="9.5" fill="#ea580c" stroke="#facc15" stroke-width="1.8"/>
+        <circle cx="13.5" cy="14.5" r="3" fill="#fde047"/>
+        <circle cx="19" cy="19.5" r="2.2" fill="#9a3412"/>
+      </svg>`
+    },
+    siege_banner: {
+      name: "Siege Banner",
+      desc: "Plant in Wilderness within 64b of an online enemy claim. 2m warning -> 30m siege with 4x wall dmg & paused regen.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="9" y="5" width="14" height="19" rx="2" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8"/>
+        <path d="M16 9l3.5 5.5L16 20l-3.5-5.5L16 9Z" fill="#f2be66"/>
+        <rect x="15" y="24" width="2" height="4" fill="#d98a42"/>
+        <path d="M8 5h16" stroke="#f2be66" stroke-width="2" stroke-linecap="round"/>
+      </svg>`
+    },
+    lockpick: {
+      name: "Lockpick",
+      desc: "Permanent unbreakable heist tool (online defenders only). 20s doors / 35s chests / 60s walls. 2.25x Exposed while channeling.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 24l11-11 3-6 4 2-3 5-11 11-4-1Z" fill="#cbd5e1" stroke="#c084fc" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="10" cy="21" r="2.6" fill="#1e1b2e" stroke="#f2be66" stroke-width="1.4"/>
+      </svg>`
+    },
+    thermite_paste: {
+      name: "Silent Thermite Paste",
+      desc: "Silently melts 1 claimed wall block over 45s. Can be extinguished by defenders with a Water Bucket.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="7" y="9" width="18" height="17" rx="4" fill="#2b1615" stroke="#f97316" stroke-width="1.9"/>
+        <path d="M16 12c3 3 5 5 5 8a5 5 0 1 1-10 0c0-3 2-5 5-8Z" fill="#f97316"/>
+        <circle cx="16" cy="20" r="2.2" fill="#fef08a"/>
+        <rect x="11" y="6" width="10" height="3.5" rx="1" fill="#94a3b8"/>
+      </svg>`
     }
   };
 
@@ -560,6 +633,115 @@
         "Hide it inside a chimney, under floorboards, or beneath trees/rocks in your outer claim ring (never on an exposed wall).",
         "Whenever a non-member/non-ally walks within <strong>10 blocks</strong>, all online faction members get a quiet chat alert with exact coordinates.",
         "Immediately run <code>/f home</code>, grab <strong>Shears</strong>, and defend inside your Core chunk!"
+      ]
+    },
+    "siege-banner": {
+      category: "siege",
+      tabKicker: "Loud Siege",
+      tabKickerClass: "kicker-crimson",
+      tabTitle: "Siege Banner",
+      tabSub: "4x wall dmg • 30m",
+      title: "Siege Banner",
+      tagText: "Loud Siege • 4x Explosives",
+      tagClass: "kicker-crimson",
+      grid: [
+        "netherite_ingot", "nether_star", "netherite_ingot",
+        "compressed_tnt", "white_banner", "compressed_tnt",
+        "obsidian", "obsidian", "obsidian"
+      ],
+      output: { item: "siege_banner", count: 1 },
+      summary: "Declares an announced Loud Siege against an online enemy claim. After a 2-minute defender BossBar warning, explosions deal 4x reinforced wall damage and wall durability regen pauses for 30 minutes.",
+      stats: [
+        { label: "Placement Range", value: "Wilderness <= 64b of claim" },
+        { label: "Warning / Active", value: "2m (120s) / 30m (1800s)" },
+        { label: "Siege Effect", value: "4x Wall Dmg + Regen Paused" },
+        { label: "Counter / Shield", value: "25 Banner Hits / 24h Shield" }
+      ],
+      materials: [
+        "1x Nether Star",
+        "2x Netherite Ingot",
+        "2x Compressed TNT",
+        "3x Obsidian",
+        "1x White Banner"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Place in <strong>Wilderness within 64 blocks</strong> of an online enemy claim to trigger a <strong>2-minute</strong> BossBar warning for defenders.",
+        "Once active (<strong>30 minutes</strong>), explosives deal <strong>4&times; wall damage</strong> and wall regen pauses: Standard house walls break in <strong>4 TNT / 1 Tater Cannon shot</strong>, Core walls in <strong>8 TNT / 2 shots</strong>, and Obsidian in <strong>12 TNT</strong>.",
+        "Defend the banner! Defenders keep Home Turf buffs (<code>15%</code>/<code>25%</code> DR) and can break the banner in <strong>25 hits</strong> to end the siege early.",
+        "Ending a siege grants the defenders a <strong>24-hour Post-Siege Shield</strong>."
+      ]
+    },
+    "lockpick": {
+      category: "siege",
+      tabKicker: "Sneaky Heist",
+      tabKickerClass: "kicker-purple",
+      tabTitle: "Lockpick",
+      tabSub: "Permanent • 20/35/60s",
+      title: "Lockpick",
+      tagText: "Sneaky Heist • Unbreakable Tool",
+      tagClass: "kicker-purple",
+      grid: [
+        "netherite_block", "nether_star", "netherite_block",
+        "echo_shard", "tripwire_hook", "echo_shard",
+        "netherite_block", "nether_star", "netherite_block"
+      ],
+      output: { item: "lockpick", count: 1 },
+      summary: "Permanent, unbreakable heist tool (never wears out or shatters). Pure slow channel against online enemy claims with severe Exposed vulnerability and 5-minute Hot Loot tracking.",
+      stats: [
+        { label: "Channel Times", value: "20s Door / 35s Chest / 60s Wall" },
+        { label: "While Channeling", value: "2.25x Exposed + Pinned" },
+        { label: "Post-Use / Caught", value: "3m (1.5x) / 5m (2.0x + Glow)" },
+        { label: "Durability", value: "Permanent (Never Breaks)" }
+      ],
+      materials: [
+        "4x Netherite Block",
+        "2x Nether Star",
+        "2x Echo Shard",
+        "1x Tripwire Hook"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Strictly <strong>online-only</strong> (at least 1 defender actively online right now). Right-click an enemy door/gate (<strong>20s</strong>), chest/barrel/shulker (<strong>35s</strong>), or breakable claimed wall/floor (<strong>60s</strong>).",
+        "Stay within <strong>1.5 blocks</strong> while channeling—you are pinned (<code>Slowness IV</code>, <code>Weakness II</code>, <code>Mining Fatigue II</code>, no attacks/guns/pearls, <strong>2.25&times; Exposed</strong>).",
+        "On completion, expect <strong>3 minutes</strong> of Post-Use Vulnerability (<code>Slowness II</code>, <code>Weakness I</code>, <strong>1.5&times; Exposed</strong>, no Pearls/<code>/home</code>/<code>/f home</code>/<code>/spawn</code>). Stolen container items become <strong>Hot Loot</strong> for 5 minutes (no Ender Chest; ~150b compass pulses until 400+ blocks away).",
+        "If interrupted (move &gt;1.5b or get hit), you suffer <strong>5 minutes Caught Red-Handed</strong>: 2 hearts backlash, exact coords broadcast to defenders, <code>Glowing</code>, <strong>2.0&times; Exposed</strong>, and full teleport/pearl lockout."
+      ]
+    },
+    "thermite-paste": {
+      category: "siege",
+      tabKicker: "Sneaky Heist",
+      tabKickerClass: "kicker-copper",
+      tabTitle: "Thermite Paste",
+      tabSub: "Silent 45s melt",
+      title: "Silent Thermite Paste",
+      tagText: "Sneaky Heist • Silent Breach",
+      tagClass: "kicker-copper",
+      grid: [
+        "blaze_rod", "compressed_tnt", "blaze_rod",
+        "echo_shard", "netherite_ingot", "echo_shard",
+        "magma_cream", "compressed_tnt", "magma_cream"
+      ],
+      output: { item: "thermite_paste", count: 1 },
+      summary: "Quietly burns through 1 claimed wall block over 45 seconds with no explosion sound—ideal for slipping into a base without triggering a Loud Siege.",
+      stats: [
+        { label: "Melt Time", value: "45 Seconds" },
+        { label: "Blocks Melted", value: "1 Claimed Wall Block" },
+        { label: "Defender Counter", value: "Extinguish w/ Water Bucket" },
+        { label: "Craft Yield", value: "1x per craft" }
+      ],
+      materials: [
+        "1x Netherite Ingot",
+        "2x Compressed TNT",
+        "2x Blaze Rod",
+        "2x Echo Shard",
+        "2x Magma Cream"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Apply Thermite Paste directly onto an online enemy's claimed wall block to start a silent <strong>45-second</strong> melt.",
+        "Keep watch while it burns—if a defender spots the fizzing block, they can douse it with a <strong>Water Bucket</strong> to cancel the breach.",
+        "Pair with a <strong>Lockpick</strong> to slip inside quietly and loot containers (remembering the <strong>5-minute Hot Loot</strong> escape run)."
       ]
     },
 

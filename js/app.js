@@ -303,6 +303,7 @@
         sub: m.hp + ' HP · ' + m.attackDamage + ' dmg · ' + m.spawnWorld,
         cat: 'Mob',
         route: 'mobs',
+        params: { item: m.id },
         keywords: (m.name + ' ' + m.baseEntity + ' ' + m.spawnWorld + ' ' + (m.drops || []).join(' ') + ' ' + (m.rareDrops || []).join(' ')).toLowerCase()
       });
     });
@@ -407,12 +408,13 @@
      ======================================================================== */
   function renderOverview(article) {
     var meta = CODEX.meta || {};
-    var packPath = meta.packDownloadPath || 'slopfactions-resourcepack-v4.zip';
+    var packVer = meta.packVersion || 'v5';
+    var packPath = meta.packDownloadPath || 'slopfactions-resourcepack-v5.zip';
 
     article.innerHTML = ''
       + '<div class="page-kicker">Start Here &middot; Field Manual</div>'
       + '<h1 class="page-title">SlopFactions Codex</h1>'
-      + '<p class="page-lead">Technical reference for the SlopFactions Paper ' + esc(meta.serverVersion ? meta.serverVersion.replace(/^Paper\s+/i, '') : '26.4.1') + ' survival factions server. Every stat, crafting recipe, damage formula, and 3D model in this codex is extracted directly from live server configs and the v4 resource pack.</p>'
+      + '<p class="page-lead">Technical reference for the SlopFactions Paper ' + esc(meta.serverVersion ? meta.serverVersion.replace(/^Paper\s+/i, '') : '26.4.1') + ' survival factions server. Every stat, crafting recipe, damage formula, and 3D model in this codex is extracted directly from live server configs and the ' + esc(packVer) + ' resource pack.</p>'
 
       + '<div class="spec-strip">'
       + '  <div class="spec-cell"><div class="spec-label">Engine</div><div class="spec-value">' + esc(meta.serverVersion || 'Paper 26.4.1') + '</div><div class="spec-note">Custom Factions Plugin</div></div>'
@@ -422,7 +424,7 @@
       + '</div>'
 
       + '<div class="action-row">'
-      + '  <a href="' + esc(packPath) + '" download class="btn btn--primary">Download Resource Pack ' + esc(meta.packVersion || 'v4') + ' (.zip)</a>'
+      + '  <a href="' + esc(packPath) + '" download class="btn btn--primary">Download Resource Pack ' + esc(packVer) + ' (.zip)</a>'
       + '  <a href="#/crafting" class="btn">3&times;3 Crafting Workbench</a>'
       + '  <a href="#/vehicles" class="btn">3D Vehicles Viewer</a>'
       + '  <a href="#/arsenal" class="btn">Arsenal &amp; TTK Calc</a>'
@@ -432,7 +434,7 @@
       + '<section class="doc-section">'
       + '  <h2 id="quick-start">4-Step Quick Start</h2>'
       + '  <div class="step-list">'
-      + '    <div class="step-item"><div class="step-num">STEP 01</div><h3 class="step-title">Install Resource Pack v4</h3><p class="step-desc">Accept the server prompt or install <code class="inline-code">' + esc(packPath) + '</code> manually so custom guns, 3D Honda Civics, Bush Planes, and 3D Dinosaurs render properly.</p></div>'
+      + '    <div class="step-item"><div class="step-num">STEP 01</div><h3 class="step-title">Install Resource Pack ' + esc(packVer) + '</h3><p class="step-desc">Accept the server prompt or install <code class="inline-code">' + esc(packPath) + '</code> manually so custom guns, 3D Honda Civics, Bush Planes, 3D Dinosaurs, and 3D Tank Bosses render properly.</p></div>'
       + '    <div class="step-item"><div class="step-num">STEP 02</div><h3 class="step-title">Found &amp; Claim Territory</h3><p class="step-desc">Travel past the 500-block SafeZone, run <code class="inline-code">/f create &lt;name&gt;</code>, and claim your base with <code class="inline-code">/f claim</code>. Promote up to 4 vital chunks with <code class="inline-code">/f core</code> for 2&times; block HP.</p></div>'
       + '    <div class="step-item"><div class="step-num">STEP 03</div><h3 class="step-title">Earn Active SlopCoins</h3><p class="step-desc">Check <code class="inline-code">/contracts</code> for 3 daily zero-penalty tasks, sell today&rsquo;s 2&times; Hot Item in <code class="inline-code">/shop</code>, explore new biomes ($25 each), or hunt Tank Mobs past 600b.</p></div>'
       + '    <div class="step-item"><div class="step-num">STEP 04</div><h3 class="step-title">Gear Up &amp; Defend</h3><p class="step-desc">Craft custom firearms, Watchstone perimeter alarms, or a 3D vehicle in the <a href="#/crafting">Crafting Workbench</a>. Keep a Stick handy to inspect wall HP.</p></div>'
@@ -1027,11 +1029,22 @@
     });
   }
 
-  function renderMobs(article) {
+  function renderMobs(article, params) {
     var mobs = CODEX.mobs || {};
     var antiTrap = mobs.antiTrap || {};
     var list = mobs.list || [];
     var uniqueDrops = mobs.uniqueDrops || [];
+
+    var activeId = (params && params.item && list.some(function (m) { return m.id === params.item; }))
+      ? params.item
+      : (list[0] ? list[0].id : 'slop_titan');
+
+    var tabsHtml = list.map(function (m) {
+      return '<button type="button" class="viewer-tab' + (m.id === activeId ? ' is-active' : '') + '" data-mob-id="' + esc(m.id) + '">'
+        + '<span>' + esc(m.name) + '</span>'
+        + '<span class="badge" style="font-size:0.65rem;">' + esc(m.spawnWorld) + '</span>'
+        + '</button>';
+    }).join('');
 
     var rowsHtml = list.map(function (m) {
       return '<tr>'
@@ -1058,7 +1071,16 @@
     article.innerHTML = ''
       + '<div class="page-kicker">Gear &amp; Vehicles &middot; World Bosses</div>'
       + '<h1 class="page-title">Tank Mobs</h1>'
-      + '<p class="page-lead">Rare armored wilderness elites (140&ndash;160 HP, 22&ndash;25 attack damage, Protection I Netherite gear) that drop SlopCoins, Echo Shards, Compressed TNT, and non-craftable mythic gear.</p>'
+      + '<p class="page-lead">Rare armored wilderness elites (140&ndash;160 HP, 22&ndash;25 attack damage, custom 3D resource-pack boss models) that drop SlopCoins, Echo Shards, Compressed TNT, and non-craftable mythic gear.</p>'
+
+      + '<section class="doc-section">'
+      + '  <h2 id="mob-3d-viewer">Interactive 3D Tank Boss Viewer</h2>'
+      + '  <div class="viewer-card">'
+      + '    <div class="viewer-tabs" id="mob-viewer-tabs">' + tabsHtml + '</div>'
+      + '    <div class="viewer-stage" id="mob-viewer-stage"></div>'
+      + '    <div class="viewer-meta" id="mob-viewer-meta"></div>'
+      + '  </div>'
+      + '</section>'
 
       + '<div class="callout callout--warn">'
       + '  <div class="callout-title">Wilderness Anti-Trapping AI</div>'
@@ -1079,6 +1101,47 @@
       + '  <h2 id="unique-drops">Unique Non-Craftable Drops</h2>'
       + '  <div class="split-grid">' + dropsHtml + '</div>'
       + '</section>';
+
+    var stageEl = document.getElementById('mob-viewer-stage');
+    var metaEl = document.getElementById('mob-viewer-meta');
+    var viewerCtrl = null;
+
+    function updateMeta(m) {
+      if (!metaEl || !m) return;
+      metaEl.innerHTML = '<span><strong>' + esc(m.name) + '</strong> &middot; ' + esc(m.spawnWorld) + ' (' + esc(m.minDistanceFromSpawn) + 'b+)</span>'
+        + '<span class="mono" style="color:var(--text-muted);font-size:0.78rem;">' + esc(m.hp) + ' HP &middot; ' + esc(m.attackDamage) + ' dmg &middot; $' + fmtNum(m.coinReward) + ' bounty</span>';
+    }
+
+    var initialMob = list.find(function (m) { return m.id === activeId; }) || list[0];
+    if (stageEl && initialMob && initialMob.modelPath && window.SlopViewer3D && typeof window.SlopViewer3D.mount === 'function') {
+      viewerCtrl = window.SlopViewer3D.mount(stageEl, {
+        modelUrl: initialMob.modelPath,
+        textureBaseUrl: (CODEX.meta && CODEX.meta.textureBaseUrl) || 'assets/textures/item/',
+        title: initialMob.name,
+        subtitle: initialMob.hp + ' HP · ' + initialMob.attackDamage + ' Dmg · ' + initialMob.spawnWorld,
+        autoRotate: true
+      });
+      if (viewerCtrl && typeof viewerCtrl.destroy === 'function') activeCleanups.push(viewerCtrl.destroy);
+      updateMeta(initialMob);
+    }
+
+    document.querySelectorAll('#mob-viewer-tabs .viewer-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-mob-id');
+        var m = list.find(function (x) { return x.id === id; });
+        if (!m || !m.modelPath) return;
+        document.querySelectorAll('#mob-viewer-tabs .viewer-tab').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        updateMeta(m);
+        if (viewerCtrl && typeof viewerCtrl.loadModel === 'function') {
+          viewerCtrl.loadModel(m.modelPath, {
+            title: m.name,
+            subtitle: m.hp + ' HP · ' + m.attackDamage + ' Dmg · ' + m.spawnWorld
+          });
+        }
+      });
+    });
   }
 
   function renderCommands(article, params) {

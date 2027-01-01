@@ -1168,6 +1168,10 @@ code {
   border-top: 3px solid var(--crimson);
 }
 
+.accent-top-aqua {
+  border-top: 3px solid var(--aqua);
+}
+
 .mythic-callout {
   margin-top: 1.25rem;
   padding: 1.25rem 1.4rem;

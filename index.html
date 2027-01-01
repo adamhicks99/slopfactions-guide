@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SlopFactions — Friends Guide</title>
-  <meta name="description" content="Official Friends Guide for SlopFactions (Java 26.4.1): 60-second quick start, Standard vs. Core claims, Loud Siege vs. Sneaky Heist raiding, wall durability math, cannon tactics, custom guns, rideable dinosaurs, 18 interactive 3x3 recipes, tank mobs, economy, and commands." />
+  <meta name="description" content="Official Friends Guide for SlopFactions (Java 26.4.1): 60-second quick start, Standard vs. Core claims, Loud Siege vs. Sneaky Heist raiding, wall durability math, cannon tactics, custom guns, rideable dinosaurs, vehicles &amp; coal fuel, 22 interactive 3x3 recipes, tank mobs, economy, and commands." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -27,6 +27,7 @@
           <li><a href="#claiming-defense" class="nav-link">Claiming</a></li>
           <li><a href="#raiding-cannons" class="nav-link">Raiding</a></li>
           <li><a href="#guns-dinos" class="nav-link">Guns &amp; Dinos</a></li>
+          <li><a href="#vehicles" class="nav-link">Vehicles</a></li>
           <li><a href="#recipes" class="nav-link">Recipes</a></li>
           <li><a href="#mobs-drops" class="nav-link">Mobs &amp; Drops</a></li>
           <li><a href="#economy-homes" class="nav-link">Economy</a></li>
@@ -734,15 +735,119 @@
     </section>
 
     <!-- ===================================================================
-         5. CUSTOM RECIPES (Interactive 3x3 Crafting Workbench)
+         5. VEHICLES & COAL FUEL
          =================================================================== -->
-    <section id="recipes" class="section">
+    <section id="vehicles" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Land &amp; Air Transport</p>
+          <h2 class="section-title">Vehicles &amp; Coal Fuel</h2>
+          <p class="section-lead">
+            Cruise over hills in a custom 3D <strong>Grey Honda Civic</strong> or take to the skies in the <strong>Slop Bush Plane</strong>—powered by an expensive coal-to-gas refining chain with zero client mods required.
+          </p>
+        </div>
+
+        <!-- Grey Honda Civic vs. Slop Bush Plane Cards -->
+        <div class="two-col-cards" style="margin-top: 0;">
+          <article class="info-card accent-top-copper">
+            <span class="kicker-pill kicker-copper">All-Terrain Car &bull; 80 HP</span>
+            <h3>Grey Honda Civic</h3>
+            <p>
+              Iconic metallic silver-grey sedan built for smooth cross-country travel without getting snagged on rough Minecraft terrain.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Terrain-Climbing Drive:</strong> Native WASD steering at <code>0.52</code> max speed with <code>1.6</code>-block step height &amp; water-climb assist—glides over hills, stairs, slabs, and shallow streams effortlessly.</li>
+              <li><strong>Twin-Tone Car Horn:</strong> <strong>Left-click</strong> while driving to honk the horn at friends (or rivals).</li>
+              <li><strong>Fuel &amp; Refueling:</strong> Holds <code>100.0</code> fuel (burns <code>0.45/s</code> &approx; 3m 42s driving). Stalls at 0 fuel until refueled—<strong>Right-click</strong> with a <strong>Slop Gas Can</strong> to add <code>+60.0</code> fuel.</li>
+              <li><strong>Pocket Pickup (Keeps Fuel):</strong> <strong>Shift+Right-click</strong> with an empty hand (empty seat) to pack the Civic into your inventory with its <strong>exact remaining fuel saved</strong>—don't leave it parked outside SafeZone or while online, because <strong>anyone can steal it</strong>!</li>
+            </ul>
+          </article>
+
+          <article class="info-card accent-top-aqua">
+            <span class="kicker-pill kicker-aqua">3D Prop Plane &bull; 100 HP</span>
+            <h3>Slop Bush Plane</h3>
+            <p>
+              Single-engine bush airplane for fast long-range scouting, supply-drop racing, and high-altitude frontier hops.
+            </p>
+            <ul class="clean-list">
+              <li><strong>3D Pitch-Controlled Flight:</strong> Cruises at <code>0.95</code> speed (<code>0.45</code> takeoff). Look <strong>up</strong> to climb (<code>0.45</code> rate), look <strong>down</strong> to descend, and fly level to hold altitude with a live ActionBar HUD (Altitude, Speed, Fuel).</li>
+              <li><strong>Emergency Fuel-Empty Glide:</strong> Holds <code>120.0</code> fuel (burns <code>0.85/s</code> &approx; 2m 21s flight). If your tank hits 0 mid-air, the engine sputters into a <strong>gentle controlled glide</strong> (<code>0.12</code> descent rate, <strong>zero fall damage</strong>) until safe touchdown!</li>
+              <li><strong>Refuel &amp; Pocket Pickup:</strong> <strong>Right-click</strong> with a <strong>Slop Gas Can</strong> (<code>+60.0</code> fuel), or <strong>Shift+Right-click</strong> empty-handed to pocket your plane <strong>keeping its exact remaining fuel</strong>—parked planes can be <strong>stolen</strong> outside SafeZone or while your faction is online!</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Coal-to-Gas Fuel Chain & Vehicle Specs -->
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3>Coal-to-Gas Fuel Chain &amp; Specs</h3>
+            <p>
+              Running vehicles takes real coal mining—no cheap infinite fuel. Craft genuine <strong>Refined Coal</strong> first (regular coal cannot spoof the Gas Can recipe), then refine it into <strong>Slop Gas Cans</strong> in the <a href="#recipes" style="color: var(--gold);">3&times;3 Workbench</a> below.
+            </p>
+          </div>
+
+          <div class="mini-cards-4" style="margin-bottom: 1.25rem;">
+            <div class="mini-card">
+              <h4>Step 1: Refined Coal</h4>
+              <p><strong>9&times; Coal Block</strong> (<strong>81 Coal</strong>) &rarr; <code>1&times; Refined Coal</code>.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Step 2: Slop Gas Can</h4>
+              <p><strong>4&times; Refined Coal</strong> (<strong>324 Coal!</strong>) + <code>1&times; Bucket</code> + <code>4&times; Iron Ingot</code> &rarr; <code>+60.0</code> fuel.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Stealable When Parked!</h4>
+              <p>Anyone can hop in or pocket parked cars &amp; planes in <strong>Wilderness</strong> or <strong>online claims</strong>. Safe only in <strong>SafeZone</strong> or <strong>offline claims</strong>.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Fuel Persistence</h4>
+              <p><strong>Shift+Right-click</strong> empty-handed to pick up keeping fuel. Destroyed vehicles also drop with saved fuel.</p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Vehicle</th>
+                  <th scope="col" class="num">Health</th>
+                  <th scope="col" class="num">Tank &amp; Burn</th>
+                  <th scope="col" class="num">Speed &amp; Handling</th>
+                  <th scope="col">Key Craft Materials</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="text-gold">Grey Honda Civic</strong><br /><span class="muted">3D Compact Sedan</span></td>
+                  <td class="num"><strong>80 HP</strong><br /><span class="muted">40 &hearts;</span></td>
+                  <td class="num"><strong>100.0</strong> fuel<br /><span class="muted">0.45/s (~3m 42s)</span></td>
+                  <td class="num"><strong>0.52</strong> max speed<br /><span class="muted">1.6b step + water climb</span></td>
+                  <td>4&times; Iron Block, 2&times; Redstone Block, 1&times; Glass, 1&times; Furnace, 1&times; Netherite Ingot</td>
+                </tr>
+                <tr>
+                  <td><strong class="text-aqua">Slop Bush Plane</strong><br /><span class="muted">3D Prop Airplane</span></td>
+                  <td class="num"><strong>100 HP</strong><br /><span class="muted">50 &hearts;</span></td>
+                  <td class="num"><strong>120.0</strong> fuel<br /><span class="muted">0.85/s (~2m 21s)</span></td>
+                  <td class="num"><strong>0.95</strong> cruise speed<br /><span class="muted">0.45 climb / 0.12 glide</span></td>
+                  <td>4&times; Iron Block, 2&times; Diamond Block, 1&times; Nether Star, 1&times; Redstone Block, 1&times; Glass</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. CUSTOM RECIPES (Interactive 3x3 Crafting Workbench)
+         =================================================================== -->
+    <section id="recipes" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Custom Workbench</p>
           <h2 class="section-title">Custom 3&times;3 Crafting Recipes</h2>
           <p class="section-lead">
-            Browse all 18 custom recipes across Siege &amp; Heist gear, Guns &amp; Ammo, and Dino Taming to see exact 3&times;3 layouts, material costs, and how to use each item.
+            Browse all 22 custom recipes across Siege &amp; Heist gear, Guns &amp; Ammo, Dino Taming, and Vehicles &amp; Fuel to see exact 3&times;3 layouts, material costs, and how to use each item.
           </p>
         </div>
 
@@ -751,6 +856,7 @@
           <button type="button" class="recipe-cat-btn active" data-recipe-cat="siege">Siege, Heist &amp; Utility (9)</button>
           <button type="button" class="recipe-cat-btn" data-recipe-cat="guns">Guns &amp; Ammo (7)</button>
           <button type="button" class="recipe-cat-btn" data-recipe-cat="dinos">Dino Taming (2)</button>
+          <button type="button" class="recipe-cat-btn" data-recipe-cat="vehicles">Vehicles &amp; Fuel (4)</button>
         </div>
 
         <!-- Recipe Selector Tabs (populated dynamically by category) -->
@@ -764,6 +870,14 @@
           <button type="button" class="chain-step" data-recipe="double-compressed-tnt"><strong>T2</strong> Double-Compressed (81 TNT)</button>
           <span class="chain-arrow" aria-hidden="true">&rarr;</span>
           <button type="button" class="chain-step active" data-recipe="breach-tnt"><strong>T3</strong> Breach TNT (324 TNT + 4 Netherite + 1 Star)</button>
+        </div>
+
+        <!-- Coal-to-Gas Fuel Chain Stepper -->
+        <div id="fuel-chain-bar" class="chain-bar" aria-label="Coal-to-Gas fuel crafting chain" hidden>
+          <span class="chain-label">Fuel Chain:</span>
+          <button type="button" class="chain-step" data-recipe="refined-coal"><strong>Step 1</strong> Refined Coal (9 Coal Blocks = 81 Coal)</button>
+          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="chain-step" data-recipe="slop-gas-can"><strong>Step 2</strong> Slop Gas Can (324 Coal = +60 Fuel)</button>
         </div>
 
         <!-- Workbench Container -->
@@ -819,9 +933,9 @@
     </section>
 
     <!-- ===================================================================
-         6. MOBS & DROPS
+         7. MOBS & DROPS
          =================================================================== -->
-    <section id="mobs-drops" class="section section-alt">
+    <section id="mobs-drops" class="section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Wilderness Bosses &amp; Supply Drops</p>
@@ -967,9 +1081,9 @@
     </section>
 
     <!-- ===================================================================
-         7. ECONOMY & HOMES
+         8. ECONOMY & HOMES
          =================================================================== -->
-    <section id="economy-homes" class="section">
+    <section id="economy-homes" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Active Earning, Trading &amp; Fast Travel</p>
@@ -1121,9 +1235,9 @@
     </section>
 
     <!-- ===================================================================
-         8. SEARCHABLE COMMAND CHEATSHEET
+         9. SEARCHABLE COMMAND CHEATSHEET
          =================================================================== -->
-    <section id="commands" class="section section-alt">
+    <section id="commands" class="section">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Quick Syntax Lookup</p>

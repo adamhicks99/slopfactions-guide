@@ -12,7 +12,12 @@ A sleek, zero-dependency, dark-mode static guide for the **SlopFactions** Paper 
 - **5 Custom Guns & 4 Rideable 3D Dinosaurs**:
   - **Guns & Ammo**: `Slop Glock 9000`, `No-Scope 3600`, `Grandpa's Blunderbuss`, `The Tater Cannon` (4 HP wall damage), and the non-craftable mythic `The Slop Obliterator` + `Spicy Pellets`, `Buckshot Slop`, and `Forbidden Potatoes`.
   - **Dinosaurs & Taming**: `Turbo Chicken` (Velociraptor), `Angry Roomba` (Ankylosaurus), `Sky Rat` (Pterodactyl), and `Chonkzilla` (2.2× T-Rex) + `Michelin-Star Slop` and `The $10,000 Happy Meal`.
-- **Interactive 3×3 Crafting Workbench**: Category-filtered (`Siege, Heist & Utility`, `Guns & Ammo`, `Dino Taming`) clickable Minecraft crafting workbench with item tooltips and raw material totals for all 18 custom craftable items.
+- **Vehicles & Coal Fuel**:
+  - **Grey Honda Civic**: 3D terrain-climbing compact sedan (`100.0` fuel, `0.45/s` burn, `0.52` max speed, `1.6` step height, water-climb assist, twin-tone car horn, Shift+Right-click pickup keeping fuel).
+  - **Slop Bush Plane**: 3D pitch-controlled prop airplane (`120.0` fuel, `0.85/s` burn, `0.95` cruise speed, `0.45` climb, controlled `0.12` fuel-empty emergency glide with zero fall damage, Shift+Right-click pickup keeping fuel).
+  - **Theft Rules**: Parked cars & planes can be ridden or picked up (stolen!) by anyone in Wilderness or online-raidable claims—protected only inside SafeZone or offline faction claims.
+  - **Coal-to-Gas Fuel Chain**: `9× Coal Block` (81 coal) → `Refined Coal` (PDC-verified); `4× Refined Coal` (324 coal) + `1× Bucket` + `4× Iron Ingot` → `Slop Gas Can` (`+60.0` fuel).
+- **Interactive 3×3 Crafting Workbench**: Category-filtered (`Siege, Heist & Utility`, `Guns & Ammo`, `Dino Taming`, `Vehicles & Fuel`) clickable Minecraft crafting workbench with item tooltips and raw material totals for all 22 custom craftable items.
 - **Random Tank Mobs & Slop Drops**: `Slop Titan` (140 HP / 24 dmg), `Iron Behemoth` (160 HP / 22 dmg), and `Nether Colossus` (150 HP / 25 dmg) with Protection I armor, Wilderness anti-trapping block smashing, and drops (`SlopCoins`, `Compressed TNT`, `Echo Shards`, `Obsidian-Shredder Pickaxe`, and mythic `The Slop Obliterator`).
 - **Economy, Active Earners & Homes**: 4 zero-diminishing-return active earners (Daily `/contracts`, Daily 2× Hot Item in `/shop`, First-Time Biome Discovery, Mining/Fishing Jackpots), `/shop` Daily/Monthly/Yearly diminishing returns, `player-idle-timeout=15`, Player `[Shop]` Chest Shops, Bounties, Personal/Faction Homes, and public `/spawn`.
 - **Searchable Command Reference**: Live search, category filters, and click-to-copy for `/mc`, `/f`, `/spawn`, `/sethome`/`/home`, `/contracts`, `/shop`, `/bal`, `/pay`, and `/bounty`.

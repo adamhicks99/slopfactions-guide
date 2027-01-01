@@ -1,6 +1,6 @@
 /* ==========================================================================
    SlopFactions Friends Guide — Interactive Logic (Zero External Dependencies)
-   Handles: 3x3 Crafting Workbench (Siege, Guns & Ammo, Dino Taming),
+   Handles: 3x3 Crafting Workbench (Siege, Guns & Ammo, Dino Taming, Vehicles & Fuel),
             Tooltips, Command Search/Filter, Click-to-Copy, Mobile Nav,
             and Active Section Highlighting.
    ========================================================================== */
@@ -419,6 +419,113 @@
         <path d="M16 12c3 3 5 5 5 8a5 5 0 1 1-10 0c0-3 2-5 5-8Z" fill="#f97316"/>
         <circle cx="16" cy="20" r="2.2" fill="#fef08a"/>
         <rect x="11" y="6" width="10" height="3.5" rx="1" fill="#94a3b8"/>
+      </svg>`
+    },
+    coal_block: {
+      name: "Block of Coal",
+      desc: "9x Coal compressed into a block. Combine 9x Coal Blocks (81 Coal) to craft 1x Refined Coal.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#181b22" stroke="#475569" stroke-width="1.8"/>
+        <path d="M8 10l5-2 4 4-3 5-6-2v-5Zm10 4l6-3v8l-5 4-4-4 3-5Z" fill="#2b313e"/>
+        <path d="M10 22l5-2 4 3" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>`
+    },
+    bucket: {
+      name: "Bucket",
+      desc: "Iron fuel container at the center of the Slop Gas Can recipe.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M8 10h16l-2 15a3 3 0 0 1-3 2h-6a3 3 0 0 1-3-2L8 10Z" fill="#cbd5e1" stroke="#64748b" stroke-width="1.7" stroke-linejoin="round"/>
+        <ellipse cx="16" cy="10" rx="8" ry="2.6" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.4"/>
+      </svg>`
+    },
+    iron_block: {
+      name: "Block of Iron",
+      desc: "Heavy structural chassis armor used in both the Grey Honda Civic and Slop Bush Plane.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8"/>
+        <rect x="8" y="8" width="16" height="16" rx="1.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+        <path d="M8 8l16 16" stroke="#f8fafc" stroke-width="1.4" stroke-opacity="0.7"/>
+      </svg>`
+    },
+    redstone_block: {
+      name: "Block of Redstone",
+      desc: "High-output ignition power cell for vehicle engines and avionics.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#b91c1c" stroke="#f87171" stroke-width="1.8"/>
+        <rect x="8" y="8" width="16" height="16" rx="1.5" fill="#dc2626" stroke="#fca5a5" stroke-width="1.2"/>
+        <path d="M12 16h8M16 12v8" stroke="#fecaca" stroke-width="2" stroke-linecap="round"/>
+      </svg>`
+    },
+    glass: {
+      name: "Glass",
+      desc: "Clear windshield and cockpit canopy glass for the Grey Honda Civic and Slop Bush Plane.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#0f293a" stroke="#7dd3fc" stroke-width="1.8"/>
+        <path d="M9 14l5-5M11 21l10-10M18 23l5-5" stroke="#bae6fd" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`
+    },
+    furnace: {
+      name: "Furnace",
+      desc: "Combustion engine block at the heart of the Grey Honda Civic.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.8"/>
+        <rect x="8" y="8" width="16" height="5" rx="1.5" fill="#1e293b"/>
+        <path d="M10 24v-5a6 6 0 0 1 12 0v5H10Z" fill="#0f172a"/>
+        <path d="M13 24c0-2.5 1.5-4.5 3-5.5 1.5 1 3 3 3 5.5h-6Z" fill="#f97316"/>
+      </svg>`
+    },
+    diamond_block: {
+      name: "Block of Diamond",
+      desc: "Reinforced lightweight airframe wing spars for the Slop Bush Plane.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="1.8"/>
+        <rect x="8" y="8" width="16" height="16" rx="1.5" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2"/>
+        <path d="M11 11l4 4M21 21l-3-3" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`
+    },
+    refined_coal: {
+      name: "Refined Coal",
+      tier: "F1",
+      desc: "Dense glossy coal-tar briquette (9x Coal Blocks = 81 Coal). Four craft 1x Slop Gas Can (anti-spoof PDC verified).",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M7 12l9-6 9 6v8l-9 6-9-6v-8Z" fill="#181c24" stroke="#d98a42" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M10 14l6-4 6 4-6 4-6-4Z" fill="#2c3342"/>
+        <path d="M12 19l4 2.5 4-2.5M16 11v4" stroke="#f97316" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>`
+    },
+    gas_can: {
+      name: "Slop Gas Can",
+      tier: "F2",
+      desc: "Refined coal-fuel Jerrycan (324 Coal total). Right-click a Grey Honda Civic or Slop Bush Plane to restore +60.0 fuel.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="7" y="9" width="18" height="18" rx="3" fill="#dc2626" stroke="#f87171" stroke-width="1.8"/>
+        <path d="M11 9V6h6v3" fill="none" stroke="#f2be66" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M21 9l4-4" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M12 15l8 6M20 15l-8 6" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="18" r="2.2" fill="#f2be66"/>
+      </svg>`
+    },
+    vehicle_civic: {
+      name: "Grey Honda Civic",
+      desc: "Placeable 3D terrain-climbing sedan (100 fuel, 0.52 speed, 1.6 step height, horn). Shift+Right-click to pick up keeping fuel.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 18l3-5h11l4 4 6 1v4H4v-4Z" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M8.5 13.5h8.5l2.5 3H7l1.5-3Z" fill="#1e3a5f"/>
+        <circle cx="9.5" cy="22.5" r="3" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.4"/>
+        <circle cx="22.5" cy="22.5" r="3" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.4"/>
+        <rect x="25.5" y="18.2" width="2.2" height="1.5" fill="#fef08a"/>
+        <rect x="4.5" y="18.2" width="2" height="1.5" fill="#ef4444"/>
+      </svg>`
+    },
+    vehicle_airplane: {
+      name: "Slop Bush Plane",
+      desc: "Placeable 3D prop airplane (120 fuel, 0.95 cruise, 3D pitch flight, safe fuel-empty glide). Shift+Right-click to pick up keeping fuel.",
+      svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 17h18l4-2v4l-4-2H5Z" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M13 8h5l-1 16h-3L13 8Z" fill="#cbd5e1" stroke="#38bdf8" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M6 12l4 5H6v-5Z" fill="#f87171"/>
+        <rect x="14" y="14.5" width="5" height="2.4" rx="1" fill="#0ea5e9"/>
+        <path d="M27.5 12v10" stroke="#f2be66" stroke-width="2" stroke-linecap="round"/>
       </svg>`
     }
   };
@@ -1053,6 +1160,147 @@
         "Approach carefully and feed all 3 feasts to claim your <strong>500 HP</strong> 2.2&times;-scale Apex T-Rex mount.",
         "Trigger <strong>Stomp Roar</strong> (10s CD) for a 7-block shockwave dealing 8 dmg + massive knockback!"
       ]
+    },
+
+    // --- VEHICLES & COAL FUEL ---
+    "refined-coal": {
+      category: "vehicles",
+      tabKicker: "Fuel Step 1",
+      tabKickerClass: "kicker-copper",
+      tabTitle: "Refined Coal",
+      tabSub: "81 Coal (9 blocks)",
+      title: "Refined Coal",
+      tagText: "Coal Fuel Chain • Step 1",
+      tagClass: "kicker-copper",
+      grid: [
+        "coal_block", "coal_block", "coal_block",
+        "coal_block", "coal_block", "coal_block",
+        "coal_block", "coal_block", "coal_block"
+      ],
+      output: { item: "refined_coal", count: 1 },
+      summary: "Dense, glossy coal-tar briquette compressing 9 Blocks of Coal (81 raw Coal). Four genuine Refined Coal are required to craft a Slop Gas Can.",
+      stats: [
+        { label: "Coal Cost", value: "81 Coal (9 Blocks)" },
+        { label: "Anti-Spoof", value: "PDC-verified component" },
+        { label: "Next Step", value: "4x -> Slop Gas Can" },
+        { label: "Craft Yield", value: "1x per craft" }
+      ],
+      materials: [
+        "9x Block of Coal (81 Coal total)"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Fill all 9 slots of a Crafting Table with <strong>Blocks of Coal</strong> to compress 1x Refined Coal.",
+        "Regular coal or coal blocks cannot spoof the Gas Can recipe—you must craft genuine <strong>Refined Coal</strong>.",
+        "Combine <strong>4x Refined Coal</strong> (324 coal total) with <strong>1x Bucket</strong> and <strong>4x Iron Ingots</strong> to make a <strong>Slop Gas Can</strong>."
+      ]
+    },
+    "slop-gas-can": {
+      category: "vehicles",
+      tabKicker: "Fuel Step 2",
+      tabKickerClass: "kicker-crimson",
+      tabTitle: "Slop Gas Can",
+      tabSub: "324 Coal • +60 Fuel",
+      title: "Slop Gas Can",
+      tagText: "Coal Fuel Chain • +60.0 Fuel",
+      tagClass: "kicker-crimson",
+      grid: [
+        "iron_ingot", "refined_coal", "iron_ingot",
+        "refined_coal", "bucket", "refined_coal",
+        "iron_ingot", "refined_coal", "iron_ingot"
+      ],
+      output: { item: "gas_can", count: 1 },
+      summary: "High-octane coal-derived fuel canister packing 324 Coal into a red steel Jerrycan. Restores +60.0 fuel to any Grey Honda Civic or Slop Bush Plane.",
+      stats: [
+        { label: "Fuel Restored", value: "+60.0 Fuel Units" },
+        { label: "Total Coal Cost", value: "324 Coal (5+ stacks)" },
+        { label: "Civic / Plane Fill", value: "2 Cans = Full Tank" },
+        { label: "Craft Yield", value: "1x per craft" }
+      ],
+      materials: [
+        "4x Refined Coal (324 Coal)",
+        "4x Iron Ingot",
+        "1x Bucket"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "Hold the <strong>Slop Gas Can</strong> and <strong>right-click</strong> your Grey Honda Civic or Slop Bush Plane to pour in <strong>+60.0 fuel</strong> (capped at the vehicle's max tank).",
+        "Keep a spare Gas Can in your hotbar on long frontier road trips or flights so you never stall far from home."
+      ]
+    },
+    "grey-honda-civic": {
+      category: "vehicles",
+      tabKicker: "Car • 80 HP",
+      tabKickerClass: "kicker-copper",
+      tabTitle: "Grey Honda Civic",
+      tabSub: "100 fuel • 0.52 spd",
+      title: "Grey Honda Civic",
+      tagText: "3D Vehicle • All-Terrain Sedan",
+      tagClass: "kicker-copper",
+      grid: [
+        "iron_block", "glass", "iron_block",
+        "redstone_block", "furnace", "redstone_block",
+        "iron_block", "netherite_ingot", "iron_block"
+      ],
+      output: { item: "vehicle_civic", count: 1 },
+      summary: "Iconic 3D metallic silver-grey compact sedan with terrain-climbing physics, water-climb assist, a twin-tone car horn, and fuel-preserving pocket pickup.",
+      stats: [
+        { label: "Fuel Tank & Burn", value: "100.0 (0.45/s ~3m 42s)" },
+        { label: "Max Speed", value: "0.52 (1.6b Step Height)" },
+        { label: "Health", value: "80.0 HP (40 Hearts)" },
+        { label: "Controls", value: "WASD Drive • L-Click Horn" }
+      ],
+      materials: [
+        "4x Iron Block",
+        "2x Redstone Block",
+        "1x Glass",
+        "1x Furnace",
+        "1x Netherite Ingot"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "<strong>Right-click the ground</strong> (outside SafeZone or in own/ally claims; never enemy claims) to spawn your Grey Honda Civic.",
+        "Mount and steer with <strong>WASD</strong>—its <code>1.6</code>-block step height and water-climb assist glide smoothly over hills and streams. <strong>Left-click</strong> while driving to honk the twin-tone horn!",
+        "<strong>Right-click</strong> with a <strong>Slop Gas Can</strong> to add <code>+60.0</code> fuel whenever your tank runs low.",
+        "<strong>Shift+Right-click</strong> with an empty hand (empty seat) to pocket it <strong>keeping its exact remaining fuel</strong>—parked Civics can be <strong>stolen</strong> by anyone in Wilderness or while your faction is online (protected only in SafeZone or offline claims)."
+      ]
+    },
+    "slop-bush-plane": {
+      category: "vehicles",
+      tabKicker: "Plane • 100 HP",
+      tabKickerClass: "kicker-aqua",
+      tabTitle: "Slop Bush Plane",
+      tabSub: "120 fuel • 0.95 spd",
+      title: "Slop Bush Plane",
+      tagText: "3D Vehicle • Prop Airplane",
+      tagClass: "kicker-aqua",
+      grid: [
+        "iron_block", "glass", "iron_block",
+        "diamond_block", "nether_star", "diamond_block",
+        "iron_block", "redstone_block", "iron_block"
+      ],
+      output: { item: "vehicle_airplane", count: 1 },
+      summary: "3D single-engine bush airplane with smooth pitch-controlled 3D flight, live altitude/speed/fuel HUD, and an automatic safe glide if you run dry mid-air.",
+      stats: [
+        { label: "Fuel Tank & Burn", value: "120.0 (0.85/s ~2m 21s)" },
+        { label: "Cruise / Takeoff", value: "0.95 / 0.45 Speed" },
+        { label: "Climb / Glide", value: "0.45 Climb / 0.12 Safe Glide" },
+        { label: "Health", value: "100.0 HP (50 Hearts)" }
+      ],
+      materials: [
+        "4x Iron Block",
+        "2x Diamond Block",
+        "1x Nether Star",
+        "1x Redstone Block",
+        "1x Glass"
+      ],
+      howtoHeading: "How to Use It",
+      howto: [
+        "<strong>Right-click open ground</strong> (outside SafeZone or in own/ally claims) to place your Slop Bush Plane, then mount up.",
+        "Steer with your camera: <strong>look up</strong> to climb, <strong>look down</strong> to descend, and fly level to hold altitude while watching the live ActionBar HUD.",
+        "If fuel hits 0 mid-air, don't panic—the plane enters a <strong>controlled gentle emergency glide</strong> (<code>0.12</code> descent rate, <strong>zero fall damage</strong>) until touchdown.",
+        "Refuel with <strong>Slop Gas Cans</strong> (<code>+60.0</code> fuel) or <strong>Shift+Right-click</strong> empty-handed to pocket your plane <strong>keeping its exact remaining fuel</strong>—anyone can steal parked planes in Wilderness or online claims (safe only in SafeZone or offline claims)."
+      ]
     }
   };
 
@@ -1111,6 +1359,7 @@
   const recipeCatBarEl = document.getElementById("recipe-cat-bar");
   const recipeTabsEl = document.getElementById("recipe-tabs");
   const breachChainBarEl = document.getElementById("breach-chain-bar");
+  const fuelChainBarEl = document.getElementById("fuel-chain-bar");
   const craftingGridEl = document.getElementById("crafting-grid");
   const recipeTagEl = document.getElementById("recipe-tag");
   const recipeTitleEl = document.getElementById("recipe-title");
@@ -1246,6 +1495,10 @@
       breachChainBarEl.hidden = category !== "siege";
     }
 
+    if (fuelChainBarEl) {
+      fuelChainBarEl.hidden = category !== "vehicles";
+    }
+
     const keys = Object.keys(RECIPES).filter(function (id) {
       return RECIPES[id].category === category;
     });
@@ -1291,6 +1544,12 @@
 
     if (breachChainBarEl) {
       breachChainBarEl.querySelectorAll(".chain-step").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.recipe === recipeId);
+      });
+    }
+
+    if (fuelChainBarEl) {
+      fuelChainBarEl.querySelectorAll(".chain-step").forEach(function (btn) {
         btn.classList.toggle("active", btn.dataset.recipe === recipeId);
       });
     }
@@ -1442,6 +1701,15 @@
 
     if (breachChainBarEl) {
       breachChainBarEl.addEventListener("click", function (e) {
+        const btn = e.target.closest(".chain-step");
+        if (btn && btn.dataset.recipe) {
+          selectRecipe(btn.dataset.recipe);
+        }
+      });
+    }
+
+    if (fuelChainBarEl) {
+      fuelChainBarEl.addEventListener("click", function (e) {
         const btn = e.target.closest(".chain-step");
         if (btn && btn.dataset.recipe) {
           selectRecipe(btn.dataset.recipe);

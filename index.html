@@ -1,1307 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SlopFactions — Friends Guide</title>
-  <meta name="description" content="Official Friends Guide for SlopFactions (Java 26.4.1): 60-second quick start, Standard vs. Core claims, Loud Siege vs. Sneaky Heist raiding, wall durability math, cannon tactics, custom guns, rideable dinosaurs, vehicles &amp; coal fuel, 22 interactive 3x3 recipes, tank mobs, economy, and commands." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlopFactions Codex — Field Manual &amp; Wiki</title>
+  <meta name="description" content="Official SlopFactions Paper 26.4.1 reference codex: raiding mechanics, 3D vehicles and dinosaurs, custom arsenal, 3x3 crafting workbench, economy, claims, and commands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('slopfactions-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#start-here" class="brand" aria-label="SlopFactions Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-            <path d="M14 2L24 6.5V13.8C24 20 19.6 24.8 14 26.2C8.4 24.8 4 20 4 13.8V6.5L14 2Z" fill="#171c26" stroke="#d98a42" stroke-width="1.8" />
-            <path d="M14 7L19.2 14L14 21L8.8 14L14 7Z" fill="#a974f5" fill-opacity="0.24" stroke="#c49bff" stroke-width="1.4" />
-          </svg>
-        </span>
-        <span class="brand-title">SlopFactions</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Primary navigation">
-        <ul id="nav-links" class="nav-links">
-          <li><a href="#start-here" class="nav-link active">Start Here</a></li>
-          <li><a href="#claiming-defense" class="nav-link">Claiming</a></li>
-          <li><a href="#raiding-cannons" class="nav-link">Raiding</a></li>
-          <li><a href="#guns-dinos" class="nav-link">Guns &amp; Dinos</a></li>
-          <li><a href="#vehicles" class="nav-link">Vehicles</a></li>
-          <li><a href="#recipes" class="nav-link">Recipes</a></li>
-          <li><a href="#mobs-drops" class="nav-link">Mobs &amp; Drops</a></li>
-          <li><a href="#economy-homes" class="nav-link">Economy</a></li>
-          <li><a href="#commands" class="nav-link">Commands</a></li>
-        </ul>
-      </nav>
-
-      <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
+  <!-- Mobile top bar -->
+  <header class="mobile-bar" aria-label="Mobile navigation bar">
+    <button type="button" class="icon-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="#/overview" class="mobile-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SlopFactions</span>
+      <span class="brand-tag">CODEX</span>
+    </a>
+    <div class="mobile-actions">
+      <button type="button" class="icon-btn" id="mobile-search-btn" aria-label="Search codex">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle color theme">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </header>
 
-  <main>
-    <!-- ===================================================================
-         1. START HERE
-         =================================================================== -->
-    <section id="start-here" class="section hero-section">
-      <div class="container">
-        <div class="hero-intro">
-          <p class="eyebrow">Private Friends Server &middot; Minecraft Java 26.4.1 &middot; Offline-Safe Stealth Factions</p>
-          <h1 class="hero-title">SlopFactions Friends Guide</h1>
-          <p class="hero-lead">
-            Build real houses instead of ugly obsidian boxes, hide your base in a quiet frontier where enemy claims stay invisible,
-            and never worry about getting raided while offline. Everything you need to play is right here.
-          </p>
-        </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
 
-        <!-- Start Here in 60 Seconds Checklist -->
-        <div class="quickstart-panel" aria-labelledby="quickstart-heading">
-          <div class="panel-header">
-            <h2 id="quickstart-heading">Start Here in 60 Seconds</h2>
-            <span class="subtle-note">Click any command to copy</span>
-          </div>
-
-          <ol class="checklist">
-            <li class="checklist-item">
-              <span class="step-badge" aria-hidden="true">1</span>
-              <div class="checklist-body">
-                <h3>Start the server in Discord</h3>
-                <p>The server boots on-demand so anyone in the group can play anytime. Run these slash commands in Discord:</p>
-                <div class="inline-cmd-row">
-                  <button type="button" class="cmd-pill" data-copy="/mc start"><code>/mc start</code> <span>Boot server</span></button>
-                  <button type="button" class="cmd-pill" data-copy="/mc status"><code>/mc status</code> <span>Check status</span></button>
-                  <button type="button" class="cmd-pill" data-copy="/mc stop"><code>/mc stop</code> <span>Shut down</span></button>
-                </div>
-              </div>
-            </li>
-
-            <li class="checklist-item">
-              <span class="step-badge" aria-hidden="true">2</span>
-              <div class="checklist-body">
-                <h3>Join on Minecraft Java <code>26.4.1</code></h3>
-                <p>Launch Java Edition <strong>26.4.1</strong> and connect using the server address shared in our group chat. You start with <strong>$100 SlopCoins</strong> and <strong>10 Power</strong>.</p>
-              </div>
-            </li>
-
-            <li class="checklist-item">
-              <span class="step-badge" aria-hidden="true">3</span>
-              <div class="checklist-body">
-                <h3>Explore Oak Village Spawn at <code>0, 0</code></h3>
-                <p>Spawn sits inside a <strong>500-block SafeZone</strong> (no PvP, no explosions, no claiming). Browse <button type="button" class="cmd-inline" data-copy="/shop"><code>/shop</code></button> or visit the <strong>6 Oak Village Market Stalls</strong> where anyone can open a player <code>[Shop]</code>.</p>
-              </div>
-            </li>
-
-            <li class="checklist-item">
-              <span class="step-badge" aria-hidden="true">4</span>
-              <div class="checklist-body">
-                <h3>Claim your base past 500 blocks</h3>
-                <p>Head out into the <strong>6,000-block frontier</strong>, press <code>F3 + G</code> to view chunk borders, then run:</p>
-                <div class="inline-cmd-row">
-                  <button type="button" class="cmd-pill" data-copy="/f create "><code>/f create &lt;name&gt;</code></button>
-                  <button type="button" class="cmd-pill" data-copy="/f claim"><code>/f claim</code></button>
-                  <button type="button" class="cmd-pill" data-copy="/f sethome"><code>/f sethome</code> <span>Auto-upgrades to Core!</span></button>
-                </div>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <!-- Clean 4-Fact Strip -->
-        <dl class="facts-strip">
-          <div class="fact-item">
-            <dt>Spawn &amp; SafeZone</dt>
-            <dd><code>0, 0</code> Oak Village (500-block radius)</dd>
-          </div>
-          <div class="fact-item">
-            <dt>World Border</dt>
-            <dd>6,000-block radius from <code>0, 0</code></dd>
-          </div>
-          <div class="fact-item">
-            <dt>Offline Raiding</dt>
-            <dd><strong>100% Blocked</strong> after 20m logout grace</dd>
-          </div>
-          <div class="fact-item">
-            <dt>Stealth Claims</dt>
-            <dd>Enemy claims are invisible on <code>/f map</code></dd>
-          </div>
-        </dl>
+  <div class="wiki-shell">
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Codex navigation">
+      <div class="sidebar-header">
+        <a href="#/overview" class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">SlopFactions</span>
+            <span class="brand-sub" id="sidebar-meta-ver">Paper 26.4.1 &middot; Codex</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-    </section>
 
-    <!-- ===================================================================
-         2. CLAIMING & DEFENSE (with Standard vs. Core Spotlight)
-         =================================================================== -->
-    <section id="claiming-defense" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Territory &amp; Base Protection</p>
-          <h2 class="section-title">Claiming &amp; Defense</h2>
-          <p class="section-lead">
-            Your claimed land makes everyday building blocks genuinely tanky and gives defenders a fair home-turf edge on their own soil.
-          </p>
+      <div class="sidebar-search">
+        <button type="button" class="search-trigger" id="search-trigger" aria-label="Open global search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-trigger-label">Search codex...</span>
+          <kbd class="kbd-hint">&#8984;K</kbd>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Wiki sections">
+        <div class="nav-group">
+          <div class="nav-group-label">Start Here</div>
+          <a href="#/overview" class="nav-link" data-route="overview">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Overview</span>
+          </a>
+          <a href="#/crafting" class="nav-link" data-route="crafting">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Crafting Workbench</span>
+          </a>
         </div>
 
-        <!-- SPOTLIGHT: Standard vs. Core/Citadel Claims -->
-        <div class="spotlight-card">
-          <div class="spotlight-head">
-            <div>
-              <span class="kicker-pill kicker-aqua">Must-Know Feature</span>
-              <h3>Standard Claims vs. Core (Citadel) Claims</h3>
-            </div>
-            <div class="spotlight-cmds">
-              <button type="button" class="cmd-pill" data-copy="/f core"><code>/f core</code> <span>Toggle Core on/off</span></button>
-              <button type="button" class="cmd-pill" data-copy="/f citadel"><code>/f citadel</code> <span>Alias</span></button>
-            </div>
-          </div>
-
-          <p class="spotlight-intro">
-            Every faction can upgrade up to <strong>4 of its claimed chunks</strong> into <strong>Core (Citadel) claims</strong>.
-            Upgrading a chunk to Core costs <strong>0 extra faction power</strong> (it still counts as just 1 normal claim toward your power cap),
-            doubles the explosion durability of every block inside it, and supercharges your Home Turf combat buffs.
-          </p>
-
-          <ul class="key-points">
-            <li><strong>How to upgrade or downgrade:</strong> Stand inside one of your faction's claimed chunks and run <code>/f core</code> (or <code>/f citadel</code>). Run it again in the same chunk to downgrade back to Standard. <em>Officers &amp; Leader only.</em></li>
-            <li><strong>Automatic Core at home:</strong> Running <code>/f sethome</code> inside your claim automatically upgrades that chunk to Core if you have a Core slot open (max <code>4</code> per faction).</li>
-            <li><strong>Smart base layout:</strong> Fit your house and underground vault inside <code>1–4</code> Core chunks (press <code>F3 + G</code> to check chunk lines), then wrap them in a 1-chunk ring of Standard claims.</li>
-          </ul>
-
-          <div class="table-scroll">
-            <table class="data-table compare-table">
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  <th scope="col">Standard Claim</th>
-                  <th scope="col" class="col-highlight">Core / Citadel Claim</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>How to get it</strong></td>
-                  <td><code>/f claim</code></td>
-                  <td class="col-highlight"><code>/f core</code> (or <code>/f citadel</code>) &bull; auto-set by <code>/f sethome</code></td>
-                </tr>
-                <tr>
-                  <td><strong>Limit &amp; Power Cost</strong></td>
-                  <td>1 claim per 1 Faction Power</td>
-                  <td class="col-highlight"><strong>Max 4 chunks</strong> per faction &bull; <strong>0 extra power cost</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>Wall Durability Multiplier</strong></td>
-                  <td><code>1.0&times;</code> base HP</td>
-                  <td class="col-highlight"><strong><code>2.0&times;</code> HP</strong> (doubles every block's explosion HP)</td>
-                </tr>
-                <tr>
-                  <td><strong>Home Turf Damage Reduction</strong></td>
-                  <td><strong>15% reduced</strong> (<code>0.85&times;</code> taken)</td>
-                  <td class="col-highlight"><strong>25% reduced</strong> (<code>0.75&times;</code> taken)</td>
-                </tr>
-                <tr>
-                  <td><strong>Single-Hit Damage Cap</strong></td>
-                  <td>None (fair PvP &amp; gun fights)</td>
-                  <td class="col-highlight">None (no 1-heart cap)</td>
-                </tr>
-                <tr>
-                  <td><strong>Passive Defender Buffs</strong></td>
-                  <td>Resistance I + Regeneration I</td>
-                  <td class="col-highlight"><strong>Resistance I + Regeneration I + Strength I</strong></td>
-                </tr>
-                <tr>
-                  <td><strong><code>/f map</code> Symbol</strong></td>
-                  <td><code>+</code> (Green)</td>
-                  <td class="col-highlight"><code>#</code> (Aqua)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Core Systems</div>
+          <a href="#/raiding" class="nav-link" data-route="raiding">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Raiding &amp; Sieges</span>
+          </a>
+          <a href="#/claims" class="nav-link" data-route="claims">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Claims &amp; Defense</span>
+          </a>
+          <a href="#/economy" class="nav-link" data-route="economy">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Economy &amp; Contracts</span>
+          </a>
         </div>
 
-        <!-- Wall Durability Table -->
-        <div class="subsection">
-          <div class="subsection-head">
-            <h3>Wall Durability Table</h3>
-            <p>
-              Regular TNT deals <strong>1 HP</strong> per hit (<code>2.5</code>-block radius).
-              Breach TNT deals <strong>28 HP</strong> (<code>3.5</code>-block radius) and blocks healing for <strong>5 minutes</strong> (<code>5.0</code>-block radius).
-              Any damaged block left unhit for <strong>180 seconds (3 min)</strong> heals <strong>+2 HP every 15 seconds</strong>.
-              Right-click claimed blocks with a <strong>Stick</strong> to check remaining HP.
-            </p>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Block Type</th>
-                  <th scope="col" class="num">Standard HP (1&times;)</th>
-                  <th scope="col" class="num col-highlight">Core HP (2&times;)</th>
-                  <th scope="col" class="num">Breach TNT (Std / Core)</th>
-                  <th scope="col">Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Normal House Blocks</strong> <span class="muted">(Wood, Logs, Stone, Glass, Terracotta, etc.)</span></td>
-                  <td class="num">15 HP</td>
-                  <td class="num col-highlight"><strong>30 HP</strong></td>
-                  <td class="num">1 / 2</td>
-                  <td>Default HP for all other claimed blocks</td>
-                </tr>
-                <tr>
-                  <td><strong>Cobblestone</strong></td>
-                  <td class="num">16 HP</td>
-                  <td class="num col-highlight"><strong>32 HP</strong></td>
-                  <td class="num">1 / 2</td>
-                  <td>Cheap outer buffer walls</td>
-                </tr>
-                <tr>
-                  <td><strong>Deepslate / Cobbled Deepslate</strong></td>
-                  <td class="num">18 HP</td>
-                  <td class="num col-highlight"><strong>36 HP</strong></td>
-                  <td class="num">1 / 2</td>
-                  <td>Polished Deepslate &amp; End Stone are 22 / 44 HP</td>
-                </tr>
-                <tr>
-                  <td><strong>Stone Bricks</strong></td>
-                  <td class="num">20 HP</td>
-                  <td class="num col-highlight"><strong>40 HP</strong></td>
-                  <td class="num">1 / 2</td>
-                  <td>Great survival castle look</td>
-                </tr>
-                <tr>
-                  <td><strong>Deepslate Bricks / Tiles / Polished Blackstone Bricks</strong></td>
-                  <td class="num">25 HP</td>
-                  <td class="num col-highlight"><strong>50 HP</strong></td>
-                  <td class="num">1 / 2</td>
-                  <td>Strong, stylish vault lining (End Stone Bricks too)</td>
-                </tr>
-                <tr>
-                  <td><strong>Iron Block / Diamond Block</strong></td>
-                  <td class="num">35 / 50 HP</td>
-                  <td class="num col-highlight"><strong>70 / 100 HP</strong></td>
-                  <td class="num">2 / 3–4</td>
-                  <td>High-tier decorative armor</td>
-                </tr>
-                <tr>
-                  <td><strong>Obsidian</strong></td>
-                  <td class="num">45 HP</td>
-                  <td class="num col-highlight"><strong>90 HP</strong></td>
-                  <td class="num">2 / 4</td>
-                  <td>Classic hidden basement vault armor</td>
-                </tr>
-                <tr>
-                  <td><strong>Respawn Anchor</strong></td>
-                  <td class="num">55 HP</td>
-                  <td class="num col-highlight"><strong>110 HP</strong></td>
-                  <td class="num">2 / 4</td>
-                  <td>Tougher than Obsidian</td>
-                </tr>
-                <tr>
-                  <td><strong>Crying Obsidian</strong></td>
-                  <td class="num">60 HP</td>
-                  <td class="num col-highlight"><strong>120 HP</strong></td>
-                  <td class="num">3 / 5</td>
-                  <td>Buyable in <code>/shop</code>; strong underground shell</td>
-                </tr>
-                <tr>
-                  <td><strong>Ancient Debris</strong></td>
-                  <td class="num">75 HP</td>
-                  <td class="num col-highlight"><strong>150 HP</strong></td>
-                  <td class="num">3 / 6</td>
-                  <td>Endgame vault reinforcement</td>
-                </tr>
-                <tr>
-                  <td><strong>Netherite Block</strong></td>
-                  <td class="num">90 HP</td>
-                  <td class="num col-highlight"><strong>180 HP</strong></td>
-                  <td class="num">4 / 7</td>
-                  <td>Reinforced Deepslate is 110 / 220 HP</td>
-                </tr>
-                <tr>
-                  <td><strong>Chests / Barrels / Shulker Boxes</strong></td>
-                  <td class="num">10 HP <span class="muted">(12 Shulker)</span></td>
-                  <td class="num col-highlight"><strong>20 HP</strong> <span class="muted">(24 Shulker)</span></td>
-                  <td class="num">1 / 1</td>
-                  <td>Keep 4+ blocks inside exterior walls</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Gear &amp; Vehicles</div>
+          <a href="#/arsenal" class="nav-link" data-route="arsenal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+            <span>Arsenal &amp; Guns</span>
+          </a>
+          <a href="#/vehicles" class="nav-link" data-route="vehicles">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="10" width="22" height="8" rx="2"/><path d="M5 10l2-5h10l2 5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            <span>Vehicles &amp; Fuel</span>
+          </a>
+          <a href="#/dinos" class="nav-link" data-route="dinos">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Dinosaurs</span>
+          </a>
+          <a href="#/mobs" class="nav-link" data-route="mobs">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7z"/><path d="M9 19a3 3 0 0 0 6 0"/></svg>
+            <span>Tank Mobs</span>
+          </a>
         </div>
 
-        <!-- Progressive Disclosure Accordions for Exact Rules -->
-        <div class="accordion-stack">
-          <details class="accordion" open>
-            <summary>
-              <span class="acc-title">Power, Claiming Math, Stealth Map &amp; Overclaiming</span>
-              <span class="acc-meta">Start 10 &bull; Max 20 &bull; 10m Warmup &bull; 3-Chunk Buffer</span>
-            </summary>
-            <div class="accordion-body">
-              <div class="two-col-grid">
-                <div>
-                  <h4>Power Math (Per Player)</h4>
-                  <ul class="clean-list">
-                    <li><strong>Starting Power:</strong> <code>10.0</code> (Floor: <code>-10.0</code>, Cap: <code>20.0</code>)</li>
-                    <li><strong>Death Loss:</strong> <code>-4.0</code> power each time you die</li>
-                    <li><strong>Online Regen:</strong> <code>+0.25</code> power/minute online (<code>+15</code>/hour; 16 min to recover a death)</li>
-                    <li><strong>Claim Capacity:</strong> <code>floor(Total Faction Power)</code> chunks. Pending warming-up claims count toward your cap.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>Claiming &amp; Stealth Rules</h4>
-                  <ul class="clean-list">
-                    <li><strong>10-Min Claim Warmup:</strong> New claims take <strong>10 minutes</strong> to mature before full protection and Watchstones activate.</li>
-                    <li><strong>Connected Claiming:</strong> New chunks must be within <strong>2 chunks</strong> of an existing claim in that world.</li>
-                    <li><strong>3-Chunk Anti-Radar Buffer:</strong> You cannot claim within <strong>3 chunks</strong> of a non-allied faction's claim. Failures never reveal why, stopping border-sniffing.</li>
-                    <li><strong>Invisible <code>/f map</code>:</strong> Enemy claims look identical to Wilderness (<code>-</code>) with zero entry messages. Only Own (<code>+</code>/<code>#</code>), Ally (<code>A</code>), and SafeZone (<code>S</code>) show up.</li>
-                    <li><strong>Overclaiming:</strong> Only allowed if the enemy is <strong>over-claimed</strong> (<code>claims &gt; max power</code>), currently <strong>raidable</strong> (online or in 20m logout grace), and not allied.</li>
-                    <li><strong>Allies:</strong> Mutual via <code>/f ally &lt;faction&gt;</code>. Allies appear as <code>A</code> on map, can't be overclaimed, don't trip Watchstones, and can ride your Elevators. End with <code>/f neutral &lt;faction&gt;</code>.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
+        <div class="nav-group">
+          <div class="nav-group-label">Reference</div>
+          <a href="#/commands" class="nav-link" data-route="commands">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span>Commands</span>
+          </a>
+        </div>
+      </nav>
 
-          <details class="accordion">
-            <summary>
-              <span class="acc-title">Offline Protection, Logout Grace &amp; Anti-Lavacast Limits</span>
-              <span class="acc-meta">20m Grace &bull; 100% Offline Immunity &bull; Y &gt; 95 / Y &gt; 85</span>
-            </summary>
-            <div class="accordion-body">
-              <ul class="clean-list">
-                <li><strong>Online-Only Raiding + 20-Min Logout Grace:</strong> A faction's base can only take raid damage while at least 1 member is online, or for <strong>20 minutes</strong> after the last member logs out (prevents combat-logging).</li>
-                <li><strong>Ironclad Offline Immunity:</strong> Once 20 minutes pass with zero members online, your base is <strong>100% untouchable</strong> against TNT, Breach TNT, Creepers, Withers, End Crystals, griefing, and overclaiming.</li>
-                <li><strong>No Casual Container Peeking:</strong> Enemies cannot directly open your chests or barrels inside claimed chunks—they must either blow them open while you're raidable or risk a slow, high-vulnerability <strong>Lockpick</strong> while a defender is actively online (which tags stolen items as <strong>Hot Loot</strong>).</li>
-                <li><strong>Anti-Lavacast Safeguards:</strong> In Overworld Wilderness, placing lava above <strong><code>Y = 95</code></strong> and lava/water cobblestone formation above <strong><code>Y = 85</code></strong> are automatically blocked so nobody can grief the horizon with cobble monsters.</li>
-              </ul>
-            </div>
-          </details>
+      <div class="sidebar-footer">
+        <a href="slopfactions-resourcepack-v4.zip" download class="pack-download-btn" id="pack-download-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Resource Pack v4</span>
+          <span class="pack-badge">.ZIP</span>
+        </a>
+        <div class="sidebar-footer-row">
+          <button type="button" class="theme-switch theme-toggle-btn" id="sidebar-theme-btn" aria-label="Toggle color theme">
+            <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="theme-label">Parchment</span>
+          </button>
+          <span class="footer-ver">v4.0</span>
         </div>
       </div>
-    </section>
+    </aside>
 
-    <!-- ===================================================================
-         3. RAIDING & CANNONS (Loud Siege vs. Sneaky Heist + Playbook)
-         =================================================================== -->
-    <section id="raiding-cannons" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Siege Tactics &amp; Defense Playbook</p>
-          <h2 class="section-title">Raiding: Loud Siege vs. Sneaky Heist</h2>
-          <p class="section-lead">
-            Choose your approach: plant a <strong>Siege Banner</strong> for an announced, high-explosive <strong>Loud Siege</strong>, or slip in with a <strong>Lockpick</strong> and <strong>Silent Thermite Paste</strong> for a high-stakes <strong>Sneaky Heist</strong>.
-          </p>
-        </div>
+    <!-- Main Reading Column -->
+    <main class="main-col" id="main-col" tabindex="-1">
+      <article class="doc-article" id="doc-article" aria-live="polite">
+        <div class="doc-loading">Loading SlopFactions Codex...</div>
+      </article>
+      <nav class="doc-pager" id="doc-pager" aria-label="Page pagination"></nav>
+    </main>
 
-        <!-- Loud Siege vs. Sneaky Heist Comparison Cards -->
-        <div class="two-col-cards" style="margin-top: 0; margin-bottom: 1.5rem;">
-          <article class="info-card accent-top-crimson">
-            <span class="kicker-pill kicker-crimson">Loud Siege &bull; 4&times; Explosives</span>
-            <h3>Siege Banner (Announced Raid)</h3>
-            <p>
-              Plant a <a href="#recipes" style="color: var(--gold);">Siege Banner</a> in Wilderness within <strong>64 blocks</strong> of an online enemy claim to trigger an all-out battle.
-            </p>
-            <ul class="clean-list">
-              <li><strong>2-Min Warning &rarr; 30-Min Active Siege:</strong> Defenders receive a <strong>2-minute</strong> (<code>120s</code>) BossBar warning before the <strong>30-minute</strong> (<code>1800s</code>) siege begins.</li>
-              <li><strong>4&times; Reinforced Wall Damage:</strong> During an active siege, explosions deal <strong>4&times; wall damage</strong> and <strong>wall durability regen pauses</strong>:
-                <br /><span class="muted">Standard house wall (15 HP): <strong>4 TNT</strong> / <strong>1 Tater Cannon shot</strong> &bull; Core house wall (30 HP): <strong>8 TNT</strong> / <strong>2 Tater Cannon shots</strong> &bull; Obsidian (45 HP): <strong>12 TNT</strong>.</span>
-              </li>
-              <li><strong>Defender Counterplay:</strong> Defenders keep full Home Turf buffs (<code>15%</code> / <code>25%</code> DR) and can break the Siege Banner in <strong>25 hits</strong> to end the siege early.</li>
-              <li><strong>24-Hour Post-Siege Shield:</strong> Once a siege ends, the defending faction receives a <strong>24-hour</strong> siege shield so they can rebuild.</li>
-            </ul>
-          </article>
-
-          <article class="info-card accent-top-purple">
-            <span class="kicker-pill kicker-purple">Sneaky Heist &bull; Silent &amp; High-Risk</span>
-            <h3>Lockpick, Thermite Paste &amp; Hot Loot</h3>
-            <p>
-              Infiltrate without firing a cannon using a permanent <a href="#recipes" style="color: var(--gold);">Lockpick</a> and <a href="#recipes" style="color: var(--gold);">Silent Thermite Paste</a>—at extreme personal risk.
-            </p>
-            <ul class="clean-list">
-              <li><strong>Lockpick (Unbreakable Tool):</strong> Never wears out or shatters. Strictly <strong>online-only</strong> (at least 1 defender actively online right now). Pure slow channel (no minigame): <strong>20s</strong> doors/trapdoors/gates, <strong>35s</strong> chests/barrels/shulkers, <strong>60s</strong> any breakable claimed wall/floor block.</li>
-              <li><strong>Silent Thermite Paste:</strong> Silently melts <strong>1 claimed wall block</strong> over <strong>45s</strong>—can be extinguished by defenders with a <strong>Water Bucket</strong>.</li>
-              <li><strong>Hot Loot (5-Min Contraband):</strong> Items stolen from lockpicked enemy containers are tagged for <strong>5 minutes</strong>: cannot be stashed in <strong>Ender Chests</strong> and emit rough <strong>~150-block</strong> compass pulses to online victims until you escape <strong>400+ blocks</strong> away.</li>
-            </ul>
-          </article>
-        </div>
-
-        <!-- Lockpick Risk States Table -->
-        <div class="subsection" style="margin-top: 0; margin-bottom: 1.5rem;">
-          <div class="subsection-head">
-            <h3>Lockpick Vulnerability &amp; Caught Red-Handed Penalties</h3>
-            <p>
-              Lockpicking leaves you completely exposed—if a defender catches you mid-channel or you drift more than <strong>1.5 blocks</strong>, you are marked for a 5-minute manhunt.
-            </p>
-          </div>
-          <div class="table-scroll">
-            <table class="data-table compact-table">
-              <thead>
-                <tr>
-                  <th scope="col">Heist State</th>
-                  <th scope="col">Duration</th>
-                  <th scope="col" class="num">Exposed Damage</th>
-                  <th scope="col">Debuffs &amp; Lockouts</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong class="text-gold">While Channeling</strong><br /><span class="muted">20s door / 35s chest / 60s wall</span></td>
-                  <td>Active channel</td>
-                  <td class="num"><strong class="text-crimson">2.25&times;</strong> taken</td>
-                  <td>Pinned (<code>Slowness IV</code>, <code>Weakness II</code>, <code>Mining Fatigue II</code>); no attacks, guns, or Ender Pearls.</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-aqua">Post-Use Vulnerability</strong><br /><span class="muted">On successful completion</span></td>
-                  <td><strong>3 minutes</strong></td>
-                  <td class="num"><strong>1.5&times;</strong> taken</td>
-                  <td><code>Slowness II</code>, <code>Weakness I</code>; no Ender Pearls, <code>/home</code>, <code>/f home</code>, or <code>/spawn</code>.</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-crimson">Caught Red-Handed</strong><br /><span class="muted">Move &gt;1.5b or get hit mid-channel</span></td>
-                  <td><strong>5 minutes</strong></td>
-                  <td class="num"><strong class="text-crimson">2.0&times;</strong> taken</td>
-                  <td><strong>2 hearts</strong> backlash, exact coordinates broadcast to online defenders, <code>Glowing</code>, <code>Slowness II</code>, <code>Weakness II</code>, full Ender Pearl / <code>/home</code> / <code>/f home</code> / <code>/spawn</code> lockout.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 4 Fast Rules Strip -->
-        <div class="mini-cards-4">
-          <div class="mini-card">
-            <h4>Silent vs. Loud</h4>
-            <p>Normal blasts &amp; heists send <strong>zero chat warnings</strong> (unless Watchstones or Caught Red-Handed fire). <strong>Siege Banners</strong> announce a 2m BossBar.</p>
-          </div>
-          <div class="mini-card">
-            <h4>Water Stops Blasts</h4>
-            <p>Any blast inside water, lava, or a waterlogged block deals <strong>0 HP</strong>—even Breach TNT. Water Buckets also extinguish <strong>Thermite Paste</strong>.</p>
-          </div>
-          <div class="mini-card">
-            <h4>Beat the 180s Clock</h4>
-            <p>Keep firing faster than once every <strong>3 minutes</strong>, or walls heal <code>+2 HP / 15s</code>—unless a <strong>Siege Banner</strong> or Breach TNT pauses regen.</p>
-          </div>
-          <div class="mini-card">
-            <h4>20-Min Logout Window</h4>
-            <p>Explosives work for <strong>20 min</strong> after the last defender logs off. <strong>Lockpicks</strong> require a defender actively online right now.</p>
-          </div>
-        </div>
-
-        <!-- Collapsible Playbook Accordions -->
-        <div class="accordion-stack">
-          <details class="accordion">
-            <summary>
-              <span class="acc-title">1. How Water Blocks Explosions (and Why Dry Hits Matter)</span>
-              <span class="acc-meta">Waterlogged blocks &bull; 0 HP wet blasts</span>
-            </summary>
-            <div class="accordion-body">
-              <p>
-                On SlopFactions, <code>water-blocks-explosions</code> is enabled—and even Breach TNT respects liquids (<code>ignore-liquid: false</code>).
-                If primed TNT or Breach TNT detonates while sitting inside water, lava, or a <strong>waterlogged block</strong> (like a waterlogged stair or slab),
-                it deals <strong>0 HP</strong> to claimed blocks and applies <strong>0 regen suppression</strong>.
-              </p>
-              <ul class="clean-list">
-                <li><strong>For attackers:</strong> Never light hand-placed TNT or Breach TNT against a wet wall. Either sponge-dry a recessed pocket up close, or fire a <strong>Hybrid Sand-Stacking Cannon</strong> from outside their border.</li>
-                <li><strong>For defenders:</strong> Waterlogged porch stairs, window sills, garden brooks, or a hidden water layer inside a 3-block-thick wall give you massive explosion resistance without ruining your house's aesthetics.</li>
-              </ul>
-            </div>
-          </details>
-
-          <details class="accordion">
-            <summary>
-              <span class="acc-title">2. How Hybrid Sand-Stacking Cannons Work (Pocket Hybrid &amp; 4-Second Sieger)</span>
-              <span class="acc-meta">Sand + TNT merge &bull; 4.0s auto-clock</span>
-            </summary>
-            <div class="accordion-body">
-              <p>
-                A <strong>Hybrid Cannon</strong> launches a falling <strong>Sand</strong> block and a primed <strong>TNT</strong> along the exact same arc.
-                When the Sand hits a wet wall, it turns into a solid block <em>inside</em> the water—creating a dry 1-block pocket at the exact moment the merged TNT explodes for full <code>1 HP</code> damage across a <code>2.5</code>-block sphere.
-              </p>
-              <div class="two-col-grid">
-                <div>
-                  <h4>Pocket Hybrid Build &amp; Timing</h4>
-                  <ul class="clean-list">
-                    <li><strong>Barrel:</strong> 8-block U-channel with Water at block 1, Fence + Pressure Plate at block 7, and Bottom Stone Slab at block 8 (muzzle).</li>
-                    <li><strong>Dispensers:</strong> 3 propellant Dispensers in the water trough + 1 payload TNT Dispenser over the slab + 1 Sticky Piston dropping Sand at block 7.</li>
-                    <li><strong>3-Stage Timing Bus:</strong>
-                      <code>0 ticks</code> Propellant &rarr; <code>30 ticks (3.0s)</code> Sand Piston &rarr; <code>34 ticks (3.4s)</code> Payload TNT.
-                    </li>
-                    <li>Always fire <strong>1 test shot</strong> first—if Sand lands too early, shorten the gap to <code>32t / 34t</code>.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>4-Second Rapid-Fire Sieger (Core Walls)</h4>
-                  <p>
-                    Replace the button with a <strong>2-Hopper clock (10 items &approx; 4.0s) + Observer + Master Shutoff Lever</strong>.
-                    At <code>4.0s</code> per shot (15 hits/min), propellant never collides mid-barrel and you beat the 20m logout clock:
-                  </p>
-                  <ul class="clean-list">
-                    <li>Core Wood / Stone (<code>30 HP</code>): <strong>~2 min</strong></li>
-                    <li>Core Deepslate Bricks (<code>50 HP</code>): <strong>~3m 16s</strong></li>
-                    <li>Core Obsidian (<code>90 HP</code>): <strong>~6 min</strong></li>
-                    <li>Core Crying Obsidian (<code>120 HP</code>): <strong>~8 min</strong></li>
-                    <li>Core Netherite (<code>180 HP</code>): <strong>~12 min</strong></li>
-                  </ul>
-                </div>
-              </div>
-              <pre class="schematic" aria-label="Compact Hybrid Cannon side profile diagram">Side Profile (Firing Left -&gt; Right):
-                               [Sand Column]
-                               [P]-&gt;[S]  [D4] &lt;- Payload TNT
-  [Button] [D1][D2][D3]             [ ]  [  ]
-  [Water]~~[~~~~~~~~~~][~~~~~~~~~~~][F]  [==] &lt;- Bottom Slab Muzzle
-  [======== Solid Cobble / Obsidian Floor ========]</pre>
-            </div>
-          </details>
-
-          <details class="accordion">
-            <summary>
-              <span class="acc-title">3. Keeping a Normal House Safe Without an Obsidian Box</span>
-              <span class="acc-meta">Core house + hidden Elevator vault + Watchstones</span>
-            </summary>
-            <div class="accordion-body">
-              <ul class="clean-list">
-                <li><strong>1. Wrap Core chunks in a Standard buffer:</strong> Put your cottage inside <code>1–4</code> <strong>Core chunks</strong> (making even oak planks and glass <code>30 HP</code>!) and surround them with a 1-chunk ring of <strong>Standard claims</strong> so enemies can't place Breach TNT right on your porch. Keep chests at least <strong>4 blocks</strong> away from exterior walls.</li>
-                <li><strong>2. Build a hidden Elevator basement vault:</strong> Dig your real treasure room <code>10–15</code> blocks underground with <em>zero stairs, ladders, or trapdoors</em>. Link it with a pair of <strong>faction-locked Elevator Blocks</strong> disguised under a rug or inside a closet. Even if raiders breach your living room, they can't ride your Elevator—and you can line the hidden basement with Deepslate Bricks (<code>50 HP</code>) or Obsidian (<code>90 HP</code>) with zero eyesore above ground.</li>
-                <li><strong>3. Conceal Stealth Watchstones:</strong> Hide one inside a central pillar/chimney and 1–2 under garden trees or path lamps in your outer buffer chunks. Never place them on exposed outer walls.</li>
-                <li><strong>4. Aesthetic water tricks:</strong> Use <strong>waterlogged stairs/slabs</strong> for your foundation, steps, and roof eaves, or build a 3-block exterior wall with a <strong>hidden 1-block water cavity</strong> inside the wall so cracking the outer wood floods the breach pocket.</li>
-                <li><strong>5. Fight inside your Core chunk:</strong> Inside Core turf you get <strong>25% damage reduction</strong>, Resistance I, Regeneration I, and Strength I (a slight edge without making PvP unwinnable). Keep <strong>Shears</strong> (defuses Breach TNT), a <strong>Water Bucket</strong> (extinguishes Thermite Paste &amp; stops blasts), a <strong>Bow</strong> or <strong>Gun</strong> (hits on a Lockpicker trigger 5m Caught Red-Handed!), and a <strong>Stick</strong> by your bed. If a <strong>Siege Banner</strong> goes up, rush it—<strong>25 hits</strong> ends the siege early.</li>
-              </ul>
-            </div>
-          </details>
-
-          <details class="accordion">
-            <summary>
-              <span class="acc-title">4. Breach TNT Operations: Attacking &amp; Defusing</span>
-              <span class="acc-meta">Fire Charge prime &bull; 8s Shears defuse &bull; Arrow instant-boom</span>
-            </summary>
-            <div class="accordion-body">
-              <div class="two-col-grid">
-                <div>
-                  <h4>Attacker Rules (Don't Waste 324 TNT!)</h4>
-                  <ul class="clean-list">
-                    <li><strong>Fire Charge ONLY:</strong> Flint &amp; Steel, Redstone, Dispensers, and Pistons do <em>not</em> work on Breach TNT.</li>
-                    <li><strong>Dry tile ONLY:</strong> Detonating in water/waterlogged blocks deals <strong>0 HP</strong> and wastes the entire charge.</li>
-                    <li><strong>Defend the 8-second fuse:</strong> Run a 2-player team (Planter boxes the approach with blocks/cobwebs; Escort guards for 6s). If a defender gets through with Shears, <strong>shoot your own Breach TNT with an arrow</strong> to force instant detonation rather than handing them a free drop!</li>
-                    <li><strong>Best uses:</strong> Open on Core Obsidian/Netherite to lock healing for <strong>5 full minutes</strong>, shock-breach a Core cottage (<code>30 &rarr; 2 HP</code> in 1 blast), or crack tight underground vaults where cannons don't fit.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>Defender Counterplay</h4>
-                  <ul class="clean-list">
-                    <li><strong>Shears Rush (Best Counter):</strong> Right-click or melee hit an armed Breach TNT with <strong>Shears</strong> during its 8s fuse to disarm it and <strong>steal the Breach TNT item</strong> straight off the floor!</li>
-                    <li><strong>Water Bucket Dump:</strong> Pour water onto the armed Breach TNT before <code>8s</code> ends to reduce its blast to <strong>0 HP</strong>.</li>
-                    <li><strong>Arrow Snipe:</strong> Shoot the Breach TNT with a bow while the raider is still standing next to it for instant detonation.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
+    <!-- Right-hand On This Page TOC -->
+    <aside class="toc-col" aria-label="On this page">
+      <div class="toc-sticky">
+        <div class="toc-heading">On This Page</div>
+        <ul class="toc-list" id="toc-list"></ul>
       </div>
-    </section>
+    </aside>
+  </div>
 
-    <!-- ===================================================================
-         4. CUSTOM GUNS & RIDEABLE DINOSAURS
-         =================================================================== -->
-    <section id="guns-dinos" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Firearms &amp; Prehistoric Mounts</p>
-          <h2 class="section-title">Custom Guns &amp; Rideable Dinosaurs</h2>
-          <p class="section-lead">
-            Zero client mods required. Craft 4 tactical firearms (or hunt the mythic 5th) and tame 4 scaled 3D dinosaurs roaming the Wilderness.
-          </p>
-        </div>
-
-        <!-- 5 Custom Guns -->
-        <div class="subsection" style="margin-top: 0;">
-          <div class="subsection-head">
-            <h3>5 Custom Guns &amp; 3 Ammo Types</h3>
-            <p>
-              Right-click to fire (magazines track per gun; guns are disabled in SafeZone and never deal friendly fire to faction members or allies).
-              Craft ammo—<strong>Spicy Pellets</strong> (16&times;), <strong>Buckshot Slop</strong> (8&times;), and <strong>Forbidden Potatoes</strong> (4&times;)—in the <a href="#recipes" style="color: var(--gold);">3&times;3 Workbench</a> below.
-            </p>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Weapon</th>
-                  <th scope="col">Ammo &amp; Mag</th>
-                  <th scope="col" class="num">Damage / Range</th>
-                  <th scope="col" class="num">Fire / Reload</th>
-                  <th scope="col">Role &amp; Special</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong class="text-gold">Slop Glock 9000</strong><br /><span class="muted">Craftable Sidearm</span></td>
-                  <td>Spicy Pellets<br /><span class="muted">10-round mag</span></td>
-                  <td class="num"><strong>9.0 dmg</strong> (1.25&times; HS)<br /><span class="muted">45b hitscan</span></td>
-                  <td class="num">0.35s / 1.6s</td>
-                  <td>Snappy everyday sidearm for Wilderness skirmishes.</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-aqua">No-Scope 3600</strong><br /><span class="muted">Craftable Marksman</span></td>
-                  <td>Spicy Pellets<br /><span class="muted">5-round mag</span></td>
-                  <td class="num"><strong>16.0 dmg</strong> (1.5&times; HS)<br /><span class="muted">100b hitscan</span></td>
-                  <td class="num">1.25s / 2.6s</td>
-                  <td>Pinpoint zero-spread sniper rifle for long-range picks.</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-gold">Grandpa's Blunderbuss</strong><br /><span class="muted">Craftable Shotgun</span></td>
-                  <td>Buckshot Slop<br /><span class="muted">2-round mag</span></td>
-                  <td class="num"><strong>3.6 &times; 6 pellets</strong><br /><span class="muted">20b (falloff &gt; 7b)</span></td>
-                  <td class="num">1.15s / 2.2s</td>
-                  <td>Close-quarters shredder (up to 21.6 dmg point-blank; 40% min at range).</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-crimson">The Tater Cannon</strong><br /><span class="muted">Craftable Launcher</span></td>
-                  <td>Forbidden Potatoes<br /><span class="muted">2-round mag</span></td>
-                  <td class="num"><strong>18.0 dmg</strong> (3.2b blast)<br /><span class="muted">45b lobbed</span></td>
-                  <td class="num">1.0s / 3.8s</td>
-                  <td>Explosive launcher that deals <strong>4 HP wall damage</strong> to raidable claims!</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-purple">The Slop Obliterator</strong><br /><span class="muted">Mythic Drop Only</span></td>
-                  <td>Forbidden Potatoes<br /><span class="muted">6-round mag</span></td>
-                  <td class="num"><strong>36.0 dmg</strong> (1.5&times; HS)<br /><span class="muted">120b hitscan</span></td>
-                  <td class="num">0.55s / 3.5s</td>
-                  <td><strong>Non-craftable.</strong> Explosive 3.5b railgun (0 wall dmg). Ultra-rare drop from Tank Mobs (0.5%–0.8%) &amp; Slop Drops (1.5%).</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 4 Rideable 3D Dinosaurs -->
-        <div class="subsection">
-          <div class="subsection-head">
-            <h3>4 Rideable 3D Dinosaurs &amp; Expensive Taming</h3>
-            <p>
-              Wild dinosaurs spawn naturally in Overworld Wilderness only (never in SafeZone or claims; max <code>3</code> within <code>128</code> blocks).
-              Craft endgame delicacies—<strong>Michelin-Star Slop</strong> or <strong>The $10,000 Happy Meal</strong>—in the <a href="#recipes" style="color: var(--gold);">Workbench</a>, feed a wild dino until tamed, then saddle up and trigger its active ability!
-            </p>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Dinosaur</th>
-                  <th scope="col" class="num">Size &amp; HP</th>
-                  <th scope="col">Spawn Zone</th>
-                  <th scope="col">Taming Cost</th>
-                  <th scope="col">Active Ability</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong class="text-green">Turbo Chicken</strong><br /><span class="muted">Velociraptor</span></td>
-                  <td class="num"><code>0.85&times;</code> scale<br /><strong>120 HP</strong></td>
-                  <td>Overworld<br /><span class="muted">&gt; 550b (3%)</span></td>
-                  <td><strong>3&times;</strong> Michelin-Star Slop</td>
-                  <td><strong>Dash Leap</strong> (<code>4s</code> CD) — Blazing forward pounce &amp; fastest sprint speed (<code>0.36</code>).</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-gold">Angry Roomba</strong><br /><span class="muted">Ankylosaurus</span></td>
-                  <td class="num"><code>1.35&times;</code> scale<br /><strong>350 HP</strong></td>
-                  <td>Overworld<br /><span class="muted">&gt; 600b (2%)</span></td>
-                  <td><strong>4&times;</strong> Michelin-Star Slop</td>
-                  <td><strong>Tail Slam</strong> (<code>8s</code> CD) — 5b AoE slam (<code>4 dmg</code> + heavy knockback) &amp; 95% KB resistance.</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-aqua">Sky Rat</strong><br /><span class="muted">Pterodactyl</span></td>
-                  <td class="num"><code>1.40&times;</code> scale<br /><strong>220 HP</strong></td>
-                  <td>Overworld<br /><span class="muted">&gt; 600b (2%)</span></td>
-                  <td><strong>3&times;</strong> Michelin-Star Slop</td>
-                  <td><strong>Glide Flap</strong> (<code>3s</code> CD) — Aerial boost flap with <strong>zero fall damage</strong>.</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-crimson">Chonkzilla</strong><br /><span class="muted">Apex T-Rex</span></td>
-                  <td class="num"><code>2.20&times;</code> scale<br /><strong>500 HP</strong></td>
-                  <td>Overworld<br /><span class="muted">&gt; 750b (1%)</span></td>
-                  <td><strong>3&times;</strong> The $10,000 Happy Meal</td>
-                  <td><strong>Stomp Roar</strong> (<code>10s</code> CD) — Massive 7b shockwave (<code>8 dmg</code> + huge knockback) &amp; 85% KB resist.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+  <!-- Global Search Modal (Cmd+K / /) -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search SlopFactions Codex" hidden>
+    <div class="search-backdrop" id="search-backdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Search recipes, guns, vehicles, dinos, mobs, commands..." autocomplete="off" spellcheck="false">
+        <kbd class="kbd-hint">ESC</kbd>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         5. VEHICLES & COAL FUEL
-         =================================================================== -->
-    <section id="vehicles" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Land &amp; Air Transport</p>
-          <h2 class="section-title">Vehicles &amp; Coal Fuel</h2>
-          <p class="section-lead">
-            Cruise over hills in a custom 3D <strong>Grey Honda Civic</strong> or take to the skies in the <strong>Slop Bush Plane</strong>—powered by an expensive coal-to-gas refining chain with zero client mods required.
-          </p>
-        </div>
-
-        <!-- Grey Honda Civic vs. Slop Bush Plane Cards -->
-        <div class="two-col-cards" style="margin-top: 0;">
-          <article class="info-card accent-top-copper">
-            <span class="kicker-pill kicker-copper">All-Terrain Car &bull; 80 HP</span>
-            <h3>Grey Honda Civic</h3>
-            <p>
-              Iconic metallic silver-grey sedan built for smooth cross-country travel without getting snagged on rough Minecraft terrain.
-            </p>
-            <ul class="clean-list">
-              <li><strong>Terrain-Climbing Drive:</strong> Native WASD steering at <code>0.52</code> max speed with <code>1.6</code>-block step height &amp; water-climb assist—glides over hills, stairs, slabs, and shallow streams effortlessly.</li>
-              <li><strong>Twin-Tone Car Horn:</strong> <strong>Left-click</strong> while driving to honk the horn at friends (or rivals).</li>
-              <li><strong>Fuel &amp; Refueling:</strong> Holds <code>100.0</code> fuel (burns <code>0.45/s</code> &approx; 3m 42s driving). Stalls at 0 fuel until refueled—<strong>Right-click</strong> with a <strong>Slop Gas Can</strong> to add <code>+60.0</code> fuel.</li>
-              <li><strong>Pocket Pickup (Keeps Fuel):</strong> <strong>Shift+Right-click</strong> with an empty hand (empty seat) to pack the Civic into your inventory with its <strong>exact remaining fuel saved</strong>—don't leave it parked outside SafeZone or while online, because <strong>anyone can steal it</strong>!</li>
-            </ul>
-          </article>
-
-          <article class="info-card accent-top-aqua">
-            <span class="kicker-pill kicker-aqua">3D Prop Plane &bull; 100 HP</span>
-            <h3>Slop Bush Plane</h3>
-            <p>
-              Single-engine bush airplane for fast long-range scouting, supply-drop racing, and high-altitude frontier hops.
-            </p>
-            <ul class="clean-list">
-              <li><strong>3D Pitch-Controlled Flight:</strong> Cruises at <code>0.95</code> speed (<code>0.45</code> takeoff). Look <strong>up</strong> to climb (<code>0.45</code> rate), look <strong>down</strong> to descend, and fly level to hold altitude with a live ActionBar HUD (Altitude, Speed, Fuel).</li>
-              <li><strong>Emergency Fuel-Empty Glide:</strong> Holds <code>120.0</code> fuel (burns <code>0.85/s</code> &approx; 2m 21s flight). If your tank hits 0 mid-air, the engine sputters into a <strong>gentle controlled glide</strong> (<code>0.12</code> descent rate, <strong>zero fall damage</strong>) until safe touchdown!</li>
-              <li><strong>Refuel &amp; Pocket Pickup:</strong> <strong>Right-click</strong> with a <strong>Slop Gas Can</strong> (<code>+60.0</code> fuel), or <strong>Shift+Right-click</strong> empty-handed to pocket your plane <strong>keeping its exact remaining fuel</strong>—parked planes can be <strong>stolen</strong> outside SafeZone or while your faction is online!</li>
-            </ul>
-          </article>
-        </div>
-
-        <!-- Coal-to-Gas Fuel Chain & Vehicle Specs -->
-        <div class="subsection">
-          <div class="subsection-head">
-            <h3>Coal-to-Gas Fuel Chain &amp; Specs</h3>
-            <p>
-              Running vehicles takes real coal mining—no cheap infinite fuel. Craft genuine <strong>Refined Coal</strong> first (regular coal cannot spoof the Gas Can recipe), then refine it into <strong>Slop Gas Cans</strong> in the <a href="#recipes" style="color: var(--gold);">3&times;3 Workbench</a> below.
-            </p>
-          </div>
-
-          <div class="mini-cards-4" style="margin-bottom: 1.25rem;">
-            <div class="mini-card">
-              <h4>Step 1: Refined Coal</h4>
-              <p><strong>9&times; Coal Block</strong> (<strong>81 Coal</strong>) &rarr; <code>1&times; Refined Coal</code>.</p>
-            </div>
-            <div class="mini-card">
-              <h4>Step 2: Slop Gas Can</h4>
-              <p><strong>4&times; Refined Coal</strong> (<strong>324 Coal!</strong>) + <code>1&times; Bucket</code> + <code>4&times; Iron Ingot</code> &rarr; <code>+60.0</code> fuel.</p>
-            </div>
-            <div class="mini-card">
-              <h4>Stealable When Parked!</h4>
-              <p>Anyone can hop in or pocket parked cars &amp; planes in <strong>Wilderness</strong> or <strong>online claims</strong>. Safe only in <strong>SafeZone</strong> or <strong>offline claims</strong>.</p>
-            </div>
-            <div class="mini-card">
-              <h4>Fuel Persistence</h4>
-              <p><strong>Shift+Right-click</strong> empty-handed to pick up keeping fuel. Destroyed vehicles also drop with saved fuel.</p>
-            </div>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Vehicle</th>
-                  <th scope="col" class="num">Health</th>
-                  <th scope="col" class="num">Tank &amp; Burn</th>
-                  <th scope="col" class="num">Speed &amp; Handling</th>
-                  <th scope="col">Key Craft Materials</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong class="text-gold">Grey Honda Civic</strong><br /><span class="muted">3D Compact Sedan</span></td>
-                  <td class="num"><strong>80 HP</strong><br /><span class="muted">40 &hearts;</span></td>
-                  <td class="num"><strong>100.0</strong> fuel<br /><span class="muted">0.45/s (~3m 42s)</span></td>
-                  <td class="num"><strong>0.52</strong> max speed<br /><span class="muted">1.6b step + water climb</span></td>
-                  <td>4&times; Iron Block, 2&times; Redstone Block, 1&times; Glass, 1&times; Furnace, 1&times; Netherite Ingot</td>
-                </tr>
-                <tr>
-                  <td><strong class="text-aqua">Slop Bush Plane</strong><br /><span class="muted">3D Prop Airplane</span></td>
-                  <td class="num"><strong>100 HP</strong><br /><span class="muted">50 &hearts;</span></td>
-                  <td class="num"><strong>120.0</strong> fuel<br /><span class="muted">0.85/s (~2m 21s)</span></td>
-                  <td class="num"><strong>0.95</strong> cruise speed<br /><span class="muted">0.45 climb / 0.12 glide</span></td>
-                  <td>4&times; Iron Block, 2&times; Diamond Block, 1&times; Nether Star, 1&times; Redstone Block, 1&times; Glass</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+        <span><kbd>&crarr;</kbd> Open</span>
+        <span><kbd>ESC</kbd> Close</span>
       </div>
-    </section>
-
-    <!-- ===================================================================
-         6. CUSTOM RECIPES (Interactive 3x3 Crafting Workbench)
-         =================================================================== -->
-    <section id="recipes" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Custom Workbench</p>
-          <h2 class="section-title">Custom 3&times;3 Crafting Recipes</h2>
-          <p class="section-lead">
-            Browse all 22 custom recipes across Siege &amp; Heist gear, Guns &amp; Ammo, Dino Taming, and Vehicles &amp; Fuel to see exact 3&times;3 layouts, material costs, and how to use each item.
-          </p>
-        </div>
-
-        <!-- Recipe Category Switcher -->
-        <div id="recipe-cat-bar" class="recipe-cat-bar" role="group" aria-label="Recipe categories">
-          <button type="button" class="recipe-cat-btn active" data-recipe-cat="siege">Siege, Heist &amp; Utility (9)</button>
-          <button type="button" class="recipe-cat-btn" data-recipe-cat="guns">Guns &amp; Ammo (7)</button>
-          <button type="button" class="recipe-cat-btn" data-recipe-cat="dinos">Dino Taming (2)</button>
-          <button type="button" class="recipe-cat-btn" data-recipe-cat="vehicles">Vehicles &amp; Fuel (4)</button>
-        </div>
-
-        <!-- Recipe Selector Tabs (populated dynamically by category) -->
-        <div id="recipe-tabs" class="recipe-tabs" role="tablist" aria-label="Custom crafting recipes"></div>
-
-        <!-- 3-Tier Breach Chain Stepper -->
-        <div id="breach-chain-bar" class="chain-bar" aria-label="Breach TNT 3-tier crafting chain">
-          <span class="chain-label">Breach Chain:</span>
-          <button type="button" class="chain-step" data-recipe="compressed-tnt"><strong>T1</strong> Compressed (9 TNT)</button>
-          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
-          <button type="button" class="chain-step" data-recipe="double-compressed-tnt"><strong>T2</strong> Double-Compressed (81 TNT)</button>
-          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
-          <button type="button" class="chain-step active" data-recipe="breach-tnt"><strong>T3</strong> Breach TNT (324 TNT + 4 Netherite + 1 Star)</button>
-        </div>
-
-        <!-- Coal-to-Gas Fuel Chain Stepper -->
-        <div id="fuel-chain-bar" class="chain-bar" aria-label="Coal-to-Gas fuel crafting chain" hidden>
-          <span class="chain-label">Fuel Chain:</span>
-          <button type="button" class="chain-step" data-recipe="refined-coal"><strong>Step 1</strong> Refined Coal (9 Coal Blocks = 81 Coal)</button>
-          <span class="chain-arrow" aria-hidden="true">&rarr;</span>
-          <button type="button" class="chain-step" data-recipe="slop-gas-can"><strong>Step 2</strong> Slop Gas Can (324 Coal = +60 Fuel)</button>
-        </div>
-
-        <!-- Workbench Container -->
-        <div class="workbench">
-          <!-- Left: Crafting Grid & Raw Materials -->
-          <div class="workbench-visual">
-            <div class="mc-bench">
-              <div class="mc-bench-head">
-                <span class="mc-bench-label">3&times;3 Crafting Table</span>
-                <span id="recipe-tag" class="kicker-pill kicker-crimson">Tier 3 Siege</span>
-              </div>
-
-              <div class="mc-craft-row">
-                <div id="crafting-grid" class="mc-grid" role="grid" aria-label="3 by 3 crafting grid"></div>
-
-                <div class="mc-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 36 24" width="36" height="24" fill="none">
-                    <path d="M2 12H32M32 12L23 4M32 12L23 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
-
-                <div class="mc-output-col">
-                  <div id="crafting-output" class="mc-slot mc-slot-output" tabindex="0" aria-label="Crafting output"></div>
-                  <span class="mc-output-label">Output</span>
-                </div>
-              </div>
-
-              <div id="slot-inspector" class="slot-inspector" aria-live="polite">
-                Hover or tap any slot to inspect its ingredient.
-              </div>
-            </div>
-
-            <div class="materials-box">
-              <h4>Materials Needed (Per Craft)</h4>
-              <ul id="recipe-materials" class="materials-list"></ul>
-            </div>
-          </div>
-
-          <!-- Right: Plain-English "How to Use It" + Key Stats -->
-          <div class="workbench-guide">
-            <h3 id="recipe-title">Breach TNT</h3>
-            <p id="recipe-summary" class="recipe-summary"></p>
-
-            <dl id="recipe-stats" class="recipe-stats"></dl>
-
-            <div class="how-to-use">
-              <h4 id="recipe-howto-heading">How to Use It</h4>
-              <ol id="recipe-howto-list" class="howto-steps"></ol>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         7. MOBS & DROPS
-         =================================================================== -->
-    <section id="mobs-drops" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Wilderness Bosses &amp; Supply Drops</p>
-          <h2 class="section-title">Tank Mobs &amp; Slop Drops</h2>
-          <p class="section-lead">
-            Venture outside SafeZone and claims to hunt rare glowing Tank Mobs, or race other factions to timed Wilderness Slop Drops for siege loot and mythic weapons.
-          </p>
-        </div>
-
-        <!-- Tank Mobs Exact Table -->
-        <div class="subsection">
-          <div class="subsection-head">
-            <h3>Random Tank Mobs</h3>
-            <p>
-              Spawn naturally in Wilderness only (never in SafeZone or claims; max <code>4</code> custom mobs within <code>96</code> blocks).
-              Tuned for <strong>faster, deadlier fights</strong> (lower HP, higher damage, <strong>Protection I</strong> Netherite armor, 100% knockback resistance).
-              <strong>Anti-Trapping:</strong> If you try to box-trap or pillar-cheese a Tank Mob in Wilderness, it smashes blocking blocks (up to <code>6</code> every <code>2s</code>) and lunges—<em>never breaks blocks in SafeZone or faction claims</em>.
-            </p>
-          </div>
-
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Tank Mob</th>
-                  <th scope="col">Where It Spawns</th>
-                  <th scope="col" class="num">Stats &amp; Payout</th>
-                  <th scope="col">Regular Drops</th>
-                  <th scope="col">Rare &amp; Mythic Drops</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <strong class="text-purple">Slop Titan</strong><br />
-                    <span class="muted">Zombie &bull; Prot I &bull; Axe (Sharp V)</span>
-                  </td>
-                  <td>Overworld<br /><span class="muted">&gt; 600b from spawn (1.5%)</span></td>
-                  <td class="num">
-                    <strong>140 HP</strong> (70 &hearts;)<br />
-                    <span class="muted"><strong>24 dmg</strong> &bull; Fire Res &bull; <strong>$250</strong></span>
-                  </td>
-                  <td>
-                    1–3 Netherite Scrap <span class="muted">(100%)</span><br />
-                    1–2 Diamond Blocks <span class="muted">(65%)</span><br />
-                    1 Enchanted Golden Apple <span class="muted">(25%)</span>
-                  </td>
-                  <td>
-                    1–2 Compressed TNT <span class="muted">(30%)</span><br />
-                    1–2 Echo Shards <span class="muted">(50%)</span><br />
-                    <strong>Obsidian-Shredder</strong> <span class="muted">(10%)</span><br />
-                    <strong class="text-purple">The Slop Obliterator</strong> <span class="muted">(0.5%)</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <strong class="text-aqua">Iron Behemoth</strong><br />
-                    <span class="muted">Husk &bull; Prot I &bull; Sword (Sharp V, KB II)</span>
-                  </td>
-                  <td>Overworld<br /><span class="muted">&gt; 750b from spawn (1.0%)</span></td>
-                  <td class="num">
-                    <strong>160 HP</strong> (80 &hearts;)<br />
-                    <span class="muted"><strong>22 dmg</strong> &bull; Strength I &bull; <strong>$300</strong></span>
-                  </td>
-                  <td>
-                    3–6 Iron Blocks <span class="muted">(100%)</span><br />
-                    1 Netherite Ingot <span class="muted">(45%)</span><br />
-                    1–2 Echo Shards <span class="muted">(50%)</span>
-                  </td>
-                  <td>
-                    1 Compressed TNT <span class="muted">(25%)</span><br />
-                    1–2 Echo Shards <span class="muted">(45%)</span><br />
-                    <strong>Obsidian-Shredder</strong> <span class="muted">(8%)</span><br />
-                    <strong class="text-purple">The Slop Obliterator</strong> <span class="muted">(0.5%)</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <strong class="text-crimson">Nether Colossus</strong><br />
-                    <span class="muted">Wither Skeleton &bull; Prot I + Fire Prot IV</span>
-                  </td>
-                  <td>The Nether<br /><span class="muted">&gt; 200b from spawn (2.0%)</span></td>
-                  <td class="num">
-                    <strong>150 HP</strong> (75 &hearts;)<br />
-                    <span class="muted"><strong>25 dmg</strong> &bull; Fire Res &bull; <strong>$350</strong></span>
-                  </td>
-                  <td>
-                    2–4 Netherite Scrap <span class="muted">(100%)</span><br />
-                    4–8 Blaze Rods <span class="muted">(100%)</span><br />
-                    <strong>1 Nether Star</strong> <span class="muted">(20%)</span>
-                  </td>
-                  <td>
-                    1–2 Compressed TNT <span class="muted">(35%)</span><br />
-                    1–2 Echo Shards <span class="muted">(55%)</span><br />
-                    <strong>Obsidian-Shredder</strong> <span class="muted">(12%)</span><br />
-                    <strong class="text-purple">The Slop Obliterator</strong> <span class="muted">(0.8%)</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Obsidian-Shredder & Slop Drops Side-by-Side -->
-        <div class="two-col-cards">
-          <article class="info-card accent-top-purple">
-            <span class="kicker-pill kicker-purple">Non-Craftable Unique Drops</span>
-            <h3>Obsidian-Shredder &amp; The Slop Obliterator</h3>
-            <p>
-              Both mythic items are <strong>non-craftable</strong>—you can only earn them by hunting Wilderness Tank Mobs (or contesting Slop Drops for the Obliterator).
-            </p>
-            <ul class="clean-list">
-              <li><strong>Obsidian-Shredder Pickaxe (8%–12%):</strong> Netherite Pickaxe (Efficiency V, Unbreaking III) that grants <strong>Haste III</strong> (<code>3s</code>, refreshed while swinging) whenever you mine Obsidian or Crying Obsidian.</li>
-              <li><strong>The Slop Obliterator (0.5%–0.8% Mobs / 1.5% Slop Drops):</strong> 6-round hitscan explosive railgun (<code>36.0 dmg</code>, <code>1.5&times;</code> headshot, <code>120b</code> range, <code>3.5b</code> blast, fires Forbidden Potatoes).</li>
-            </ul>
-          </article>
-
-          <article class="info-card accent-top-copper">
-            <span class="kicker-pill kicker-copper">Timed World Event</span>
-            <h3>Slop Drops (Wilderness Supply Drops)</h3>
-            <p>
-              Every <strong>2 hours</strong> (when at least <strong>2 players</strong> are online), a locked supply crate drops in the Overworld
-              at least <code>600</code> blocks from spawn (and <code>100</code> blocks inside the border).
-            </p>
-            <ul class="clean-list">
-              <li><strong>5-Minute Unlock Timer:</strong> Gives factions time to gear up and fight over the coordinates. Chunks with an active drop cannot be claimed. Cleans up <code>30m</code> after unlock.</li>
-              <li><strong>Payout:</strong> <strong>$250–$750 SlopCoins</strong> + <strong>4–7 loot rolls</strong>.</li>
-            </ul>
-            <details class="nested-details">
-              <summary>View exact Slop Drop loot table</summary>
-              <ul class="clean-list compact-list">
-                <li><code>6–14 Diamonds</code> — 100%</li>
-                <li><code>2–4 Netherite Scrap</code> — 80%</li>
-                <li><code>2–5 Echo Shards</code> — 75%</li>
-                <li><code>1–2 Compressed TNT</code> — 45%</li>
-                <li><code>1–2 Enchanted Golden Apples</code> — 35%</li>
-                <li><strong class="text-purple">The Slop Obliterator</strong> — 1.5%</li>
-              </ul>
-            </details>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         8. ECONOMY & HOMES
-         =================================================================== -->
-    <section id="economy-homes" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Active Earning, Trading &amp; Fast Travel</p>
-          <h2 class="section-title">Economy, Chest Shops &amp; Homes</h2>
-          <p class="section-lead">
-            Everyone starts with <strong>$100 SlopCoins</strong>. Active gameplay pays best (with zero diminishing returns), while server <code>/shop</code> selling scales down to prevent AFK mega-farming.
-          </p>
-        </div>
-
-        <!-- 4 Active SlopCoins Earners -->
-        <div class="mini-cards-4">
-          <div class="mini-card">
-            <h4>1. Daily <code>/contracts</code></h4>
-            <p>Complete <strong>3 daily contracts</strong> (UTC reset) for guaranteed cash—<strong>zero</strong> diminishing returns.</p>
-          </div>
-          <div class="mini-card">
-            <h4>2. Daily 2&times; Hot Item</h4>
-            <p>One rotating <code>/shop</code> item pays <strong>2&times; sell value</strong> each UTC day with <strong>zero</strong> sell penalty.</p>
-          </div>
-          <div class="mini-card">
-            <h4>3. Biome Discovery</h4>
-            <p>Earn <strong>+$25 SlopCoins</strong> the first time you explore and discover each new biome.</p>
-          </div>
-          <div class="mini-card">
-            <h4>4. Mining &amp; Fishing Jackpots</h4>
-            <p><strong>8%</strong> chance on natural ores (<code>$15–$65</code>, no Silk Touch) &amp; <strong>25%</strong> while fishing (<code>$20–$80</code>).</p>
-          </div>
-        </div>
-
-        <div class="two-col-cards">
-          <!-- /shop Server Market -->
-          <article class="info-card">
-            <h3>Server Market (<code>/shop</code>) &amp; Anti-AFK Rules</h3>
-            <p>
-              Open the built-in GUI anywhere with <button type="button" class="cmd-inline" data-copy="/shop"><code>/shop</code></button>.
-              Covers 4 categories: <strong>Building Blocks</strong>, <strong>Redstone &amp; Cannon Supplies</strong>, <strong>Farm &amp; Ore Sellback</strong>, and <strong>Rare Raid Materials</strong>.
-            </p>
-            <p class="muted-note">
-              Regular TNT, Breach TNT, and Scout Compasses are intentionally <strong>not sold</strong>. Idle players are kicked after <strong>15 minutes</strong> (<code>player-idle-timeout=15</code>) to keep AFK farms fair.
-            </p>
-
-            <details class="nested-details">
-              <summary>View <code>/shop</code> diminishing returns (Daily / Monthly / Yearly)</summary>
-              <ul class="clean-list compact-list">
-                <li><strong>Applies to server <code>/shop</code> selling only</strong> (Player <code>[Shop]</code> Chest Shops, Daily 2&times; Hot Item, <code>/contracts</code>, Tank Mobs, Bounties, and Slop Drops are never penalized).</li>
-                <li><strong>Daily (UTC):</strong> <code>$0–$500</code> = 100% &bull; <code>$500+</code> = 60% &bull; <code>$1,000+</code> = 25% &bull; <code>$1,500+</code> = 10%</li>
-                <li><strong>Monthly (UTC):</strong> <code>$10,000+</code> = 50% &bull; <code>$20,000+</code> = 20%</li>
-                <li><strong>Yearly (UTC):</strong> <code>$100,000+</code> = 50% &bull; <code>$200,000+</code> = 25%</li>
-                <li>Multipliers stack (<code>daily &times; monthly &times; yearly</code>).</li>
-              </ul>
-            </details>
-
-            <details class="nested-details">
-              <summary>View key <code>/shop</code> buy &amp; sell prices</summary>
-              <div class="table-scroll">
-                <table class="data-table compact-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Item (Stack)</th>
-                      <th scope="col" class="num">Buy</th>
-                      <th scope="col" class="num">Sell</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Oak Planks (64) / Cobble (64)</td><td class="num">$48 / $32</td><td class="num">$12 / $8</td></tr>
-                    <tr><td>Stone Bricks (64) / Deepslate Bricks (64)</td><td class="num">$80 / $110</td><td class="num">$20 / $28</td></tr>
-                    <tr><td>Obsidian (8) / Crying Obsidian (8)</td><td class="num">$320 / $640</td><td class="num">$80 / $160</td></tr>
-                    <tr><td>Redstone (32) / Dispenser (8) / Sand (64)</td><td class="num">$120 / $160 / $64</td><td class="num">$30 / $40 / $12</td></tr>
-                    <tr><td>Wheat, Carrot, Potato (32) / Sugar Cane (32)</td><td class="num">$64 / $80</td><td class="num">$32 / $40</td></tr>
-                    <tr><td>Iron (16) / Gold (16) / Diamond (4)</td><td class="num">$240 / $320 / $800</td><td class="num">$120 / $160 / $400</td></tr>
-                    <tr><td>Gunpowder (16) / Fire Charge (4)</td><td class="num">$800 / $480</td><td class="num">$150 / $100</td></tr>
-                    <tr><td>Ender Pearl (8) / Blaze Rod (4) / Golden Apple (4)</td><td class="num">$400 / $360 / $600</td><td class="num">$100 / $90 / $150</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          </article>
-
-          <!-- [Shop] Player Chest Shops -->
-          <article class="info-card">
-            <h3>Player Chest Shops (<code>[Shop]</code>)</h3>
-            <p>
-              Set up automated player trading in <strong>your own faction claim</strong> or inside the <strong>6 Oak Village Market Stalls</strong> at Spawn (<code>0, 0</code>).
-            </p>
-            <div class="sign-example" aria-label="Example Chest Shop wall sign format">
-              <div class="sign-line sign-green">[Shop]</div>
-              <div class="sign-line">16</div>
-              <div class="sign-line sign-blue">B 50 : S 25</div>
-              <div class="sign-line sign-muted">DIAMOND</div>
-            </div>
-            <ul class="clean-list">
-              <li><strong>Setup:</strong> Put vanilla items in a Chest (or Trapped Chest) and attach a <strong>wall sign</strong> directly to it. Line 3 accepts <code>B 50</code> (buy), <code>S 25</code> (sell), or <code>B 50 : S 25</code> (both). Leave Line 4 blank to auto-detect the chest's item.</li>
-              <li><strong>Trading:</strong> <strong>Right-click</strong> sign to buy &bull; <strong>Shift+Right-click</strong> (or Left-click) to sell. Protected from hoppers and non-owner breaking; vanilla items only.</li>
-            </ul>
-          </article>
-
-          <!-- Bounties & Trophy Heads -->
-          <article class="info-card">
-            <h3>Bounties &amp; Trophy Heads</h3>
-            <p>
-              Put a price on a rival's head with <button type="button" class="cmd-inline" data-copy="/bounty set "><code>/bounty set &lt;player&gt; &lt;amount&gt;</code></button> (minimum <strong>$10</strong>).
-            </p>
-            <ul class="clean-list">
-              <li><strong>Payout + Trophy Head:</strong> Any non-faction, non-allied player who kills the target claims the full SlopCoins bounty <em>plus</em> their custom <strong>Trophy Head</strong> engraved with victim, killer, and payout amount.</li>
-              <li><strong>Track Targets:</strong> Run <button type="button" class="cmd-inline" data-copy="/bounty list"><code>/bounty list</code></button> to see all active bounties or <button type="button" class="cmd-inline" data-copy="/bounty check "><code>/bounty check &lt;player&gt;</code></button>.</li>
-            </ul>
-          </article>
-
-          <!-- Personal Homes, Faction Home & /spawn -->
-          <article class="info-card">
-            <h3>Homes &amp; Public <code>/spawn</code></h3>
-            <p>Stand still during teleport warmups—moving cancels the teleport so raids and PvP stay fair.</p>
-            <div class="table-scroll">
-              <table class="data-table compact-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Warp Type</th>
-                    <th scope="col">Limit</th>
-                    <th scope="col">Warmup</th>
-                    <th scope="col">Cooldown</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Spawn</strong> (<code>/spawn</code>)</td>
-                    <td>Public</td>
-                    <td><code>10s</code></td>
-                    <td><code>2m</code> (120s)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Personal</strong> (<code>/sethome</code>, <code>/home</code>)</td>
-                    <td><strong>3</strong> homes</td>
-                    <td><code>10s</code></td>
-                    <td><code>2m</code> (120s)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Faction</strong> (<code>/f sethome</code>, <code>/f home</code>)</td>
-                    <td><strong>1</strong> shared</td>
-                    <td><code>15s</code></td>
-                    <td><code>5m</code> (300s)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="muted-note">Personal homes cannot be set inside enemy claims. Setting <code>/f sethome</code> automatically upgrades that chunk to a Core claim.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         9. SEARCHABLE COMMAND CHEATSHEET
-         =================================================================== -->
-    <section id="commands" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Quick Syntax Lookup</p>
-          <h2 class="section-title">Command Cheatsheet</h2>
-          <p class="section-lead">
-            Filter by category or type a keyword. Click any command to copy it straight to your clipboard.
-          </p>
-        </div>
-
-        <div class="command-toolbar">
-          <div class="search-field">
-            <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <input id="command-search" type="search" placeholder="Search commands (e.g. /mc, /spawn, /contracts, core, claim, bounty)..." aria-label="Search commands" autocomplete="off" />
-            <button id="command-clear-btn" type="button" class="search-clear" aria-label="Clear search" hidden>&times;</button>
-          </div>
-
-          <div id="command-filters" class="filter-bar" role="group" aria-label="Filter commands by category">
-            <button type="button" class="filter-btn active" data-category="all">All</button>
-            <button type="button" class="filter-btn" data-category="discord">Discord (/mc)</button>
-            <button type="button" class="filter-btn" data-category="factions">Factions (/f)</button>
-            <button type="button" class="filter-btn" data-category="homes">Homes &amp; Spawn</button>
-            <button type="button" class="filter-btn" data-category="economy">Economy &amp; Bounty</button>
-          </div>
-        </div>
-
-        <div class="command-meta">
-          <span id="command-count">Showing commands</span>
-          <span class="muted">Click any command to copy</span>
-        </div>
-
-        <div class="table-scroll">
-          <table class="data-table command-table">
-            <thead>
-              <tr>
-                <th scope="col">Command</th>
-                <th scope="col">Category</th>
-                <th scope="col">What It Does</th>
-              </tr>
-            </thead>
-            <tbody id="command-table-body"></tbody>
-          </table>
-
-          <div id="command-empty" class="empty-state" hidden>
-            No commands match your search. Try <code>/mc</code>, <code>core</code>, <code>claim</code>, <code>shop</code>, or <code>bounty</code>.
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span><strong>SlopFactions</strong> &middot; Java 26.4.1 &middot; Friends Guide</span>
-      <a href="#start-here" class="back-top">Back to top &uarr;</a>
     </div>
-  </footer>
+  </div>
 
-  <!-- Floating Crafting Tooltip & Copy Toast -->
-  <div id="craft-tooltip" class="mc-tooltip" role="tooltip" hidden></div>
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="app.js"></script>
+  <script src="data/codex.js"></script>
+  <script src="js/viewer3d.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

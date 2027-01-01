@@ -1,0 +1,1261 @@
+/**
+ * SlopFactions Wiki Codex Data Module
+ * Single source of truth audited directly against live Paper plugin configs & Java services.
+ * Plain browser global (window.SLOP_CODEX) — zero build step required.
+ */
+window.SLOP_CODEX = {
+  meta: {
+    name: "SlopFactions",
+    serverVersion: "Paper 26.4.1",
+    packVersion: "v4",
+    packDownloadPath: "slopfactions-resourcepack-v4.zip",
+    worldBorderRadius: 6000,
+    safezoneRadius: 500,
+    currencyName: "SlopCoins",
+    currencySymbol: "$",
+    startingBalance: 100,
+    textureBaseUrl: "assets/textures/item/",
+    modelBaseUrl: "assets/models/"
+  },
+
+  recipes: [
+    {
+      id: "compressed_tnt",
+      name: "Compressed TNT",
+      category: "raiding",
+      yield: 1,
+      texture: "assets/textures/item/compressed_tnt.png",
+      pdcCustom: true,
+      description: "9x TNT compressed into a dense charge. Crafting component for Double-Compressed TNT, Siege Banners, Thermite Paste, and The Tater Cannon.",
+      grid: [
+        "TNT", "TNT", "TNT",
+        "TNT", "TNT", "TNT",
+        "TNT", "TNT", "TNT"
+      ],
+      ingredients: {
+        TNT: { label: "TNT", custom: false }
+      },
+      rawMaterials: [
+        { item: "TNT", count: 9 }
+      ]
+    },
+    {
+      id: "double_compressed_tnt",
+      name: "Double-Compressed TNT",
+      category: "raiding",
+      yield: 1,
+      texture: "assets/textures/item/double_compressed_tnt.png",
+      pdcCustom: true,
+      description: "81x TNT compressed into a single block. Required to forge Breach TNT.",
+      grid: [
+        "compressed_tnt", "compressed_tnt", "compressed_tnt",
+        "compressed_tnt", "compressed_tnt", "compressed_tnt",
+        "compressed_tnt", "compressed_tnt", "compressed_tnt"
+      ],
+      ingredients: {
+        compressed_tnt: { label: "Compressed TNT", custom: true, texture: "assets/textures/item/compressed_tnt.png" }
+      },
+      rawMaterials: [
+        { item: "TNT", count: 81 }
+      ]
+    },
+    {
+      id: "breach_tnt",
+      name: "Breach TNT",
+      category: "raiding",
+      yield: 1,
+      texture: "assets/textures/item/breach_tnt.png",
+      pdcCustom: true,
+      description: "Volatile 324x TNT siege charge. Deals 28 wall HP damage in a 3.5-block radius and suppresses durability regen for 5 minutes (5-block radius). Prime with Fire Charge; defuse with Shears.",
+      grid: [
+        "NETHERITE_INGOT", "double_compressed_tnt", "NETHERITE_INGOT",
+        "double_compressed_tnt", "NETHER_STAR", "double_compressed_tnt",
+        "NETHERITE_INGOT", "double_compressed_tnt", "NETHERITE_INGOT"
+      ],
+      ingredients: {
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        double_compressed_tnt: { label: "Double-Compressed TNT", custom: true, texture: "assets/textures/item/double_compressed_tnt.png" },
+        NETHER_STAR: { label: "Nether Star", custom: false }
+      },
+      rawMaterials: [
+        { item: "TNT", count: 324 },
+        { item: "Netherite Ingot", count: 4 },
+        { item: "Nether Star", count: 1 }
+      ]
+    },
+    {
+      id: "siege_banner",
+      name: "Siege Banner",
+      category: "raiding",
+      yield: 1,
+      texture: "assets/textures/item/siege_banner.png",
+      pdcCustom: true,
+      description: "Plant in Wilderness within 64 blocks of an online enemy claim. After a 2-minute alert warmup, grants 4.0x reinforced explosion damage and pauses wall regen for 30 minutes.",
+      grid: [
+        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT",
+        "compressed_tnt", "WHITE_BANNER", "compressed_tnt",
+        "OBSIDIAN", "OBSIDIAN", "OBSIDIAN"
+      ],
+      ingredients: {
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        NETHER_STAR: { label: "Nether Star", custom: false },
+        compressed_tnt: { label: "Compressed TNT", custom: true, texture: "assets/textures/item/compressed_tnt.png" },
+        WHITE_BANNER: { label: "White Banner", custom: false },
+        OBSIDIAN: { label: "Obsidian", custom: false }
+      },
+      rawMaterials: [
+        { item: "TNT", count: 18 },
+        { item: "Netherite Ingot", count: 2 },
+        { item: "Nether Star", count: 1 },
+        { item: "Obsidian", count: 3 },
+        { item: "White Banner", count: 1 }
+      ]
+    },
+    {
+      id: "lockpick",
+      name: "Lockpick",
+      category: "raiding",
+      yield: 1,
+      texture: "assets/textures/item/lockpick.png",
+      pdcCustom: true,
+      description: "Unbreakable stealth heist tool. Silently channels open online enemy doors (20s), chests (35s), or walls (60s). You take 2.25x Exposed damage while channeling; getting interrupted triggers a 5-minute Caught Red-Handed alert.",
+      grid: [
+        "NETHERITE_BLOCK", "NETHER_STAR", "NETHERITE_BLOCK",
+        "ECHO_SHARD", "TRIPWIRE_HOOK", "ECHO_SHARD",
+        "NETHERITE_BLOCK", "NETHER_STAR", "NETHERITE_BLOCK"
+      ],
+      ingredients: {
+        NETHERITE_BLOCK: { label: "Block of Netherite", custom: false },
+        NETHER_STAR: { label: "Nether Star", custom: false },
+        ECHO_SHARD: { label: "Echo Shard", custom: false },
+        TRIPWIRE_HOOK: { label: "Tripwire Hook", custom: false }
+      },
+      rawMaterials: [
+        { item: "Block of Netherite", count: 4 },
+        { item: "Nether Star", count: 2 },
+        { item: "Echo Shard", count: 2 },
+        { item: "Tripwire Hook", count: 1 }
+      ]
+    },
+    {
+      id: "thermite_paste",
+      name: "Thermite Paste",
+      category: "raiding",
+      yield: 1,
+      texture: "assets/textures/item/thermite_paste.png",
+      pdcCustom: true,
+      description: "Silently melts a single online enemy wall block over 45 seconds with no explosion. Extinguishable with a Water Bucket. Cannot melt containers or Bedrock/Reinforced Deepslate.",
+      grid: [
+        "BLAZE_ROD", "ECHO_SHARD", "MAGMA_CREAM",
+        "compressed_tnt", "NETHERITE_INGOT", "compressed_tnt",
+        "MAGMA_CREAM", "ECHO_SHARD", "BLAZE_ROD"
+      ],
+      ingredients: {
+        BLAZE_ROD: { label: "Blaze Rod", custom: false },
+        ECHO_SHARD: { label: "Echo Shard", custom: false },
+        MAGMA_CREAM: { label: "Magma Cream", custom: false },
+        compressed_tnt: { label: "Compressed TNT", custom: true, texture: "assets/textures/item/compressed_tnt.png" },
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false }
+      },
+      rawMaterials: [
+        { item: "TNT", count: 18 },
+        { item: "Netherite Ingot", count: 1 },
+        { item: "Blaze Rod", count: 2 },
+        { item: "Echo Shard", count: 2 },
+        { item: "Magma Cream", count: 2 }
+      ]
+    },
+    {
+      id: "scout_compass",
+      name: "Scout Compass",
+      category: "utility",
+      yield: 1,
+      texture: "assets/textures/item/scout_compass.png",
+      pdcCustom: true,
+      description: "3-charge directional tracker with a 60-minute cooldown. Right-click for a fuzzy ping (~400b offset, +/-100b jitter) toward an online enemy claim. Consumed when empty.",
+      grid: [
+        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT",
+        "ECHO_SHARD", "RECOVERY_COMPASS", "ECHO_SHARD",
+        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT"
+      ],
+      ingredients: {
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        NETHER_STAR: { label: "Nether Star", custom: false },
+        ECHO_SHARD: { label: "Echo Shard", custom: false },
+        RECOVERY_COMPASS: { label: "Recovery Compass", custom: false }
+      },
+      rawMaterials: [
+        { item: "Netherite Ingot", count: 4 },
+        { item: "Nether Star", count: 2 },
+        { item: "Echo Shard", count: 2 },
+        { item: "Recovery Compass", count: 1 }
+      ]
+    },
+    {
+      id: "elevator_block",
+      name: "Elevator Block",
+      category: "utility",
+      yield: 2,
+      texture: "assets/textures/item/elevator_block.png",
+      pdcCustom: true,
+      description: "Instant vertical base transit up to 64 blocks apart. Jump to ascend, Sneak to descend. Faction & ally locked inside claimed territory.",
+      grid: [
+        "WHITE_WOOL", "WHITE_WOOL", "WHITE_WOOL",
+        "WHITE_WOOL", "ENDER_PEARL", "WHITE_WOOL",
+        "WHITE_WOOL", "WHITE_WOOL", "WHITE_WOOL"
+      ],
+      ingredients: {
+        WHITE_WOOL: { label: "White Wool", custom: false },
+        ENDER_PEARL: { label: "Ender Pearl", custom: false }
+      },
+      rawMaterials: [
+        { item: "White Wool", count: 8 },
+        { item: "Ender Pearl", count: 1 }
+      ]
+    },
+    {
+      id: "watchstone",
+      name: "Stealth Watchstone",
+      category: "utility",
+      yield: 1,
+      texture: "assets/textures/item/watchstone.png",
+      pdcCustom: true,
+      description: "Perimeter alarm placed inside your own mature claim. Silently alerts online faction members when an enemy enters within 10 blocks (60s cooldown).",
+      grid: [
+        "OBSIDIAN", "AMETHYST_SHARD", "OBSIDIAN",
+        "AMETHYST_SHARD", "SCULK_SENSOR", "AMETHYST_SHARD",
+        "OBSIDIAN", "AMETHYST_SHARD", "OBSIDIAN"
+      ],
+      ingredients: {
+        OBSIDIAN: { label: "Obsidian", custom: false },
+        AMETHYST_SHARD: { label: "Amethyst Shard", custom: false },
+        SCULK_SENSOR: { label: "Sculk Sensor", custom: false }
+      },
+      rawMaterials: [
+        { item: "Obsidian", count: 4 },
+        { item: "Amethyst Shard", count: 4 },
+        { item: "Sculk Sensor", count: 1 }
+      ]
+    },
+    {
+      id: "slop_pistol",
+      name: "Slop Glock 9000",
+      category: "guns",
+      yield: 1,
+      texture: "assets/textures/item/slop_pistol.png",
+      pdcCustom: true,
+      description: "Fast-handling hitscan sidearm. 10-round mag, 9.0 base dmg, 1.25x headshot, 45b range. Fires Spicy Pellets.",
+      grid: [
+        "IRON_INGOT", "IRON_INGOT", "FLINT_AND_STEEL",
+        null, "COPPER_INGOT", null,
+        null, "GUNPOWDER", null
+      ],
+      ingredients: {
+        IRON_INGOT: { label: "Iron Ingot", custom: false },
+        FLINT_AND_STEEL: { label: "Flint and Steel", custom: false },
+        COPPER_INGOT: { label: "Copper Ingot", custom: false },
+        GUNPOWDER: { label: "Gunpowder", custom: false }
+      },
+      rawMaterials: [
+        { item: "Iron Ingot", count: 2 },
+        { item: "Flint and Steel", count: 1 },
+        { item: "Copper Ingot", count: 1 },
+        { item: "Gunpowder", count: 1 }
+      ]
+    },
+    {
+      id: "marksman_rifle",
+      name: "No-Scope 3600",
+      category: "guns",
+      yield: 1,
+      texture: "assets/textures/item/marksman_rifle.png",
+      pdcCustom: true,
+      description: "Zero-spread long-range hitscan rifle. 5-round mag, 16.0 base dmg, 1.5x headshot, 100b range. Fires Spicy Pellets.",
+      grid: [
+        null, "SPYGLASS", null,
+        "IRON_INGOT", "NETHERITE_INGOT", "IRON_INGOT",
+        null, "REDSTONE", null
+      ],
+      ingredients: {
+        SPYGLASS: { label: "Spyglass", custom: false },
+        IRON_INGOT: { label: "Iron Ingot", custom: false },
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        REDSTONE: { label: "Redstone Dust", custom: false }
+      },
+      rawMaterials: [
+        { item: "Spyglass", count: 1 },
+        { item: "Iron Ingot", count: 2 },
+        { item: "Netherite Ingot", count: 1 },
+        { item: "Redstone Dust", count: 1 }
+      ]
+    },
+    {
+      id: "boomstick_shotgun",
+      name: "Grandpa's Blunderbuss",
+      category: "guns",
+      yield: 1,
+      texture: "assets/textures/item/boomstick_shotgun.png",
+      pdcCustom: true,
+      description: "Double-barrel 6-pellet close-quarters shotgun (21.6 max dmg up close, falloff past 7b). Fires Buckshot Slop.",
+      grid: [
+        "NETHERITE_SCRAP", null, "NETHERITE_SCRAP",
+        "IRON_INGOT", "TNT", "IRON_INGOT",
+        null, "COPPER_INGOT", null
+      ],
+      ingredients: {
+        NETHERITE_SCRAP: { label: "Netherite Scrap", custom: false },
+        IRON_INGOT: { label: "Iron Ingot", custom: false },
+        TNT: { label: "TNT", custom: false },
+        COPPER_INGOT: { label: "Copper Ingot", custom: false }
+      },
+      rawMaterials: [
+        { item: "Netherite Scrap", count: 2 },
+        { item: "Iron Ingot", count: 2 },
+        { item: "TNT", count: 1 },
+        { item: "Copper Ingot", count: 1 }
+      ]
+    },
+    {
+      id: "grenade_launcher",
+      name: "The Tater Cannon",
+      category: "guns",
+      yield: 1,
+      texture: "assets/textures/item/grenade_launcher.png",
+      pdcCustom: true,
+      description: "2-round explosive launcher. 18.0 blast dmg, 3.2b radius, and deals 4 HP siege damage to reinforced walls. Fires Forbidden Potatoes.",
+      grid: [
+        "NETHERITE_INGOT", "NETHER_STAR", "NETHERITE_INGOT",
+        "IRON_INGOT", "compressed_tnt", "IRON_INGOT",
+        null, "IRON_INGOT", null
+      ],
+      ingredients: {
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        NETHER_STAR: { label: "Nether Star", custom: false },
+        IRON_INGOT: { label: "Iron Ingot", custom: false },
+        compressed_tnt: { label: "Compressed TNT", custom: true, texture: "assets/textures/item/compressed_tnt.png" }
+      },
+      rawMaterials: [
+        { item: "TNT", count: 9 },
+        { item: "Netherite Ingot", count: 2 },
+        { item: "Nether Star", count: 1 },
+        { item: "Iron Ingot", count: 3 }
+      ]
+    },
+    {
+      id: "slop_bullets",
+      name: "Spicy Pellets",
+      category: "ammo",
+      yield: 16,
+      texture: "assets/textures/item/slop_bullets.png",
+      pdcCustom: true,
+      description: "Standard ammunition for the Slop Glock 9000 and No-Scope 3600.",
+      grid: [
+        null, "IRON_INGOT", null,
+        "GUNPOWDER", "COPPER_INGOT", "GUNPOWDER",
+        null, "IRON_INGOT", null
+      ],
+      ingredients: {
+        IRON_INGOT: { label: "Iron Ingot", custom: false },
+        GUNPOWDER: { label: "Gunpowder", custom: false },
+        COPPER_INGOT: { label: "Copper Ingot", custom: false }
+      },
+      rawMaterials: [
+        { item: "Iron Ingot", count: 2 },
+        { item: "Gunpowder", count: 2 },
+        { item: "Copper Ingot", count: 1 }
+      ]
+    },
+    {
+      id: "shotgun_shells",
+      name: "Buckshot Slop",
+      category: "ammo",
+      yield: 8,
+      texture: "assets/textures/item/shotgun_shells.png",
+      pdcCustom: true,
+      description: "Spread shells for Grandpa's Blunderbuss.",
+      grid: [
+        "PAPER", null, "PAPER",
+        "COPPER_INGOT", "GUNPOWDER", "COPPER_INGOT",
+        null, "IRON_NUGGET", null
+      ],
+      ingredients: {
+        PAPER: { label: "Paper", custom: false },
+        COPPER_INGOT: { label: "Copper Ingot", custom: false },
+        GUNPOWDER: { label: "Gunpowder", custom: false },
+        IRON_NUGGET: { label: "Iron Nugget", custom: false }
+      },
+      rawMaterials: [
+        { item: "Paper", count: 2 },
+        { item: "Copper Ingot", count: 2 },
+        { item: "Gunpowder", count: 1 },
+        { item: "Iron Nugget", count: 1 }
+      ]
+    },
+    {
+      id: "launcher_shells",
+      name: "Forbidden Potatoes",
+      category: "ammo",
+      yield: 4,
+      texture: "assets/textures/item/launcher_shells.png",
+      pdcCustom: true,
+      description: "Explosive ordnance for The Tater Cannon and The Slop Obliterator.",
+      grid: [
+        null, "GUNPOWDER", null,
+        "IRON_INGOT", "TNT", "IRON_INGOT",
+        null, "BLAZE_POWDER", null
+      ],
+      ingredients: {
+        GUNPOWDER: { label: "Gunpowder", custom: false },
+        IRON_INGOT: { label: "Iron Ingot", custom: false },
+        TNT: { label: "TNT", custom: false },
+        BLAZE_POWDER: { label: "Blaze Powder", custom: false }
+      },
+      rawMaterials: [
+        { item: "Gunpowder", count: 1 },
+        { item: "Iron Ingot", count: 2 },
+        { item: "TNT", count: 1 },
+        { item: "Blaze Powder", count: 1 }
+      ]
+    },
+    {
+      id: "refined_coal",
+      name: "Refined Coal",
+      category: "vehicles",
+      yield: 1,
+      texture: "assets/textures/item/refined_coal.png",
+      pdcCustom: true,
+      description: "Compressed from 9 Coal Blocks (81 Coal). Distilled into Slop Gas Cans for vehicles.",
+      grid: [
+        "COAL_BLOCK", "COAL_BLOCK", "COAL_BLOCK",
+        "COAL_BLOCK", "COAL_BLOCK", "COAL_BLOCK",
+        "COAL_BLOCK", "COAL_BLOCK", "COAL_BLOCK"
+      ],
+      ingredients: {
+        COAL_BLOCK: { label: "Block of Coal", custom: false }
+      },
+      rawMaterials: [
+        { item: "Coal", count: 81 },
+        { item: "Coal Block (alt)", count: 9 }
+      ]
+    },
+    {
+      id: "gas_can",
+      name: "Slop Gas Can",
+      category: "vehicles",
+      yield: 1,
+      texture: "assets/textures/item/gas_can.png",
+      pdcCustom: true,
+      description: "Right-click any vehicle to restore +60.0 fuel. Distilled from 4 Refined Coal (324 raw Coal).",
+      grid: [
+        "IRON_INGOT", "refined_coal", "IRON_INGOT",
+        "refined_coal", "BUCKET", "refined_coal",
+        "IRON_INGOT", "refined_coal", "IRON_INGOT"
+      ],
+      ingredients: {
+        IRON_INGOT: { label: "Iron Ingot", custom: false },
+        refined_coal: { label: "Refined Coal", custom: true, texture: "assets/textures/item/refined_coal.png" },
+        BUCKET: { label: "Bucket", custom: false }
+      },
+      rawMaterials: [
+        { item: "Coal", count: 324 },
+        { item: "Iron Ingot", count: 4 },
+        { item: "Bucket", count: 1 }
+      ]
+    },
+    {
+      id: "civic_key",
+      name: "Grey Honda Civic",
+      category: "vehicles",
+      yield: 1,
+      texture: "assets/textures/item/civic_key.png",
+      pdcCustom: true,
+      description: "Deployable all-terrain faction sedan (80 HP, 100 fuel, 1.6-block hill-climb assist). Right-click ground to deploy; Shift+Right-click to pick up.",
+      grid: [
+        "IRON_BLOCK", "GLASS", "IRON_BLOCK",
+        "REDSTONE_BLOCK", "FURNACE", "REDSTONE_BLOCK",
+        "IRON_BLOCK", "NETHERITE_INGOT", "IRON_BLOCK"
+      ],
+      ingredients: {
+        IRON_BLOCK: { label: "Block of Iron", custom: false },
+        GLASS: { label: "Glass", custom: false },
+        REDSTONE_BLOCK: { label: "Block of Redstone", custom: false },
+        FURNACE: { label: "Furnace", custom: false },
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false }
+      },
+      rawMaterials: [
+        { item: "Block of Iron", count: 4 },
+        { item: "Block of Redstone", count: 2 },
+        { item: "Glass", count: 1 },
+        { item: "Furnace", count: 1 },
+        { item: "Netherite Ingot", count: 1 }
+      ]
+    },
+    {
+      id: "plane_key",
+      name: "Slop Bush Plane",
+      category: "vehicles",
+      yield: 1,
+      texture: "assets/textures/item/plane_key.png",
+      pdcCustom: true,
+      description: "3D-steerable bush plane (100 HP, 120 fuel, 19.0 b/s cruise, safe unpowered glide). Look up/down to climb & descend.",
+      grid: [
+        "IRON_BLOCK", "GLASS", "IRON_BLOCK",
+        "DIAMOND_BLOCK", "NETHER_STAR", "DIAMOND_BLOCK",
+        "IRON_BLOCK", "REDSTONE_BLOCK", "IRON_BLOCK"
+      ],
+      ingredients: {
+        IRON_BLOCK: { label: "Block of Iron", custom: false },
+        GLASS: { label: "Glass", custom: false },
+        DIAMOND_BLOCK: { label: "Block of Diamond", custom: false },
+        NETHER_STAR: { label: "Nether Star", custom: false },
+        REDSTONE_BLOCK: { label: "Block of Redstone", custom: false }
+      },
+      rawMaterials: [
+        { item: "Block of Iron", count: 4 },
+        { item: "Block of Diamond", count: 2 },
+        { item: "Glass", count: 1 },
+        { item: "Nether Star", count: 1 },
+        { item: "Block of Redstone", count: 1 }
+      ]
+    },
+    {
+      id: "prime_dino_bait",
+      name: "Michelin-Star Slop",
+      category: "dinos",
+      yield: 1,
+      texture: "assets/textures/item/prime_dino_bait.png",
+      pdcCustom: true,
+      description: "5-star prehistoric delicacy used to tame Velociraptor (3 feeds), Ankylosaurus (4 feeds), and Pterodactyl (3 feeds).",
+      grid: [
+        "NETHERITE_INGOT", "COOKED_BEEF", "NETHERITE_INGOT",
+        "COOKED_BEEF", "ENCHANTED_GOLDEN_APPLE", "COOKED_BEEF",
+        "NETHERITE_INGOT", "COOKED_BEEF", "NETHERITE_INGOT"
+      ],
+      ingredients: {
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        COOKED_BEEF: { label: "Steak", custom: false },
+        ENCHANTED_GOLDEN_APPLE: { label: "Enchanted Golden Apple", custom: false }
+      },
+      rawMaterials: [
+        { item: "Netherite Ingot", count: 4 },
+        { item: "Steak", count: 4 },
+        { item: "Enchanted Golden Apple", count: 1 }
+      ]
+    },
+    {
+      id: "apex_trex_feast",
+      name: "The $10,000 Happy Meal",
+      category: "dinos",
+      yield: 1,
+      texture: "assets/textures/item/apex_trex_feast.png",
+      pdcCustom: true,
+      description: "Includes a Nether Star toy inside. Required to tame Chonkzilla (Apex T-Rex, 3 feasts).",
+      grid: [
+        "NETHERITE_INGOT", "ENCHANTED_GOLDEN_APPLE", "NETHERITE_INGOT",
+        "GOLDEN_CARROT", "NETHER_STAR", "GOLDEN_CARROT",
+        "NETHERITE_INGOT", "ENCHANTED_GOLDEN_APPLE", "NETHERITE_INGOT"
+      ],
+      ingredients: {
+        NETHERITE_INGOT: { label: "Netherite Ingot", custom: false },
+        ENCHANTED_GOLDEN_APPLE: { label: "Enchanted Golden Apple", custom: false },
+        GOLDEN_CARROT: { label: "Golden Carrot", custom: false },
+        NETHER_STAR: { label: "Nether Star", custom: false }
+      },
+      rawMaterials: [
+        { item: "Netherite Ingot", count: 4 },
+        { item: "Enchanted Golden Apple", count: 2 },
+        { item: "Golden Carrot", count: 2 },
+        { item: "Nether Star", count: 1 }
+      ]
+    }
+  ],
+
+  guns: [
+    {
+      id: "slop_pistol",
+      name: "Slop Glock 9000",
+      tier: "Sidearm",
+      craftable: true,
+      recipeId: "slop_pistol",
+      ammoId: "slop_bullets",
+      ammoName: "Spicy Pellets",
+      texture: "assets/textures/item/slop_pistol.png",
+      damage: 9.0,
+      pellets: 1,
+      headshotMultiplier: 1.25,
+      magSize: 10,
+      fireDelaySeconds: 0.35,
+      reloadSeconds: 1.6,
+      range: 45,
+      spread: 0.02,
+      projectileType: "HITSCAN",
+      explosionRadius: 0,
+      wallDamageHp: 0,
+      falloffStart: 0,
+      falloffMinMultiplier: 1.0,
+      traits: ["Hitscan", "Fast 0.35s fire cycle", "1.25x headshot multiplier"]
+    },
+    {
+      id: "marksman_rifle",
+      name: "No-Scope 3600",
+      tier: "Marksman",
+      craftable: true,
+      recipeId: "marksman_rifle",
+      ammoId: "slop_bullets",
+      ammoName: "Spicy Pellets",
+      texture: "assets/textures/item/marksman_rifle.png",
+      damage: 16.0,
+      pellets: 1,
+      headshotMultiplier: 1.5,
+      magSize: 5,
+      fireDelaySeconds: 1.25,
+      reloadSeconds: 2.6,
+      range: 100,
+      spread: 0.0,
+      projectileType: "HITSCAN",
+      explosionRadius: 0,
+      wallDamageHp: 0,
+      falloffStart: 0,
+      falloffMinMultiplier: 1.0,
+      traits: ["Zero spread", "100-block hitscan range", "1.5x headshot (24.0 raw)"]
+    },
+    {
+      id: "boomstick_shotgun",
+      name: "Grandpa's Blunderbuss",
+      tier: "Shotgun",
+      craftable: true,
+      recipeId: "boomstick_shotgun",
+      ammoId: "shotgun_shells",
+      ammoName: "Buckshot Slop",
+      texture: "assets/textures/item/boomstick_shotgun.png",
+      damage: 3.6,
+      pellets: 6,
+      headshotMultiplier: 1.0,
+      magSize: 2,
+      fireDelaySeconds: 1.15,
+      reloadSeconds: 2.2,
+      range: 20,
+      spread: 0.14,
+      projectileType: "HITSCAN",
+      explosionRadius: 0,
+      wallDamageHp: 0,
+      falloffStart: 7,
+      falloffMinMultiplier: 0.4,
+      traits: ["6 pellets x 3.6 dmg (21.6 point-blank)", "Falloff past 7b (min 40%)", "Close-quarters breacher"]
+    },
+    {
+      id: "grenade_launcher",
+      name: "The Tater Cannon",
+      tier: "Heavy Ordnance",
+      craftable: true,
+      recipeId: "grenade_launcher",
+      ammoId: "launcher_shells",
+      ammoName: "Forbidden Potatoes",
+      texture: "assets/textures/item/grenade_launcher.png",
+      damage: 18.0,
+      pellets: 1,
+      headshotMultiplier: 1.0,
+      magSize: 2,
+      fireDelaySeconds: 1.0,
+      reloadSeconds: 3.8,
+      range: 45,
+      spread: 0.01,
+      projectileType: "PROJECTILE",
+      explosionRadius: 3.2,
+      wallDamageHp: 4,
+      falloffStart: 0,
+      falloffMinMultiplier: 1.0,
+      traits: ["3.2-block blast radius", "Deals 4 HP damage to reinforced walls", "Arcing explosive projectile"]
+    },
+    {
+      id: "slop_obliterator",
+      name: "The Slop Obliterator",
+      tier: "Mythic Drop",
+      craftable: false,
+      recipeId: null,
+      ammoId: "launcher_shells",
+      ammoName: "Forbidden Potatoes",
+      texture: "assets/textures/item/slop_obliterator.png",
+      damage: 36.0,
+      pellets: 1,
+      headshotMultiplier: 1.5,
+      magSize: 6,
+      fireDelaySeconds: 0.55,
+      reloadSeconds: 3.5,
+      range: 120,
+      spread: 0.0,
+      projectileType: "HITSCAN",
+      explosionRadius: 3.5,
+      wallDamageHp: 0,
+      falloffStart: 0,
+      falloffMinMultiplier: 1.0,
+      traits: ["Non-craftable Mythic drop (0.5%-0.8% Tank Mobs, 1.5% Slop Drops)", "120b zero-spread explosive hitscan", "3.5b blast radius (0 wall damage)"]
+    }
+  ],
+
+  vehicles: {
+    fuelChain: {
+      coalPerBlock: 9,
+      blocksPerRefinedCoal: 9,
+      coalPerRefinedCoal: 81,
+      refinedCoalPerGasCan: 4,
+      coalBlocksPerGasCan: 36,
+      coalPerGasCan: 324,
+      ironIngotsPerGasCan: 4,
+      bucketsPerGasCan: 1,
+      fuelPerGasCan: 60.0
+    },
+    rules: {
+      allowInSafezone: false,
+      allowInEnemyClaims: false,
+      stealableSummary: "Any player can steal, ride, pick up (Shift+Right-click when empty), or damage a parked vehicle in Wilderness or online-raidable claims. Parked vehicles are protected inside SafeZone (owner only) and inside offline faction claims (members & allies only).",
+      controls: [
+        "Right-click ground with key to deploy",
+        "Right-click vehicle to mount / drive",
+        "Shift + Right-click empty vehicle to pick up (preserves fuel)",
+        "Right-click vehicle with a Slop Gas Can to refuel (+60.0 fuel)"
+      ]
+    },
+    items: [
+      {
+        id: "civic",
+        name: "Grey Honda Civic",
+        role: "All-Terrain Ground Whip",
+        hp: 80,
+        maxFuel: 100.0,
+        fuelBurnPerSecond: 0.45,
+        maxSpeedTicks: 0.52,
+        speedBlocksPerSec: 10.4,
+        stepHeight: 1.6,
+        canClimbWater: true,
+        modelPath: "assets/models/vehicle_civic.json",
+        texturePath: "assets/textures/item/vehicle_civic.png",
+        keyTexturePath: "assets/textures/item/civic_key.png",
+        recipeId: "civic_key",
+        traits: [
+          "1.6-block smooth hill-climb assist",
+          "Water-crossing capable",
+          "Left-click while driving to honk",
+          "~3m 42s continuous drive per full tank"
+        ]
+      },
+      {
+        id: "airplane",
+        name: "Slop Bush Plane",
+        role: "Long-Range 3D Aircraft",
+        hp: 100,
+        maxFuel: 120.0,
+        fuelBurnPerSecond: 0.85,
+        cruiseSpeedTicks: 0.95,
+        speedBlocksPerSec: 19.0,
+        takeoffSpeed: 0.45,
+        climbRate: 0.45,
+        glideDescentRate: 0.12,
+        modelPath: "assets/models/vehicle_airplane.json",
+        texturePath: "assets/textures/item/vehicle_airplane.png",
+        keyTexturePath: "assets/textures/item/plane_key.png",
+        recipeId: "plane_key",
+        traits: [
+          "3D pitch steering — look up/down to climb & descend",
+          "Safe unpowered glide (0.12 descent rate) if fuel hits 0%",
+          "19.0 blocks/sec cruise speed",
+          "~2m 21s continuous flight per full tank"
+        ]
+      }
+    ]
+  },
+
+  dinos: [
+    {
+      id: "velociraptor",
+      name: "Turbo Chicken",
+      species: "Velociraptor",
+      scale: 0.85,
+      hp: 120,
+      speed: 0.36,
+      jumpStrength: 1.05,
+      knockbackResistance: 0.2,
+      tameItemId: "prime_dino_bait",
+      tameItemName: "Michelin-Star Slop",
+      tameFeeds: 3,
+      abilityName: "Dash Leap",
+      abilityCooldown: 4,
+      abilitySummary: "Forward-upward pounce burst (1.35 power, 0.55 vertical) every 4s.",
+      minDistanceFromSpawn: 550,
+      spawnChance: "3.0%",
+      worlds: ["Overworld"],
+      modelPath: "assets/models/dino_velociraptor.json",
+      texturePath: "assets/textures/item/dino_velociraptor.png"
+    },
+    {
+      id: "ankylosaurus",
+      name: "Angry Roomba",
+      species: "Ankylosaurus",
+      scale: 1.35,
+      hp: 350,
+      speed: 0.2,
+      jumpStrength: 0.45,
+      knockbackResistance: 0.95,
+      tameItemId: "prime_dino_bait",
+      tameItemName: "Michelin-Star Slop",
+      tameFeeds: 4,
+      abilityName: "Tail Slam",
+      abilityCooldown: 8,
+      abilitySummary: "5-block AoE tail slam dealing 4.0 damage with heavy 1.60 knockback every 8s.",
+      minDistanceFromSpawn: 600,
+      spawnChance: "2.0%",
+      worlds: ["Overworld"],
+      modelPath: "assets/models/dino_ankylosaurus.json",
+      texturePath: "assets/textures/item/dino_ankylosaurus.png"
+    },
+    {
+      id: "trex",
+      name: "Chonkzilla",
+      species: "T-Rex",
+      scale: 2.2,
+      hp: 500,
+      speed: 0.28,
+      jumpStrength: 0.7,
+      knockbackResistance: 0.85,
+      tameItemId: "apex_trex_feast",
+      tameItemName: "The $10,000 Happy Meal",
+      tameFeeds: 3,
+      abilityName: "Stomp Roar",
+      abilityCooldown: 10,
+      abilitySummary: "7-block AoE seismic stomp dealing 8.0 damage with massive 1.80 knockback every 10s.",
+      minDistanceFromSpawn: 750,
+      spawnChance: "1.0%",
+      worlds: ["Overworld"],
+      modelPath: "assets/models/dino_trex.json",
+      texturePath: "assets/textures/item/dino_trex.png"
+    },
+    {
+      id: "pterodactyl",
+      name: "Sky Rat",
+      species: "Pterodactyl",
+      scale: 1.4,
+      hp: 220,
+      speed: 0.3,
+      jumpStrength: 1.15,
+      knockbackResistance: 0.3,
+      tameItemId: "prime_dino_bait",
+      tameItemName: "Michelin-Star Slop",
+      tameFeeds: 3,
+      abilityName: "Glide Flap",
+      abilityCooldown: 3,
+      abilitySummary: "Mid-air wing boost (0.65 forward, 0.75 lift) every 3s with zero fall damage.",
+      minDistanceFromSpawn: 600,
+      spawnChance: "2.0%",
+      worlds: ["Overworld"],
+      modelPath: "assets/models/dino_pterodactyl.json",
+      texturePath: "assets/textures/item/dino_pterodactyl.png"
+    }
+  ],
+
+  mobs: {
+    antiTrap: {
+      enabled: true,
+      intervalSeconds: 2.0,
+      maxBlocksPerSmash: 6,
+      lungeVerticalThreshold: 2.5,
+      summary: "Wilderness Tank Mobs smash up to 6 obstructing soft blocks every 2s and lunge upward if you pillar >=2.5 blocks above them. Strictly forbidden from breaking blocks inside SafeZone, ANY faction claim, containers, Obsidian, or Bedrock."
+    },
+    uniqueDrops: [
+      {
+        id: "obsidian_shredder",
+        name: "Obsidian-Shredder Pickaxe",
+        texture: "assets/textures/item/obsidian_shredder.png",
+        description: "Non-craftable Netherite Pickaxe (Efficiency V, Unbreaking III) that grants Haste III for 3 seconds whenever mining Obsidian or Crying Obsidian."
+      },
+      {
+        id: "slop_obliterator",
+        name: "The Slop Obliterator",
+        texture: "assets/textures/item/slop_obliterator.png",
+        description: "Non-craftable Mythic hitscan explosive rifle (0.5%-0.8% drop from Tank Mobs, 1.5% from Wilderness Slop Drops)."
+      }
+    ],
+    list: [
+      {
+        id: "slop_titan",
+        name: "Slop Titan",
+        baseEntity: "Zombie",
+        hp: 140,
+        attackDamage: 24,
+        speed: 0.28,
+        knockbackResistance: 1.0,
+        armor: "Full Netherite (Protection I, Unbreaking III)",
+        weapon: "Netherite Axe (Sharpness V)",
+        buffs: ["Fire Resistance I", "Glowing"],
+        spawnWorld: "Overworld",
+        minDistanceFromSpawn: 600,
+        spawnChance: "1.5%",
+        coinReward: 250,
+        drops: [
+          "1-3x Netherite Scrap (100%)",
+          "1-2x Block of Diamond (65%)",
+          "1x Enchanted Golden Apple (25%)"
+        ],
+        rareDrops: [
+          "1-2x Echo Shard (50%)",
+          "1-2x Compressed TNT (30%)",
+          "Obsidian-Shredder Pickaxe (10%)",
+          "The Slop Obliterator (0.5%)"
+        ]
+      },
+      {
+        id: "iron_behemoth",
+        name: "Iron Behemoth",
+        baseEntity: "Husk",
+        hp: 160,
+        attackDamage: 22,
+        speed: 0.24,
+        knockbackResistance: 1.0,
+        armor: "Full Netherite (Protection I, Unbreaking III)",
+        weapon: "Netherite Sword (Sharpness V, Knockback II)",
+        buffs: ["Strength I", "Glowing"],
+        spawnWorld: "Overworld",
+        minDistanceFromSpawn: 750,
+        spawnChance: "1.0%",
+        coinReward: 300,
+        drops: [
+          "3-6x Block of Iron (100%)",
+          "1-2x Echo Shard (50%)",
+          "1x Netherite Ingot (45%)"
+        ],
+        rareDrops: [
+          "1-2x Echo Shard (45%)",
+          "1x Compressed TNT (25%)",
+          "Obsidian-Shredder Pickaxe (8%)",
+          "The Slop Obliterator (0.5%)"
+        ]
+      },
+      {
+        id: "nether_colossus",
+        name: "Nether Colossus",
+        baseEntity: "Wither Skeleton",
+        hp: 150,
+        attackDamage: 25,
+        speed: 0.3,
+        knockbackResistance: 1.0,
+        armor: "Full Netherite (Fire Protection IV, Protection I)",
+        weapon: "Netherite Sword (Sharpness V, Fire Aspect II)",
+        buffs: ["Fire Resistance I", "Glowing"],
+        spawnWorld: "The Nether",
+        minDistanceFromSpawn: 200,
+        spawnChance: "2.0%",
+        coinReward: 350,
+        drops: [
+          "2-4x Netherite Scrap (100%)",
+          "4-8x Blaze Rod (100%)",
+          "1x Nether Star (20%)"
+        ],
+        rareDrops: [
+          "1-2x Echo Shard (55%)",
+          "1-2x Compressed TNT (35%)",
+          "Obsidian-Shredder Pickaxe (12%)",
+          "The Slop Obliterator (0.8%)"
+        ]
+      }
+    ]
+  },
+
+  raiding: {
+    offlineImmunity: {
+      logoutGraceMinutes: 20,
+      silentRaids: true,
+      waterBlocksExplosions: true,
+      allowEnemyContainerAccess: false,
+      summary: "Bases can ONLY be raided while at least 1 defender is online, or within 20 minutes after the last member logs off (prevents combat-logging). Past that window, offline bases are 100% untouchable."
+    },
+    homeTurf: {
+      standardDamageMultiplier: 0.85,
+      standardReductionPct: 15,
+      coreDamageMultiplier: 0.75,
+      coreReductionPct: 25,
+      standardBuffs: "Resistance I + Regeneration I",
+      coreBuffs: "Resistance I + Regeneration I + Strength I",
+      maxCoreChunks: 4
+    },
+    hotLoot: {
+      durationSeconds: 300,
+      escapeDistanceBlocks: 400,
+      compassFuzzBlocks: 150,
+      blockEnderChest: true,
+      summary: "Items stolen via Lockpick are tagged as Hot Loot for 5 minutes. Cannot be stored in Ender Chests; defenders can track a ~150b fuzzy pulse until the timer expires or the thief escapes 400+ blocks from the raided claim."
+    },
+    methods: [
+      {
+        id: "siege_banner",
+        name: "Loud Siege (Siege Banner)",
+        style: "Loud Assault",
+        recipeId: "siege_banner",
+        texture: "assets/textures/item/siege_banner.png",
+        defenderRequirement: "Online or within 20m logout grace",
+        noiseAlert: "High — broadcasts warmup alert to defenders",
+        warmupSeconds: 120,
+        activeDurationSeconds: 1800,
+        damageMultiplier: 4.0,
+        pausesRegen: true,
+        bannerMaxHits: 25,
+        postSiegeShieldHours: 24,
+        riskPenalty: "Defenders have 2m to rally and can break the banner (25 hits) to end the siege and earn a 24h Siege Shield.",
+        bestFor: "Breaking heavily fortified Obsidian/Core walls with TNT cannons or Breach TNT."
+      },
+      {
+        id: "lockpick",
+        name: "Sneaky Heist (Lockpick)",
+        style: "Silent Infiltration",
+        recipeId: "lockpick",
+        texture: "assets/textures/item/lockpick.png",
+        defenderRequirement: "Defender must be CURRENTLY online",
+        noiseAlert: "Silent if clean — loud 5m alert if interrupted",
+        doorChannelSeconds: 20,
+        containerChannelSeconds: 35,
+        wallChannelSeconds: 60,
+        unlockDurationSeconds: 15,
+        exposedDamageMultiplier: 2.25,
+        postUseVulnSeconds: 180,
+        postUseExposedMultiplier: 1.5,
+        caughtPenaltySeconds: 300,
+        caughtBacklashDamage: 4.0,
+        caughtExposedMultiplier: 2.0,
+        unbreakable: true,
+        riskPenalty: "Defenseless while channeling (2.25x damage taken). Moving >1.5b or taking damage triggers Caught Red-Handed: 4 dmg backlash, Glowing, TP lock, 2.0x damage taken for 5m. Loot is tagged Hot Loot.",
+        bestFor: "Slipping past doors/chests without blowing up the base."
+      },
+      {
+        id: "thermite_paste",
+        name: "Silent Thermite Paste",
+        style: "Silent Wall Melt",
+        recipeId: "thermite_paste",
+        texture: "assets/textures/item/thermite_paste.png",
+        defenderRequirement: "Online or within 20m logout grace",
+        noiseAlert: "Silent — no explosion or global alert",
+        meltSeconds: 45,
+        extinguishableWithWater: true,
+        riskPenalty: "Single-use per block; 45s visible melt that defenders can extinguish with a Water Bucket. Cannot melt containers or Bedrock/Reinforced Deepslate.",
+        bestFor: "Creating a quiet 1-block entry hole through an outer wall."
+      },
+      {
+        id: "breach_tnt",
+        name: "Breach TNT",
+        style: "Heavy Demolition",
+        recipeId: "breach_tnt",
+        texture: "assets/textures/item/breach_tnt.png",
+        defenderRequirement: "Online or within 20m logout grace",
+        noiseAlert: "Loud explosion (no faction chat alert)",
+        fuseSeconds: 8,
+        wallDamageHp: 28,
+        blastRadius: 3.5,
+        regenSuppressionRadius: 5,
+        regenSuppressionSeconds: 300,
+        waterBlocks: true,
+        defusableWithShears: true,
+        riskPenalty: "324 TNT + 4 Netherite + 1 Nether Star per block. 8s fuse can be defused with Shears (drops intact). Blocked by water.",
+        bestFor: "Chunking through high-HP Obsidian walls and locking down wall regeneration for 5 minutes."
+      }
+    ]
+  },
+
+  economy: {
+    currencyName: "SlopCoins",
+    currencySymbol: "$",
+    startingBalance: 100,
+    dailyHotItem: {
+      enabled: true,
+      multiplier: 2.0,
+      summary: "One deterministic /shop sellable item per UTC day pays 2.0x with ZERO diminishing-return penalty."
+    },
+    diminishingReturns: {
+      appliesTo: "Server /shop selling ONLY (Chest Shops, Contracts, Biome Discovery, Jackpots, Tank Mobs, Bounties, and Slop Drops are NEVER penalized).",
+      formula: "Effective Multiplier = Daily × Monthly × Yearly (UTC calendar windows)",
+      daily: [
+        { threshold: 0, multiplier: 1.0, label: "$0 – $500" },
+        { threshold: 500, multiplier: 0.6, label: "$500 – $1,000" },
+        { threshold: 1000, multiplier: 0.25, label: "$1,000 – $1,500" },
+        { threshold: 1500, multiplier: 0.1, label: "$1,500+" }
+      ],
+      monthly: [
+        { threshold: 0, multiplier: 1.0, label: "$0 – $10,000" },
+        { threshold: 10000, multiplier: 0.5, label: "$10,000 – $20,000" },
+        { threshold: 20000, multiplier: 0.2, label: "$20,000+" }
+      ],
+      yearly: [
+        { threshold: 0, multiplier: 1.0, label: "$0 – $100,000" },
+        { threshold: 100000, multiplier: 0.5, label: "$100,000 – $200,000" },
+        { threshold: 200000, multiplier: 0.25, label: "$200,000+" }
+      ]
+    },
+    activeEarning: {
+      contracts: {
+        dailyCount: 3,
+        rollover: "UTC Midnight",
+        templates: [
+          { task: "Mine 12 natural ores", reward: 150 },
+          { task: "Slay 15 hostile mobs", reward: 175 },
+          { task: "Slay 8 Nether mobs", reward: 225 },
+          { task: "Catch 6 fish or treasure", reward: 125 },
+          { task: "Slay 1 Tank Mob or Wild Dino", reward: 300 },
+          { task: "Visit 4 different biomes", reward: 140 }
+        ]
+      },
+      biomeDiscovery: {
+        reward: 25,
+        summary: "One-time $25 SlopCoins bonus for every newly discovered biome (zero diminishing returns)."
+      },
+      jackpots: {
+        mining: { chancePct: 8, minReward: 15, maxReward: 65, note: "Natural ores only (no Silk Touch, no player-placed ores)." },
+        fishing: { chancePct: 25, minReward: 20, maxReward: 80, note: "Triggered on valid fishing catches." }
+      },
+      supplyDrops: {
+        intervalMinutes: 120,
+        minOnlinePlayers: 2,
+        unlockDelaySeconds: 300,
+        minDistanceFromSpawn: 600,
+        payoutMin: 250,
+        payoutMax: 750,
+        summary: "Wilderness Slop Drops spawn every 2 hours (2+ players online), unlock after 5 minutes, and drop $250-$750 plus high-tier loot (including a 1.5% chance for The Slop Obliterator)."
+      },
+      bounties: {
+        minAmount: 10,
+        summary: "Place bounties with /bounty set <player> <amount>. Claiming a kill pays the full bounty and drops the victim's Trophy Head."
+      }
+    },
+    chestShops: {
+      signFormat: [
+        "[Shop]",
+        "<quantity (1-2304)>",
+        "B <buy> : S <sell>",
+        "<optional item name>"
+      ],
+      summary: "Place a sign on any chest in SafeZone market stalls or your base using [Shop] format. Zero diminishing returns — player-to-player trade is always 100% full value."
+    }
+  },
+
+  claims: {
+    power: {
+      starting: 10,
+      max: 20,
+      min: -10,
+      deathLoss: 4,
+      regenPerMinute: 0.25
+    },
+    rules: {
+      invisibleClaims: true,
+      warmupMinutes: 10,
+      maxConnectedDistanceChunks: 2,
+      enemyBufferChunks: 3,
+      maxCoreChunks: 4,
+      coreHpMultiplier: 2.0,
+      inspectItem: "Stick",
+      regenDelaySeconds: 180,
+      regenAmountPer15s: 2,
+      antiLavacastMaxLavaY: 95,
+      antiLavacastMaxCobbleY: 85,
+      summary: "Claims are invisible (no wilderness border spam). New claims mature after 10 minutes, must stay within 2 chunks of your existing territory, and maintain a 3-chunk anti-radar buffer from enemy claims."
+    },
+    durability: {
+      defaultHp: 15,
+      defaultCoreHp: 30,
+      normalHouseNote: "Every claimed block has at least 15 HP (30 HP in Core/Citadel claims), so normal survival houses built from planks, logs, stone, bricks, or glass are genuinely raid-viable bases.",
+      blocks: [
+        { block: "Wood / Glass / Terracotta (Default)", standardHp: 15, coreHp: 30 },
+        { block: "Chests & Barrels", standardHp: 10, coreHp: 20 },
+        { block: "Shulker Boxes", standardHp: 12, coreHp: 24 },
+        { block: "Cobblestone", standardHp: 16, coreHp: 32 },
+        { block: "Deepslate / Cobbled Deepslate", standardHp: 18, coreHp: 36 },
+        { block: "Stone Bricks", standardHp: 20, coreHp: 40 },
+        { block: "End Stone / Polished Deepslate", standardHp: 22, coreHp: 44 },
+        { block: "Deepslate Bricks / Tiles / Blackstone Bricks", standardHp: 25, coreHp: 50 },
+        { block: "Block of Iron", standardHp: 35, coreHp: 70 },
+        { block: "Obsidian", standardHp: 45, coreHp: 90 },
+        { block: "Block of Diamond", standardHp: 50, coreHp: 100 },
+        { block: "Respawn Anchor", standardHp: 55, coreHp: 110 },
+        { block: "Crying Obsidian", standardHp: 60, coreHp: 120 },
+        { block: "Ancient Debris", standardHp: 75, coreHp: 150 },
+        { block: "Block of Netherite", standardHp: 90, coreHp: 180 },
+        { block: "Reinforced Deepslate", standardHp: 110, coreHp: 220 }
+      ]
+    },
+    teleports: {
+      factionHomeWarmup: 15,
+      factionHomeCooldown: 300,
+      personalHomeMax: 3,
+      personalHomeWarmup: 10,
+      personalHomeCooldown: 120,
+      spawnWarmup: 10,
+      spawnCooldown: 120
+    }
+  },
+
+  commands: [
+    {
+      category: "Factions",
+      items: [
+        { cmd: "/f create <name>", desc: "Found a new faction." },
+        { cmd: "/f invite <player>", desc: "Invite a player to join your faction." },
+        { cmd: "/f join <faction>", desc: "Accept an invitation and join a faction." },
+        { cmd: "/f leave", desc: "Leave your current faction." },
+        { cmd: "/f kick <player>", desc: "Remove a member from your faction." },
+        { cmd: "/f promote <player>", desc: "Promote a member to Officer." },
+        { cmd: "/f demote <player>", desc: "Demote an Officer back to Member." },
+        { cmd: "/f disband", desc: "Permanently disband your faction and release all claims." },
+        { cmd: "/f claim", desc: "Claim the chunk you are standing in (10m warmup, 2-chunk connected limit, 3-chunk enemy buffer)." },
+        { cmd: "/f unclaim", desc: "Unclaim the chunk you are standing in." },
+        { cmd: "/f unclaimall", desc: "Release every chunk claimed by your faction." },
+        { cmd: "/f core", desc: "Toggle Core/Citadel status on your current claim (up to 4 chunks, 2x block HP, 25% DR). Alias: /f citadel." },
+        { cmd: "/f ally <faction>", desc: "Request or accept a faction alliance." },
+        { cmd: "/f neutral <faction>", desc: "Reset diplomacy with a faction to neutral (aliases: /f unally, /f enemy)." },
+        { cmd: "/f map", desc: "Display a local chunk territory map around you." },
+        { cmd: "/f info [faction]", desc: "Inspect faction members, power, claims, and raid status." },
+        { cmd: "/f power [player]", desc: "Check your current power or another player's power." },
+        { cmd: "/f list", desc: "List all active factions on the server." }
+      ]
+    },
+    {
+      category: "Homes & Spawn",
+      items: [
+        { cmd: "/f sethome", desc: "Set your faction's shared home inside your claim (auto-promotes chunk to Core)." },
+        { cmd: "/f home", desc: "Teleport to your faction home (15s stand-still warmup, 5m cooldown)." },
+        { cmd: "/sethome [name]", desc: "Set a personal survival home (up to 3 homes, blocked in enemy claims)." },
+        { cmd: "/home [name]", desc: "Teleport to a personal home (10s warmup, 2m cooldown)." },
+        { cmd: "/delhome [name]", desc: "Delete one of your personal homes." },
+        { cmd: "/homes", desc: "List all of your saved personal homes." },
+        { cmd: "/spawn", desc: "Teleport to the central SafeZone hub (10s warmup, 2m cooldown)." }
+      ]
+    },
+    {
+      category: "Economy",
+      items: [
+        { cmd: "/shop", desc: "Open the SlopFactions Market GUI (includes today's 2x Daily Hot Item)." },
+        { cmd: "/bal [player]", desc: "Check your SlopCoins balance or another player's balance. Alias: /balance." },
+        { cmd: "/pay <player> <amount>", desc: "Transfer SlopCoins directly to another player." },
+        { cmd: "/contracts", desc: "View your 3 daily SlopCoins contracts and progress (UTC reset, zero diminishing returns). Aliases: /contract, /daily." },
+        { cmd: "/bounty set <player> <amount>", desc: "Place a SlopCoins bounty ($10 min) on another player." },
+        { cmd: "/bounty list", desc: "View all active player bounties." },
+        { cmd: "/bounty check <player>", desc: "Check the current bounty total on a specific player." }
+      ]
+    },
+    {
+      category: "Raiding & Defense",
+      items: [
+        { cmd: "Right-click with Stick", desc: "Inspect remaining explosion durability HP on any claimed block." },
+        { cmd: "Place Siege Banner", desc: "Plant in Wilderness within 64b of an online enemy claim to start a Loud Siege (2m warmup, 30m active, 4.0x wall dmg)." },
+        { cmd: "Right-click with Lockpick", desc: "Silently channel open an online enemy door (20s), chest (35s), or wall (60s)." },
+        { cmd: "Right-click with Thermite Paste", desc: "Silently melt 1 online enemy wall block over 45s (water extinguishes)." },
+        { cmd: "Fire Charge / Shears on Breach TNT", desc: "Prime Breach TNT with a Fire Charge (8s fuse); defuse an armed charge with Shears." },
+        { cmd: "Right-click Scout Compass", desc: "Spend 1 charge (60m cooldown) for a fuzzy ~400b directional enemy ping." }
+      ]
+    },
+    {
+      category: "Vehicles & Mounts",
+      items: [
+        { cmd: "Right-click Ground (Vehicle Key)", desc: "Deploy your Grey Honda Civic or Slop Bush Plane." },
+        { cmd: "Shift + Right-click Vehicle", desc: "Pick up an empty vehicle back into your inventory (fuel preserved)." },
+        { cmd: "Right-click Vehicle (Slop Gas Can)", desc: "Refuel a vehicle (+60.0 fuel)." },
+        { cmd: "Left-click in Civic", desc: "Honk the horn while driving." },
+        { cmd: "Right-click Wild Dino (Bait / Feast)", desc: "Feed Michelin-Star Slop (3-4x) or The $10,000 Happy Meal (3x) to tame." }
+      ]
+    }
+  ]
+};

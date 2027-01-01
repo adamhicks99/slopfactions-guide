@@ -713,6 +713,7 @@ window.SLOP_CODEX = {
         "Airplane Flight: Hold W to Throttle Up, Hold S to Airbrake / Slow Down, release for Cruise Hold",
         "Airplane Takeoff & Climb: Hold Space or Look Up to take off and climb; Look Down to descend",
         "Right-click with a Slop Gas Can (parked or while seated mid-flight) to refuel (+60.0 fuel)",
+        "Wear & Iron Block Repair: Driving/flying wears down vehicle Condition over time (smoke warning <35%, breaks down at 0% — airplanes safely glide). Right-click with a Block of Iron (parked or mid-flight) to channel a 4-second repair (+50 condition). Condition persists on pickup.",
         "Shift + Right-click empty vehicle with an empty hand to pick up (preserves fuel)"
       ]
     },

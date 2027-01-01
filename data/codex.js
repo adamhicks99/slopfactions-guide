@@ -1135,7 +1135,7 @@ window.SLOP_CODEX = {
         "B <buy> : S <sell>",
         "<optional item name>"
       ],
-      summary: "Place a sign on any chest in SafeZone market stalls or your base using [Shop] format. Zero diminishing returns — player-to-player trade is always 100% full value."
+      summary: "Place a sign on any chest inside your faction claim using [Shop] format (Spawn SafeZone is 100% uneditable; public Crafting, Anvil, Lv.30 Enchanting, Brewing Stand & Ender Chest stations are open to all at Spawn). Zero diminishing returns — player-to-player trade is always 100% full value."
     }
   },
 

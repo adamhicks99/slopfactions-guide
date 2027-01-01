@@ -1,7 +1,7 @@
 /* ==========================================================================
-   SlopFactions — Interactive Portal Logic (Zero External Dependencies)
-   Handles: 3x3 Crafting Recipe Viewer, Tooltips, Command Search/Filter,
-            Copy-to-Clipboard, Mobile Nav, and Active Section Highlighting.
+   SlopFactions Friends Guide — Interactive Logic (Zero External Dependencies)
+   Handles: 3x3 Crafting Workbench, Tooltips, Command Search/Filter,
+            Click-to-Copy, Mobile Nav, and Active Section Highlighting.
    ========================================================================== */
 
 (function () {
@@ -13,7 +13,7 @@
   const ITEMS = {
     tnt: {
       name: "TNT",
-      desc: "Standard Minecraft explosive block. Base ingredient for the 3-tier Breach TNT chain.",
+      desc: "Standard Minecraft TNT block. Base ingredient for the 3-tier Breach TNT chain.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
         <rect x="4" y="4" width="24" height="24" rx="2" fill="#c93b34" stroke="#7c1d19" stroke-width="1.5"/>
         <rect x="4" y="12" width="24" height="8" fill="#eceff4"/>
@@ -24,40 +24,40 @@
     compressed_tnt: {
       name: "Compressed TNT",
       tier: "T1",
-      desc: "Tier 1 Explosive (9x TNT). Also drops from Random Tank Mobs outside the SafeZone.",
+      desc: "Tier 1 crafting component (9x TNT). Cannot be placed or dispensed; also drops from Tank Mobs & Slop Drops.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="3" y="3" width="26" height="26" rx="3" fill="#b8322c" stroke="#d9823b" stroke-width="2"/>
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#b8322c" stroke="#d98a42" stroke-width="2"/>
         <rect x="4" y="11.5" width="24" height="9" fill="#f3e5d0"/>
         <rect x="7" y="14.5" width="18" height="3" rx="1" fill="#8f241f"/>
-        <path d="M4 4l4 4M28 4l-4 4M4 28l4-4M28 28l-4-4" stroke="#f0b354" stroke-width="1.6"/>
+        <path d="M4 4l4 4M28 4l-4 4M4 28l4-4M28 28l-4-4" stroke="#f2be66" stroke-width="1.6"/>
       </svg>`
     },
     double_compressed_tnt: {
       name: "Double-Compressed TNT",
       tier: "T2",
-      desc: "Tier 2 Explosive (9x Compressed TNT = 81x TNT). Heavy siege component.",
+      desc: "Tier 2 crafting component (9x Compressed TNT = 81 TNT). Cannot be placed or dispensed.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="3" y="3" width="26" height="26" rx="3" fill="#8c1d24" stroke="#f0b354" stroke-width="2.2"/>
+        <rect x="3" y="3" width="26" height="26" rx="3" fill="#8c1d24" stroke="#f2be66" stroke-width="2.2"/>
         <rect x="4" y="11" width="24" height="10" fill="#fde68a"/>
         <path d="M9 16h14" stroke="#7c1d19" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="16" cy="16" r="3" fill="#d9823b"/>
-        <rect x="6" y="6" width="20" height="20" rx="2" fill="none" stroke="#f0b354" stroke-opacity="0.45" stroke-dasharray="3 2"/>
+        <circle cx="16" cy="16" r="3" fill="#d98a42"/>
+        <rect x="6" y="6" width="20" height="20" rx="2" fill="none" stroke="#f2be66" stroke-opacity="0.45" stroke-dasharray="3 2"/>
       </svg>`
     },
     breach_tnt: {
       name: "Breach TNT",
       tier: "T3",
-      desc: "Ultimate Siege Charge (324x TNT). 28 HP blast + 5-min regen suppression. Prime with Fire Charge!",
+      desc: "Ultimate Siege Charge (324 TNT total). 28 HP blast (3.5b) + 5-min regen lockout (5b). Prime with Fire Charge.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="3" y="3" width="26" height="26" rx="4" fill="#231226" stroke="#e5534b" stroke-width="2.2"/>
+        <rect x="3" y="3" width="26" height="26" rx="4" fill="#231226" stroke="#f87171" stroke-width="2.2"/>
         <rect x="6" y="6" width="20" height="20" rx="2" fill="#7c1927" stroke="#c084fc" stroke-width="1.4"/>
-        <path d="M16 8l5.5 8L16 24l-5.5-8L16 8Z" fill="#f0b354" stroke="#fff3c4" stroke-width="1.2"/>
-        <circle cx="16" cy="16" r="2.6" fill="#e5534b"/>
+        <path d="M16 8l5.5 8L16 24l-5.5-8L16 8Z" fill="#f2be66" stroke="#fff3c4" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r="2.6" fill="#f87171"/>
       </svg>`
     },
     netherite_ingot: {
       name: "Netherite Ingot",
-      desc: "Reinforced ancient alloy used to stabilize Breach TNT and Scout Compasses.",
+      desc: "Ancient alloy ingot used to craft Breach TNT and Scout Compasses.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M6 19l6-9h12l2 5-6 9H8l-2-5Z" fill="#47424a" stroke="#857b8c" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M12 10h12l-5 7H7l5-7Z" fill="#635c68"/>
@@ -66,44 +66,44 @@
     },
     nether_star: {
       name: "Nether Star",
-      desc: "Radiant Wither core that powers high-tier siege explosives and long-range tracking.",
+      desc: "Dropped by the Wither (and a 20% drop from the Nether Colossus tank mob).",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 3l3.2 9.2L29 16l-9.8 3.8L16 29l-3.2-9.2L3 16l9.8-3.8L16 3Z" fill="#f8fafc" stroke="#c495ff" stroke-width="1.5" stroke-linejoin="round"/>
-        <circle cx="16" cy="16" r="3.4" fill="#f0b354"/>
+        <path d="M16 3l3.2 9.2L29 16l-9.8 3.8L16 29l-3.2-9.2L3 16l9.8-3.8L16 3Z" fill="#f8fafc" stroke="#c084fc" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="16" cy="16" r="3.4" fill="#f2be66"/>
       </svg>`
     },
     recovery_compass: {
       name: "Recovery Compass",
-      desc: "Sculk-infused compass core upgraded into the enemy-tracking Scout Compass.",
+      desc: "Core compass upgraded into the enemy-tracking Scout Compass.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="11" fill="#10212b" stroke="#22b8cf" stroke-width="2"/>
+        <circle cx="16" cy="16" r="11" fill="#10212b" stroke="#38bdf8" stroke-width="2"/>
         <circle cx="16" cy="16" r="7.5" fill="#09131a"/>
-        <path d="M16 9l2.6 7-2.6 7-2.6-7L16 9Z" fill="#3bc9db"/>
-        <circle cx="16" cy="16" r="1.8" fill="#e6fcf5"/>
+        <path d="M16 9l2.6 7-2.6 7-2.6-7L16 9Z" fill="#38bdf8"/>
+        <circle cx="16" cy="16" r="1.8" fill="#e0f2fe"/>
       </svg>`
     },
     echo_shard: {
       name: "Echo Shard",
-      desc: "Deep Dark resonant crystal. Drops from Ancient Cities and Random Tank Mobs.",
+      desc: "Found in Ancient Cities, Tank Mob rare drops (45%-55%), and Slop Drops (75%).",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M17 4l7 8-4 15-9 1-4-11 10-13Z" fill="#0d4f5c" stroke="#3bc9db" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M16 8l4 6-3 9-5-5 4-10Z" fill="#22b8cf" fill-opacity="0.55"/>
+        <path d="M17 4l7 8-4 15-9 1-4-11 10-13Z" fill="#0d4f5c" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 8l4 6-3 9-5-5 4-10Z" fill="#38bdf8" fill-opacity="0.55"/>
       </svg>`
     },
     scout_compass: {
       name: "Scout Compass",
-      desc: "60m cooldown, 3 charges. Pings enemy territory within a ~400-block fuzzy radius.",
+      desc: "3 charges, 60-min cooldown. Gives a fuzzy ~400-block (+/-100) ping toward an enemy claim.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="11.5" fill="#1b1429" stroke="#f0b354" stroke-width="2"/>
-        <circle cx="16" cy="16" r="8" fill="#0e0b16" stroke="#a86bf5" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="11.5" fill="#1b1429" stroke="#f2be66" stroke-width="2"/>
+        <circle cx="16" cy="16" r="8" fill="#0e0b16" stroke="#c084fc" stroke-width="1.4"/>
         <path d="M16 8l3 8-3 8-3-8 3-8Z" fill="#c084fc"/>
-        <path d="M16 8l3 8h-6l3-8Z" fill="#f0b354"/>
+        <path d="M16 8l3 8h-6l3-8Z" fill="#f2be66"/>
         <circle cx="16" cy="16" r="2" fill="#fff"/>
       </svg>`
     },
-    wool: {
-      name: "Wool (Any Color)",
-      desc: "Soft cushioning outer ring for crafting Elevator Blocks.",
+    white_wool: {
+      name: "White Wool",
+      desc: "Outer ring ingredient (8x White Wool) required to craft Elevator Blocks.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
         <rect x="4" y="4" width="24" height="24" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.6"/>
         <path d="M9 11h5M18 11h5M11 16h10M9 21h6M18 21h5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
@@ -111,33 +111,33 @@
     },
     ender_pearl: {
       name: "Ender Pearl",
-      desc: "Teleportation core powering vertical Elevator Block travel.",
+      desc: "Teleportation core at the center of the Elevator Block recipe.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="10.5" fill="#0d5c54" stroke="#3fb984" stroke-width="1.8"/>
-        <circle cx="13" cy="12" r="3.5" fill="#6ee7b7" fill-opacity="0.65"/>
+        <circle cx="16" cy="16" r="10.5" fill="#0d5c54" stroke="#4ade80" stroke-width="1.8"/>
+        <circle cx="13" cy="12" r="3.5" fill="#86efac" fill-opacity="0.65"/>
         <circle cx="18" cy="18" r="2.5" fill="#062e2a"/>
       </svg>`
     },
     elevator_block: {
       name: "Elevator Block",
-      desc: "Craft yields 2x blocks. Jump to go up, Sneak to go down. Faction-locked.",
+      desc: "Yields 2x blocks. Jump = Up, Sneak = Down (up to 64 blocks). Faction & ally locked in claims.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="4" y="4" width="24" height="24" rx="4" fill="#18272b" stroke="#3fb984" stroke-width="2"/>
-        <path d="M16 9l5 5h-3.2v4H21l-5 5-5-5h3.2v-4H11l5-5Z" fill="#6ee7b7"/>
+        <rect x="4" y="4" width="24" height="24" rx="4" fill="#162825" stroke="#4ade80" stroke-width="2"/>
+        <path d="M16 9l5 5h-3.2v4H21l-5 5-5-5h3.2v-4H11l5-5Z" fill="#86efac"/>
       </svg>`
     },
     sculk_sensor: {
       name: "Sculk Sensor",
-      desc: "Vibration detector at the heart of the Stealth Watchstone.",
+      desc: "Center vibration detector for the Stealth Watchstone.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="4" y="16" width="24" height="11" rx="2" fill="#0c2f3a" stroke="#22b8cf" stroke-width="1.6"/>
-        <path d="M9 16l-2-8M14 16l-1-9M18 16l1-9M23 16l2-8" stroke="#3bc9db" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="16" cy="21.5" r="2.2" fill="#6ee7b7"/>
+        <rect x="4" y="16" width="24" height="11" rx="2" fill="#0c2f3a" stroke="#38bdf8" stroke-width="1.6"/>
+        <path d="M9 16l-2-8M14 16l-1-9M18 16l1-9M23 16l2-8" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="21.5" r="2.2" fill="#86efac"/>
       </svg>`
     },
     amethyst_shard: {
       name: "Amethyst Shard",
-      desc: "Resonant crystal cluster used to focus perimeter alerts.",
+      desc: "Placed on the 4 cardinal sides (N/S/E/W) around the Sculk Sensor.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M16 4l7 10-3 13H12L9 14l7-10Z" fill="#8b4de8" stroke="#d8b4fe" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M16 4l2 12-2 11" stroke="#e9d5ff" stroke-opacity="0.65" stroke-width="1.3"/>
@@ -145,240 +145,252 @@
     },
     obsidian: {
       name: "Obsidian",
-      desc: "Dense volcanic anchor casing for the Stealth Watchstone.",
+      desc: "Placed in the 4 corners of the Stealth Watchstone recipe.",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="4" y="4" width="24" height="24" rx="3" fill="#181226" stroke="#5b4384" stroke-width="1.8"/>
-        <path d="M9 10l4 3-2 6M22 9l-3 5 3 7M13 22l5-3" stroke="#7c5bb5" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#181226" stroke="#6d529e" stroke-width="1.8"/>
+        <path d="M9 10l4 3-2 6M22 9l-3 5 3 7M13 22l5-3" stroke="#8b6cc4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
       </svg>`
     },
     stealth_watchstone: {
       name: "Stealth Watchstone",
-      desc: "Quiet online-owner perimeter alarm. Alerts faction owners silently without tipping off raiders.",
+      desc: "Silently alerts online faction members when an outsider enters within 10 blocks (60s cooldown).",
       svg: `<svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="4" y="4" width="24" height="24" rx="5" fill="#181326" stroke="#a86bf5" stroke-width="2"/>
-        <circle cx="16" cy="16" r="7.5" fill="#0d2a33" stroke="#c495ff" stroke-width="1.5"/>
-        <circle cx="16" cy="16" r="3" fill="#3bc9db"/>
-        <path d="M16 6v2M16 24v2M6 16h2M24 16h2" stroke="#f0b354" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="4" y="4" width="24" height="24" rx="5" fill="#161428" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="16" cy="16" r="7.5" fill="#0d2a33" stroke="#c084fc" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="3" fill="#38bdf8"/>
+        <path d="M16 6v2M16 24v2M6 16h2M24 16h2" stroke="#f2be66" stroke-width="1.8" stroke-linecap="round"/>
       </svg>`
     }
   };
 
   /* ------------------------------------------------------------------------
-     Custom Recipes Dataset
+     Custom Recipes Dataset (Exact values from config.yml & CustomItemService)
      ------------------------------------------------------------------------ */
   const RECIPES = {
     "compressed-tnt": {
       title: "Compressed TNT",
-      badgeText: "Tier 1 • Breach Chain",
-      badgeClass: "badge-copper",
-      isBreachChain: true,
+      tagText: "Tier 1 • Breach Chain",
+      tagClass: "kicker-copper",
       grid: [
         "tnt", "tnt", "tnt",
         "tnt", "tnt", "tnt",
         "tnt", "tnt", "tnt"
       ],
       output: { item: "compressed_tnt", count: 1 },
-      summary: "The first step of the 3-tier Breach TNT progression. Compacts 9 standard TNT into a dense siege component—also dropped directly by Random Tank Mobs outside the SafeZone.",
+      summary: "Step 1 of the 3-tier Breach TNT crafting chain. Compresses 9 regular TNT into 1 crafting component (also drops directly from Tank Mobs and Slop Drops).",
       stats: [
-        { label: "TNT Equivalent", value: "9x Standard TNT" },
-        { label: "Chain Role", value: "Tier 1 Component" },
-        { label: "Mob Shortcut", value: "Drops from Tank Mobs" },
-        { label: "Next Upgrade", value: "9x -> Double-Compressed" }
+        { label: "TNT Value", value: "9 TNT" },
+        { label: "Can Place?", value: "No (crafting only)" },
+        { label: "Mob / Drop Shortcut", value: "Tank Mobs & Slop Drops" },
+        { label: "Next Tier", value: "9x -> Double-Compressed" }
       ],
       materials: [
-        { qty: "9x", name: "TNT" }
+        "9x Standard TNT (45 Gunpowder + 36 Sand)"
       ],
-      rulesHeading: "Progression Notes",
-      rules: [
-        "Fill all <strong>9 crafting slots</strong> with standard TNT to forge 1x Compressed TNT.",
-        "Hunting <strong>Slop Titans, Iron Behemoths, or Nether Colossi</strong> lets your faction skip gunpowder farming by looting Compressed TNT directly.",
-        "Combine <strong>9x Compressed TNT</strong> in a crafting table to produce Tier 2 Double-Compressed TNT (81 TNT)."
+      howtoHeading: "How to Use It",
+      howto: [
+        "Fill all 9 slots of a Crafting Table with regular <strong>TNT</strong> to make 1x Compressed TNT.",
+        "Do not try to place or dispense it—it is strictly an intermediate crafting item.",
+        "Want to skip gunpowder farming? Hunt <strong>Tank Mobs</strong> (25%–35% drop) or contest <strong>Slop Drops</strong> (45% drop) for ready-made Compressed TNT.",
+        "Save up <strong>9x Compressed TNT</strong> to craft Tier 2 Double-Compressed TNT."
       ]
     },
     "double-compressed-tnt": {
       title: "Double-Compressed TNT",
-      badgeText: "Tier 2 • Breach Chain",
-      badgeClass: "badge-copper",
-      isBreachChain: true,
+      tagText: "Tier 2 • Breach Chain",
+      tagClass: "kicker-copper",
       grid: [
         "compressed_tnt", "compressed_tnt", "compressed_tnt",
         "compressed_tnt", "compressed_tnt", "compressed_tnt",
         "compressed_tnt", "compressed_tnt", "compressed_tnt"
       ],
       output: { item: "double_compressed_tnt", count: 1 },
-      summary: "Packs 9 Compressed TNT blocks—81 standard TNT total—into an ultra-dense volatile casing. Four of these form the explosive core of a Breach TNT.",
+      summary: "Step 2 of the Breach TNT chain, packing 81 standard TNT into a single high-density block. Four of these power one Breach TNT.",
       stats: [
-        { label: "TNT Equivalent", value: "81x Standard TNT" },
-        { label: "Chain Role", value: "Tier 2 Component" },
-        { label: "Compressed Needed", value: "9x Compressed TNT" },
-        { label: "Next Upgrade", value: "4x + Netherite + Star" }
+        { label: "TNT Value", value: "81 TNT" },
+        { label: "Can Place?", value: "No (crafting only)" },
+        { label: "Raw Gunpowder", value: "405 Gunpowder" },
+        { label: "Next Tier", value: "4x + 4 Netherite + 1 Star" }
       ],
       materials: [
-        { qty: "9x", name: "Compressed TNT" },
-        { qty: "81x", name: "Total Raw TNT" }
+        "9x Compressed TNT",
+        "81x Raw TNT total"
       ],
-      rulesHeading: "Progression Notes",
-      rules: [
-        "Requires <strong>9x Compressed TNT</strong> across the full 3&times;3 grid (<strong>81 TNT</strong> equivalent).",
-        "Store Double-Compressed TNT inside protected claims—losing a raid stash sets a rival faction up for a Breach TNT.",
-        "Pair <strong>4x Double-Compressed TNT</strong> with <strong>4x Netherite Ingots</strong> and <strong>1x Nether Star</strong> to craft Breach TNT."
+      howtoHeading: "How to Use It",
+      howto: [
+        "Fill all 9 slots of a Crafting Table with <strong>Compressed TNT</strong> (regular TNT won't work).",
+        "Store Double-Compressed TNT deep inside a Core basement vault—it represents 81 TNT per block.",
+        "Combine <strong>4x Double-Compressed TNT</strong> with <strong>4x Netherite Ingots</strong> and <strong>1x Nether Star</strong> to forge Breach TNT."
       ]
     },
     "breach-tnt": {
       title: "Breach TNT",
-      badgeText: "Tier 3 • Volatile Siege",
-      badgeClass: "badge-crimson",
-      isBreachChain: true,
+      tagText: "Tier 3 • Volatile Siege",
+      tagClass: "kicker-crimson",
       grid: [
         "netherite_ingot", "double_compressed_tnt", "netherite_ingot",
         "double_compressed_tnt", "nether_star", "double_compressed_tnt",
         "netherite_ingot", "double_compressed_tnt", "netherite_ingot"
       ],
       output: { item: "breach_tnt", count: 1 },
-      summary: "The apex siege explosive of SlopFactions, condensing 324 TNT, 4 Netherite Ingots, and a Nether Star into a high-stakes breach charge with counterplay for both raiders and defenders.",
+      summary: "The server's ultimate siege charge: 324 TNT, 4 Netherite Ingots, and a Nether Star condensed into a 28 HP blast that locks wall healing for 5 full minutes.",
       stats: [
-        { label: "Total Explosive", value: "324x TNT Equivalent" },
-        { label: "Block Damage", value: "28 HP Siege Blast" },
-        { label: "Fuse / Defuse", value: "8s (Shears Defusable)" },
-        { label: "Regen Lockout", value: "5-Min Suppression" }
+        { label: "Total Explosive", value: "324 TNT" },
+        { label: "Wall Damage", value: "28 HP (3.5b radius)" },
+        { label: "Regen Lockout", value: "5 min (5.0b radius)" },
+        { label: "Fuse / Counter", value: "8s (Shears defusable)" }
       ],
       materials: [
-        { qty: "4x", name: "Double-Compressed TNT (324 TNT)" },
-        { qty: "4x", name: "Netherite Ingot" },
-        { qty: "1x", name: "Nether Star" }
+        "4x Double-Compressed TNT (324 TNT)",
+        "4x Netherite Ingots",
+        "1x Nether Star",
+        "1x Fire Charge (to prime)"
       ],
-      rulesHeading: "Volatile Breach TNT Rules",
-      rules: [
-        "<strong>Fire Charge Prime:</strong> Must be primed deliberately using a <strong>Fire Charge</strong>.",
-        "<strong>8-Second Defusable Fuse:</strong> Once primed, Breach TNT ticks for <strong>8 seconds</strong>—defenders can rush in and defuse it with <strong>Shears</strong>!",
-        "<strong>Arrow Instant Detonation:</strong> Shooting a primed Breach TNT with an <strong>arrow</strong> triggers immediate detonation—protect the charge or snipe it early.",
-        "<strong>28 HP + 5-Min Regen Suppression:</strong> Deals <strong>28 HP</strong> block damage (obliterating 15 HP Standard walls and cracking 30 HP Cores) while suppressing block regeneration for <strong>5 full minutes</strong>."
+      howtoHeading: "How to Use It",
+      howto: [
+        "Check that the target faction is <strong>online</strong> (or inside its 20m logout grace) and place Breach TNT on a <strong>completely dry block</strong>—detonating in water deals 0 HP.",
+        "Right-click it with a <strong>Fire Charge</strong> to prime (Flint &amp; Steel, Redstone, and Dispensers do not work).",
+        "Guard the <strong>8-second fuse</strong>! Defenders can right-click/punch it with <strong>Shears</strong> to defuse and steal your Breach TNT.",
+        "Need an instant boom? Shoot the primed Breach TNT with an <strong>arrow or projectile</strong> to detonate it immediately."
       ]
     },
     "scout-compass": {
       title: "Scout Compass",
-      badgeText: "Intel & Tracking",
-      badgeClass: "badge-amethyst",
-      isBreachChain: false,
+      tagText: "Intel & Tracking",
+      tagClass: "kicker-purple",
       grid: [
         "netherite_ingot", "nether_star", "netherite_ingot",
         "echo_shard", "recovery_compass", "echo_shard",
         "netherite_ingot", "nether_star", "netherite_ingot"
       ],
       output: { item: "scout_compass", count: 1 },
-      summary: "Enemy claims are invisible on SlopFactions—so the Scout Compass is your premier recon tool. It narrows down rival territory without handing you exact coordinates on a silver platter.",
+      summary: "Since enemy claims are invisible on /f map, the Scout Compass is your endgame recon tool—giving a fuzzy directional ping toward rival territory without leaking exact coordinates.",
       stats: [
-        { label: "Cooldown", value: "60 Minutes" },
-        { label: "Durability", value: "3 Charges" },
-        { label: "Ping Accuracy", value: "~400-Block Fuzzy Ping" },
-        { label: "Key Drop Source", value: "Echo Shards (Tank Mobs)" }
+        { label: "Charges", value: "3 Uses (breaks empty)" },
+        { label: "Cooldown", value: "60 Minutes (3,600s)" },
+        { label: "Accuracy", value: "~400b offset (+/-100b)" },
+        { label: "Key Reagent", value: "2x Echo Shards" }
       ],
       materials: [
-        { qty: "1x", name: "Recovery Compass" },
-        { qty: "4x", name: "Netherite Ingot" },
-        { qty: "2x", name: "Nether Star" },
-        { qty: "2x", name: "Echo Shard" }
+        "1x Recovery Compass",
+        "4x Netherite Ingots",
+        "2x Nether Stars",
+        "2x Echo Shards"
       ],
-      rulesHeading: "Recon & Tracking Mechanics",
-      rules: [
-        "<strong>~400-Block Fuzzy Ping:</strong> Points toward a general ~400-block zone around enemy territory—you still have to scout the terrain with your eyes.",
-        "<strong>3 Charges Total:</strong> Each Scout Compass holds <strong>3 uses</strong> before breaking, making every ping a strategic decision.",
-        "<strong>60-Minute Cooldown:</strong> Prevents spam-scanning the 6,000-block world and keeps stealth bases viable.",
-        "Farm <strong>Echo Shards</strong> from Random Tank Mobs outside the SafeZone to fund your faction's recon kit."
+      howtoHeading: "How to Use It",
+      howto: [
+        "Hold the Scout Compass in the Overworld and <strong>right-click</strong> to spend 1 of its 3 charges.",
+        "It returns a fuzzy direction/zone offset by roughly <strong>400 blocks (&plusmn;100)</strong> around an enemy claim.",
+        "Travel into that region and scout manually for hidden terrain tells, builds, or smoke.",
+        "Plan each ping carefully—the compass has a <strong>60-minute cooldown</strong> and is consumed once all 3 charges run out."
       ]
     },
     "elevator-block": {
       title: "Elevator Block",
-      badgeText: "Base Mobility",
-      badgeClass: "badge-emerald",
-      isBreachChain: false,
+      tagText: "Base Mobility",
+      tagClass: "kicker-green",
       grid: [
-        "wool", "wool", "wool",
-        "wool", "ender_pearl", "wool",
-        "wool", "wool", "wool"
+        "white_wool", "white_wool", "white_wool",
+        "white_wool", "ender_pearl", "white_wool",
+        "white_wool", "white_wool", "white_wool"
       ],
       output: { item: "elevator_block", count: 2 },
-      summary: "Clean, redstone-free vertical travel for multi-story cottages, underground vaults, and secret bunkers. Crafted in pairs and automatically locked to your faction.",
+      summary: "Clean vertical teleportation with zero redstone—perfect for multi-story houses and secret underground vaults with no staircases.",
       stats: [
-        { label: "Craft Output", value: "2x Elevator Blocks" },
-        { label: "Ascend", value: "Press Jump (Space)" },
-        { label: "Descend", value: "Press Sneak (Shift)" },
-        { label: "Security", value: "Faction-Locked" }
+        { label: "Craft Yield", value: "2x Elevator Blocks" },
+        { label: "Max Vertical Gap", value: "64 Blocks" },
+        { label: "Controls", value: "Jump = Up, Sneak = Down" },
+        { label: "Access Control", value: "Faction & Ally Locked" }
       ],
       materials: [
-        { qty: "8x", name: "Wool (Any Color)" },
-        { qty: "1x", name: "Ender Pearl" }
+        "8x White Wool",
+        "1x Ender Pearl"
       ],
-      rulesHeading: "Placement & Security Rules",
-      rules: [
-        "<strong>Vertical Alignment:</strong> Place two or more Elevator Blocks along the same X/Z column to link floors instantaneously.",
-        "<strong>Jump Up / Sneak Down:</strong> Stand on an elevator and tap <strong>Jump</strong> to warp up, or <strong>Sneak</strong> to drop down a floor.",
-        "<strong>Faction-Locked:</strong> Only members of your faction can activate your claimed elevators—raiders cannot hijack your shafts."
+      howtoHeading: "How to Use It",
+      howto: [
+        "Craft a pair using <strong>White Wool</strong> (must be white!) surrounding 1 Ender Pearl.",
+        "Place one Elevator Block on your upper floor and the second directly below it on the <strong>exact same X and Z coordinates</strong> (up to <strong>64 blocks</strong> apart).",
+        "Stand on the block and press <strong>Jump (Space)</strong> to warp up, or <strong>Sneak (Shift)</strong> to drop down.",
+        "Inside faction claims, only your <strong>faction members and allies</strong> can ride it—raiders are locked out."
       ]
     },
     "stealth-watchstone": {
       title: "Stealth Watchstone",
-      badgeText: "Perimeter Defense",
-      badgeClass: "badge-amethyst",
-      isBreachChain: false,
+      tagText: "Perimeter Defense",
+      tagClass: "kicker-aqua",
       grid: [
         "obsidian", "amethyst_shard", "obsidian",
         "amethyst_shard", "sculk_sensor", "amethyst_shard",
         "obsidian", "amethyst_shard", "obsidian"
       ],
       output: { item: "stealth_watchstone", count: 1 },
-      summary: "A silent perimeter sentry hidden inside your walls or garden. Detects encroaching outsiders and quietly notifies online faction owners so you can ambush raiders on Home Turf.",
+      summary: "Your counter to Silent Raids. Quietly scans for intruders near your base and alerts online faction members without making a sound to the raider.",
       stats: [
-        { label: "Alert Mode", value: "Quiet Owner Ping" },
-        { label: "Trigger", value: "Perimeter Intrusion" },
-        { label: "Recipient", value: "Online Faction Owners" },
-        { label: "Synergy", value: "Pairs w/ Home Turf 92% DR" }
+        { label: "Detection Radius", value: "10 Blocks (3D)" },
+        { label: "Alert Cooldown", value: "60s per intruder" },
+        { label: "Placement", value: "Own mature claim only" },
+        { label: "Ignores", value: "Faction members & Allies" }
       ],
       materials: [
-        { qty: "1x", name: "Sculk Sensor" },
-        { qty: "4x", name: "Amethyst Shard" },
-        { qty: "4x", name: "Obsidian" }
+        "1x Sculk Sensor",
+        "4x Amethyst Shards",
+        "4x Obsidian"
       ],
-      rulesHeading: "Silent Alarm Mechanics",
-      rules: [
-        "<strong>Quiet Perimeter Alarm:</strong> Discreetly alerts <strong>online faction owners</strong> when an outsider trips the perimeter—no loud sirens that tip off the intruder.",
-        "<strong>Home Turf Ambush:</strong> Use the early warning to warp home with <code>/f home</code> and leverage your <strong>92% Home Turf damage reduction</strong> + Shears to shut down Breach TNT.",
-        "Tuck Watchstones behind floors, hedges, or attic walls for maximum stealth."
+      howtoHeading: "How to Use It",
+      howto: [
+        "Wait until your chunk finishes its <strong>10-minute claim warmup</strong>—Watchstones can only be placed inside your own mature claim.",
+        "Hide it inside a chimney, under floorboards, or beneath trees/rocks in your outer claim ring (never on an exposed wall).",
+        "Whenever a non-member/non-ally walks within <strong>10 blocks</strong>, all online faction members get a quiet chat alert with exact coordinates.",
+        "Immediately run <code>/f home</code>, grab <strong>Shears</strong>, and defend inside your Core chunk!"
       ]
     }
   };
 
   /* ------------------------------------------------------------------------
-     Command Reference Dataset
+     Command Cheatsheet Dataset (Verified against plugin.yml & Discord /mc)
      ------------------------------------------------------------------------ */
   const COMMANDS = [
+    // Discord (/mc)
+    { cmd: "/mc start", category: "discord", label: "Discord", desc: "Start the SlopFactions server on-demand from Discord." },
+    { cmd: "/mc status", category: "discord", label: "Discord", desc: "Check whether the server is online, starting, or stopped." },
+    { cmd: "/mc stop", category: "discord", label: "Discord", desc: "Gracefully stop the server from Discord when everyone is done playing." },
+
     // Factions (/f)
-    { cmd: "/f create <name>", category: "factions", label: "Factions", desc: "Found a new faction with your friends." },
-    { cmd: "/f claim", category: "factions", label: "Factions", desc: "Claim your current chunk (invisible to enemies; 10-min warmup & anti-radar buffer apply)." },
-    { cmd: "/f unclaim", category: "factions", label: "Factions", desc: "Release your claim on the current chunk." },
-    { cmd: "/f invite <player>", category: "factions", label: "Factions", desc: "Invite a friend to join your faction." },
-    { cmd: "/f join <faction>", category: "factions", label: "Factions", desc: "Accept an invitation and join a faction." },
-    { cmd: "/f sethome", category: "factions", label: "Factions", desc: "Set your faction's shared rally point inside claimed land." },
-    { cmd: "/f home", category: "factions", label: "Factions", desc: "Teleport straight to your faction home—ideal when a Watchstone pings!" },
-    { cmd: "/f info [faction]", category: "factions", label: "Factions", desc: "View faction roster, status, and claim overview." },
+    { cmd: "/f create <name>", category: "factions", label: "Factions", desc: "Create a new faction (3–16 letters, numbers, or underscores)." },
+    { cmd: "/f invite <player>", category: "factions", label: "Factions", desc: "Invite a friend to your faction (Officers & Leader)." },
+    { cmd: "/f join <faction>", category: "factions", label: "Factions", desc: "Accept an invite and join a faction." },
     { cmd: "/f leave", category: "factions", label: "Factions", desc: "Leave your current faction." },
+    { cmd: "/f disband", category: "factions", label: "Factions", desc: "Permanently disband your faction and unclaim all chunks (Leader only)." },
+    { cmd: "/f claim", category: "factions", label: "Factions", desc: "Claim your current chunk (10m warmup, within 2 chunks of own claims, 3-chunk enemy buffer)." },
+    { cmd: "/f core", category: "factions", label: "Factions", desc: "Toggle your current claimed chunk between Standard and Core/Citadel (max 4, 2x wall HP, 97% DR, 0 extra power)." },
+    { cmd: "/f citadel", category: "factions", label: "Factions", desc: "Alias for /f core — upgrades or downgrades the chunk you're standing in." },
+    { cmd: "/f unclaim", category: "factions", label: "Factions", desc: "Unclaim the chunk you are standing in (or cancel its pending warmup)." },
+    { cmd: "/f unclaimall", category: "factions", label: "Factions", desc: "Unclaim every chunk owned by your faction (Leader only)." },
+    { cmd: "/f sethome", category: "factions", label: "Factions", desc: "Set your faction's shared home inside a claim (auto-upgrades that chunk to Core if under 4)." },
+    { cmd: "/f home", category: "factions", label: "Factions", desc: "Teleport to your faction home (15s stand-still warmup, 5-min cooldown)." },
+    { cmd: "/f map", category: "factions", label: "Factions", desc: "Show nearby own (+ Standard, # Core), Ally (A), and SafeZone (S) chunks. Enemy claims stay hidden (-)." },
+    { cmd: "/f info [faction]", category: "factions", label: "Factions", desc: "View faction power, claims, Core count, allies, members, and raidable status." },
+    { cmd: "/f power [player]", category: "factions", label: "Factions", desc: "Check your power (or another player's) out of 20.0 max." },
+    { cmd: "/f list", category: "factions", label: "Factions", desc: "List all factions on the server with member, claim, and power counts." },
+    { cmd: "/f ally <faction>", category: "factions", label: "Factions", desc: "Request or accept a mutual alliance (allies share Elevators and don't trip Watchstones)." },
+    { cmd: "/f neutral <faction>", category: "factions", label: "Factions", desc: "End an alliance (aliases: /f unally, /f enemy)." },
+    { cmd: "/f promote <player>", category: "factions", label: "Factions", desc: "Promote a Member to Officer, or transfer leadership from Officer to Leader." },
+    { cmd: "/f demote <player>", category: "factions", label: "Factions", desc: "Demote an Officer back to Member (Leader only)." },
+    { cmd: "/f kick <player>", category: "factions", label: "Factions", desc: "Remove a member from your faction." },
 
-    // Homes (/sethome, /home)
-    { cmd: "/sethome [name]", category: "homes", label: "Homes", desc: "Save your personal home warp point." },
-    { cmd: "/home [name]", category: "homes", label: "Homes", desc: "Teleport back to your saved personal home." },
-    { cmd: "/delhome [name]", category: "homes", label: "Homes", desc: "Delete an old personal home marker." },
+    // Personal Homes
+    { cmd: "/sethome [name]", category: "homes", label: "Homes", desc: "Save a personal home (up to 3 total; blocked inside enemy claims)." },
+    { cmd: "/home [name]", category: "homes", label: "Homes", desc: "Teleport to your personal home (10s stand-still warmup, 2-min cooldown)." },
+    { cmd: "/homes", category: "homes", label: "Homes", desc: "List all of your saved personal homes." },
+    { cmd: "/delhome [name]", category: "homes", label: "Homes", desc: "Delete one of your saved personal homes." },
 
-    // Economy & Bounties (/shop, /bal, /pay, /bounty)
-    { cmd: "/shop", category: "economy", label: "Economy", desc: "Open the SlopFactions server shop to spend or earn SlopCoins." },
-    { cmd: "/bal [player]", category: "economy", label: "Economy", desc: "Check your current SlopCoins balance (or another player's)." },
-    { cmd: "/pay <player> <amount>", category: "economy", label: "Economy", desc: "Send SlopCoins directly to a friend or trading partner." },
-    { cmd: "/bounty", category: "economy", label: "Economy", desc: "Browse active player bounties posted across the server." },
-    { cmd: "/bounty set <player> <amount>", category: "economy", label: "Economy", desc: "Place a SlopCoins bounty on a rival's head." },
-
-    // Discord Server Controls
-    { cmd: "/start", category: "discord", label: "Discord", desc: "Run in Discord to boot up the Paper 26.4.1 server on demand." },
-    { cmd: "/stop", category: "discord", label: "Discord", desc: "Run in Discord to gracefully shut down the server when nobody is playing." },
-    { cmd: "/status", category: "discord", label: "Discord", desc: "Run in Discord to inspect live server status, uptime, and online players." }
+    // Economy & Bounties
+    { cmd: "/shop", category: "economy", label: "Economy", desc: "Open the SlopFactions Market GUI (Building, Redstone, Farm/Ore, Rare Raid Mats)." },
+    { cmd: "/bal [player]", category: "economy", label: "Economy", desc: "Check your SlopCoins balance or another player's (alias: /balance)." },
+    { cmd: "/pay <player> <amount>", category: "economy", label: "Economy", desc: "Send SlopCoins directly to another player." },
+    { cmd: "/bounty set <player> <amount>", category: "economy", label: "Economy", desc: "Post a SlopCoins bounty on a player (min $10). Killer earns cash + Trophy Head." },
+    { cmd: "/bounty list", category: "economy", label: "Economy", desc: "List all active bounties across the server." },
+    { cmd: "/bounty check <player>", category: "economy", label: "Economy", desc: "Check whether a specific player has an active bounty." }
   ];
 
   /* ------------------------------------------------------------------------
@@ -387,13 +399,13 @@
   const recipeTabsEl = document.getElementById("recipe-tabs");
   const breachChainBarEl = document.getElementById("breach-chain-bar");
   const craftingGridEl = document.getElementById("crafting-grid");
-  const recipeCategoryBadgeEl = document.getElementById("recipe-category-badge");
+  const recipeTagEl = document.getElementById("recipe-tag");
   const recipeTitleEl = document.getElementById("recipe-title");
   const recipeSummaryEl = document.getElementById("recipe-summary");
   const recipeStatsEl = document.getElementById("recipe-stats");
-  const recipeRulesHeadingEl = document.getElementById("recipe-rules-heading");
-  const recipeRulesListEl = document.getElementById("recipe-rules-list");
-  const recipeRawMaterialsEl = document.getElementById("recipe-raw-materials");
+  const recipeMaterialsEl = document.getElementById("recipe-materials");
+  const recipeHowtoHeadingEl = document.getElementById("recipe-howto-heading");
+  const recipeHowtoListEl = document.getElementById("recipe-howto-list");
   const slotInspectorEl = document.getElementById("slot-inspector");
   const tooltipEl = document.getElementById("craft-tooltip");
 
@@ -422,7 +434,7 @@
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(function () {
       toastEl.hidden = true;
-    }, 2200);
+    }, 2000);
   }
 
   function copyToClipboard(text) {
@@ -454,7 +466,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Tooltip & Slot Inspection
+     Tooltip & Slot Inspector
      ------------------------------------------------------------------------ */
   function showTooltip(item, x, y) {
     if (!tooltipEl || !item) return;
@@ -504,18 +516,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     Render 3x3 Crafting Recipe Viewer
+     Render 3x3 Crafting Workbench
      ------------------------------------------------------------------------ */
   function selectRecipe(recipeId) {
-    const outEl = document.getElementById("crafting-output");
-    if (outEl) {
-      renderRecipeWithOutput(recipeId, outEl);
-    }
-  }
-
-  function renderRecipeWithOutput(recipeId, outEl) {
     const recipe = RECIPES[recipeId];
-    if (!recipe) return;
+    const outEl = document.getElementById("crafting-output");
+    if (!recipe || !outEl) return;
     activeRecipeId = recipeId;
 
     if (recipeTabsEl) {
@@ -532,62 +538,64 @@
       });
     }
 
-    if (recipeCategoryBadgeEl) {
-      recipeCategoryBadgeEl.textContent = recipe.badgeText;
-      recipeCategoryBadgeEl.className = "badge " + recipe.badgeClass;
+    if (recipeTagEl) {
+      recipeTagEl.textContent = recipe.tagText;
+      recipeTagEl.className = "kicker-pill " + recipe.tagClass;
     }
     if (recipeTitleEl) recipeTitleEl.textContent = recipe.title;
     if (recipeSummaryEl) recipeSummaryEl.textContent = recipe.summary;
-    if (recipeRulesHeadingEl) recipeRulesHeadingEl.textContent = recipe.rulesHeading;
+    if (recipeHowtoHeadingEl) recipeHowtoHeadingEl.textContent = recipe.howtoHeading;
 
     if (craftingGridEl) {
       craftingGridEl.innerHTML = "";
-      recipe.grid.forEach(function (itemKey, index) {
+      recipe.grid.forEach(function (itemKey, idx) {
         const item = ITEMS[itemKey];
         const slot = document.createElement("button");
         slot.type = "button";
         slot.className = "mc-slot";
         slot.setAttribute("role", "gridcell");
-        slot.setAttribute("aria-label", `Slot ${index + 1}: ${item.name}`);
-        const tierBadge = item.tier ? `<span class="slot-tier-pip">${item.tier}</span>` : "";
-        slot.innerHTML = tierBadge + item.svg;
+        slot.setAttribute("aria-label", `Slot ${idx + 1}: ${item.name}`);
+        const tierPip = item.tier ? `<span class="slot-tier-pip">${item.tier}</span>` : "";
+        slot.innerHTML = tierPip + item.svg;
         bindSlotEvents(slot, item);
         craftingGridEl.appendChild(slot);
       });
     }
 
     const outItem = ITEMS[recipe.output.item];
-    const countBadge = recipe.output.count > 1 ? `<span class="slot-count">${recipe.output.count}</span>` : "";
-    const tierBadge = outItem.tier ? `<span class="slot-tier-pip">${outItem.tier}</span>` : "";
+    const countHtml = recipe.output.count > 1 ? `<span class="slot-count">${recipe.output.count}</span>` : "";
+    const tierPip = outItem.tier ? `<span class="slot-tier-pip">${outItem.tier}</span>` : "";
     const freshOut = outEl.cloneNode(false);
     freshOut.id = "crafting-output";
-    freshOut.innerHTML = tierBadge + outItem.svg + countBadge;
+    freshOut.innerHTML = tierPip + outItem.svg + countHtml;
     freshOut.setAttribute("aria-label", `Output: ${recipe.output.count}x ${outItem.name}`);
     outEl.parentNode.replaceChild(freshOut, outEl);
     bindSlotEvents(freshOut, outItem);
     inspectSlot(outItem);
 
-    if (recipeRawMaterialsEl) {
-      recipeRawMaterialsEl.innerHTML = recipe.materials
-        .map(function (m) { return `<li><strong>${m.qty}</strong> ${m.name}</li>`; })
+    if (recipeMaterialsEl) {
+      recipeMaterialsEl.innerHTML = recipe.materials
+        .map(function (m) { return `<li>${m}</li>`; })
         .join("");
     }
 
     if (recipeStatsEl) {
       recipeStatsEl.innerHTML = recipe.stats
-        .map(function (s) { return `<div class="recipe-stat-box"><span>${s.label}</span><strong>${s.value}</strong></div>`; })
+        .map(function (s) {
+          return `<div class="recipe-stat"><dt>${s.label}</dt><dd>${s.value}</dd></div>`;
+        })
         .join("");
     }
 
-    if (recipeRulesListEl) {
-      recipeRulesListEl.innerHTML = recipe.rules
-        .map(function (rule) { return `<li>${rule}</li>`; })
+    if (recipeHowtoListEl) {
+      recipeHowtoListEl.innerHTML = recipe.howto
+        .map(function (step) { return `<li>${step}</li>`; })
         .join("");
     }
   }
 
   /* ------------------------------------------------------------------------
-     Searchable Command Reference
+     Searchable Command Cheatsheet
      ------------------------------------------------------------------------ */
   function escapeHtml(str) {
     return str
@@ -606,8 +614,8 @@
     }
 
     const filtered = COMMANDS.filter(function (entry) {
-      const catOk = activeCommandCategory === "all" || entry.category === activeCommandCategory;
-      if (!catOk) return false;
+      const catMatch = activeCommandCategory === "all" || entry.category === activeCommandCategory;
+      if (!catMatch) return false;
       if (!query) return true;
       return (
         entry.cmd.toLowerCase().includes(query) ||
@@ -638,7 +646,7 @@
               ${safeCmd}
             </button>
           </td>
-          <td><span class="cat-badge cat-${entry.category}">${entry.label}</span></td>
+          <td><span class="cat-tag cat-${entry.category}">${entry.label}</span></td>
           <td>${safeDesc}</td>
         </tr>`;
       })
@@ -646,10 +654,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     Event Wiring & Navigation Highlighting
+     Event Wiring & Scroll Spy
      ------------------------------------------------------------------------ */
   function initEvents() {
-    // Recipe selector tabs
     if (recipeTabsEl) {
       recipeTabsEl.addEventListener("click", function (e) {
         const btn = e.target.closest(".recipe-tab");
@@ -659,7 +666,6 @@
       });
     }
 
-    // Breach chain stepper
     if (breachChainBarEl) {
       breachChainBarEl.addEventListener("click", function (e) {
         const btn = e.target.closest(".chain-step");
@@ -669,10 +675,10 @@
       });
     }
 
-    // Command search & clear
     if (commandSearchEl) {
       commandSearchEl.addEventListener("input", renderCommands);
     }
+
     if (commandClearBtnEl) {
       commandClearBtnEl.addEventListener("click", function () {
         if (commandSearchEl) {
@@ -683,28 +689,25 @@
       });
     }
 
-    // Command category filters
     if (commandFiltersEl) {
       commandFiltersEl.addEventListener("click", function (e) {
-        const btn = e.target.closest(".filter-pill");
+        const btn = e.target.closest(".filter-btn");
         if (!btn || !btn.dataset.category) return;
         activeCommandCategory = btn.dataset.category;
-        commandFiltersEl.querySelectorAll(".filter-pill").forEach(function (pill) {
-          pill.classList.toggle("active", pill === btn);
+        commandFiltersEl.querySelectorAll(".filter-btn").forEach(function (el) {
+          el.classList.toggle("active", el === btn);
         });
         renderCommands();
       });
     }
 
-    // Global click-to-copy for Discord chips & command table buttons
     document.addEventListener("click", function (e) {
-      const copyTarget = e.target.closest("[data-copy]");
-      if (copyTarget) {
-        copyToClipboard(copyTarget.getAttribute("data-copy"));
+      const target = e.target.closest("[data-copy]");
+      if (target) {
+        copyToClipboard(target.getAttribute("data-copy"));
       }
     });
 
-    // Mobile navigation drawer
     if (mobileNavToggleEl && navLinksEl) {
       mobileNavToggleEl.addEventListener("click", function () {
         const isOpen = navLinksEl.classList.toggle("open");
@@ -718,7 +721,6 @@
       });
     }
 
-    // Active nav highlight on scroll
     const navAnchors = Array.from(document.querySelectorAll(".nav-link"));
     const sections = navAnchors
       .map(function (a) { return document.querySelector(a.getAttribute("href")); })
@@ -736,7 +738,7 @@
             }
           });
         },
-        { rootMargin: "-30% 0px -60% 0px" }
+        { rootMargin: "-25% 0px -65% 0px" }
       );
       sections.forEach(function (sec) { observer.observe(sec); });
     }

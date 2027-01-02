@@ -1156,15 +1156,15 @@ window.SLOP_CODEX = {
       },
       jackpots: {
         mining: { chancePct: 8, minReward: 15, maxReward: 65, note: "Natural ores only (no Silk Touch, no player-placed ores)." },
-        fishing: { chancePct: 25, minReward: 20, maxReward: 80, note: "Triggered on valid fishing catches." }
+        fishing: { chancePct: 12, minReward: 15, maxReward: 35, note: "Open-water fishing only (anti-AFK farm check + 45s cooldown)." }
       },
       supplyDrops: {
-        intervalMinutes: 120,
-        minOnlinePlayers: 2,
-        unlockDelaySeconds: 300,
+        intervalMinutes: 30,
+        minOnlinePlayers: 1,
+        unlockDelaySeconds: 180,
         minDistanceFromSpawn: 600,
-        payoutMin: 250,
-        payoutMax: 750,
+        payoutMin: 400,
+        payoutMax: 600,
         summary: "Wilderness Slop Drops spawn every 30 minutes (1+ player online), unlock after 3 minutes so factions can contest them, and guarantee Diamonds, Golden Apples, Iron Blocks, Compressed TNT, $400-$600 SlopCoins, plus 2-3 distinct bonus drops (Netherite Scrap, Echo Shards, Enchanted Gapple, Totem, or a 1.5% Slop Obliterator)."
       },
       bounties: {
@@ -1314,6 +1314,15 @@ window.SLOP_CODEX = {
         { cmd: "Right-click Vehicle (Block of Iron)", desc: "Channel a 4s repair (+50 vehicle condition; works parked or mid-flight)." },
         { cmd: "Left-click in Civic", desc: "Honk the horn while driving." },
         { cmd: "Right-click Wild Dino (Bait / Feast)", desc: "Feed Michelin-Star Slop (3-4x) or The $10,000 Happy Meal (3x) to tame." }
+      ]
+    },
+    {
+      category: "Tavern Games & Wilderness Adventures",
+      items: [
+        { cmd: "/poker [join <buyIn>|start|table|leave]", desc: "Play 2-6 player SlopCoins Texas Hold'em Poker with an interactive 54-slot table GUI and zero-inflation chip cashout." },
+        { cmd: "/flip <player> <amount>", desc: "Challenge an online player to a 50/50 SlopCoins coinflip (/flip accept | /flip decline)." },
+        { cmd: "/smuggle <start|status|cancel>", desc: "Haul a Hot Contraband Crate from Spawn 1,400-2,600b into the wild for $750-$1,500 (requires a rival online; spawns route ambush patrols + fuzzy intercept pings)." },
+        { cmd: "/koth", desc: "Check the active King of the Hill Wilderness Capture Zone (auto-triggers every 45m with 2+ players online; $40/15s + $600 bonus + hostile guardian waves & 50% Tank Mob Boss)." }
       ]
     }
   ],

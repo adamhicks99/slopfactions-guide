@@ -1118,7 +1118,7 @@ window.SLOP_CODEX = {
       maxDailyBonusRevenue: 2500,
       summary: "One deterministic /shop sell item per UTC day pays 2.0× base price with zero diminishing returns (up to $2,500/day per player before falling back to normal diminishing returns)."
     },
-    marketSummary: "The expanded 12-category /shop stocks 250+ items across Building Blocks, Wood & Nature, Nether & End, Wool/Concrete/Glass, Ores & Gems, Farming & Food, Mob Drops & Brewing, Redstone & Contraptions, Combat & Gear, Enchanting & Utility, Rare Raid Materials, and Endgame Prestige Sinks (Elytra, Mace, Beacon, Shulker Box, Totems, Tridents, Netherite Upgrades, Armor Trims). All listings enforce strict anti-arbitrage exploit protection (buy prices strictly exceed sell prices across raw, smelted, and crafted conversions). TNT, Breach TNT, Scout Compass, Spawners, and Reinforced Deepslate remain strictly excluded.",
+    marketSummary: "The expanded 12-category /shop stocks 250+ items across Building Blocks, Wood & Nature, Nether & End, Wool/Concrete/Glass, Ores & Gems, Farming & Food, Mob Drops & Brewing, Redstone & Contraptions, Combat & Gear, Enchanting & Utility, Rare Raid Materials, and Endgame Prestige Sinks (Mace, Beacon, Shulker Box, Totems, Tridents, Netherite Upgrades, Armor Trims). All listings enforce strict anti-arbitrage exploit protection (buy prices strictly exceed sell prices across raw, smelted, and crafted conversions). Elytras (banned server-wide so Bush Planes rule the skies), TNT, Breach TNT, Scout Compass, Spawners, and Reinforced Deepslate remain strictly excluded.",
     slopflation: {
       enabled: true,
       walletBuffer: 500,

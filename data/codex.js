@@ -1165,7 +1165,7 @@ window.SLOP_CODEX = {
         minDistanceFromSpawn: 600,
         payoutMin: 250,
         payoutMax: 750,
-        summary: "Wilderness Slop Drops spawn every 2 hours (2+ players online), unlock after 5 minutes, and drop $250-$750 plus high-tier loot (including a 1.5% chance for The Slop Obliterator)."
+        summary: "Wilderness Slop Drops spawn every 30 minutes (1+ player online), unlock after 3 minutes so factions can contest them, and guarantee Diamonds, Golden Apples, Iron Blocks, Compressed TNT, $400-$600 SlopCoins, plus 2-3 distinct bonus drops (Netherite Scrap, Echo Shards, Enchanted Gapple, Totem, or a 1.5% Slop Obliterator)."
       },
       bounties: {
         minAmount: 10,

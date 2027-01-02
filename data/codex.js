@@ -1299,7 +1299,9 @@ window.SLOP_CODEX = {
       category: "Economy",
       items: [
         { cmd: "/shop", desc: "Open the expanded 12-category SlopFactions Market GUI (250+ items with anti-arbitrage exploit protection, endgame sinks, & today's 2x Daily Hot Item; high-value buys & Hot Item sales broadcast server-wide)." },
-        { cmd: "/bal [player]", desc: "Check your SlopCoins balance or another player's balance ($500 wallet buffer; balances above $500 decay 8%/30m via Slopflation unless stored in /f vault). Alias: /balance." },
+        { cmd: "/bal [player]", desc: "Check your wallet & Faction Vault SlopCoins balance or another player's balance ($500 wallet buffer; excess decays 8%/30m via Slopflation after grace period unless stored in /f vault). Alias: /balance." },
+        { cmd: "/baltop", desc: "View the Top 10 richest players by wallet balance plus total server SlopCoins (wallets + Faction Vaults). Aliases: /balancetop, /rich, /moneytop." },
+        { cmd: "/ftop", desc: "View the Top 10 factions ranked by total wealth (Vault + combined member wallets), claims, and power. Also available as /f top." },
         { cmd: "/pay <player> <amount>", desc: "Transfer SlopCoins directly to another player." },
         { cmd: "/contracts", desc: "View your 3 daily SlopCoins contracts and progress (UTC reset, zero diminishing returns). Aliases: /contract, /daily." },
         { cmd: "/challenges", desc: "Open the 54-slot Grand Challenges & World-First Hall of Fame GUI (25 feats across 5 tracks). Aliases: /challenge, /ch, /feats." },

@@ -1115,7 +1115,23 @@ window.SLOP_CODEX = {
     dailyHotItem: {
       enabled: true,
       multiplier: 2.0,
-      summary: "One deterministic /shop sell item per UTC day pays 2.0× base price with zero diminishing returns."
+      maxDailyBonusRevenue: 2500,
+      summary: "One deterministic /shop sell item per UTC day pays 2.0× base price with zero diminishing returns (up to $2,500/day per player before falling back to normal diminishing returns)."
+    },
+    marketSummary: "The expanded 12-category /shop stocks 250+ items across Building Blocks, Wood & Nature, Nether & End, Wool/Concrete/Glass, Ores & Gems, Farming & Food, Mob Drops & Brewing, Redstone & Contraptions, Combat & Gear, Enchanting & Utility, Rare Raid Materials, and Endgame Prestige Sinks (Elytra, Mace, Beacon, Shulker Box, Totems, Tridents, Netherite Upgrades, Armor Trims). All listings enforce strict anti-arbitrage exploit protection (buy prices strictly exceed sell prices across raw, smelted, and crafted conversions). TNT, Breach TNT, Scout Compass, Spawners, and Reinforced Deepslate remain strictly excluded.",
+    slopflation: {
+      enabled: true,
+      walletBuffer: 500,
+      decayRatePct: 8,
+      intervalMinutes: 30,
+      summary: "Slopflation decays liquid personal wallet balances above the $500 safe buffer by 8% every 30 minutes. Spend SlopCoins or store them inside a Physical Faction Vault (/f vault) to shield your wealth from inflation."
+    },
+    factionVault: {
+      command: "/f vault",
+      relocationFeePct: 20,
+      raidLootPct: 75,
+      shieldsFromSlopflation: true,
+      summary: "Each faction can place 1 Physical Faction Vault (Lodestone) inside their claimed territory via /f vault place. SlopCoins stored in the vault are 100% immune to Slopflation, and earnings above the $500 wallet buffer auto-route into a placed vault. Relocating an active vault (/f vault move) incurs a 20% fee (80% banked until re-placed), and enemies who breach the physical vault while defenders are online (or within logout grace) loot 75% of its stored balance."
     },
     diminishingReturns: {
       appliesTo: "Applies only to server /shop selling. Player [Shop] Chest Shops, Daily Contracts, Grand Challenges & World-Firsts, Biome Discovery, Jackpots, Tank Mobs, Bounties, and Slop Drops always pay 100%.",
@@ -1256,6 +1272,7 @@ window.SLOP_CODEX = {
         { cmd: "/f unclaim", desc: "Unclaim the chunk you are standing in." },
         { cmd: "/f unclaimall", desc: "Release every chunk claimed by your faction." },
         { cmd: "/f core", desc: "Toggle Core/Citadel status on your current claim (up to 4 chunks, 2x block HP, 25% DR). Alias: /f citadel." },
+        { cmd: "/f vault [place|deposit <amt|all>|withdraw <amt>|move|info]", desc: "Manage your Physical Faction Vault (Lodestone) inside your claim. Shields SlopCoins from Slopflation ($500 wallet buffer, 8%/30m decay); 20% relocation fee (/f vault move); 75% raid looting if breached." },
         { cmd: "/f ally <faction>", desc: "Propose or accept an alliance with another faction." },
         { cmd: "/f neutral <faction>", desc: "Reset alliance or enemy status with a faction to neutral. Alias: /f unally." },
         { cmd: "/f enemy <faction>", desc: "Declare mutual ENEMY status with a faction (shown on /f info; enemy claims stay hidden on /f map)." },
@@ -1281,8 +1298,8 @@ window.SLOP_CODEX = {
     {
       category: "Economy",
       items: [
-        { cmd: "/shop", desc: "Open the SlopFactions Market GUI (includes today's 2x Daily Hot Item)." },
-        { cmd: "/bal [player]", desc: "Check your SlopCoins balance or another player's balance. Alias: /balance." },
+        { cmd: "/shop", desc: "Open the expanded 12-category SlopFactions Market GUI (250+ items with anti-arbitrage exploit protection, endgame sinks, & today's 2x Daily Hot Item; high-value buys & Hot Item sales broadcast server-wide)." },
+        { cmd: "/bal [player]", desc: "Check your SlopCoins balance or another player's balance ($500 wallet buffer; balances above $500 decay 8%/30m via Slopflation unless stored in /f vault). Alias: /balance." },
         { cmd: "/pay <player> <amount>", desc: "Transfer SlopCoins directly to another player." },
         { cmd: "/contracts", desc: "View your 3 daily SlopCoins contracts and progress (UTC reset, zero diminishing returns). Aliases: /contract, /daily." },
         { cmd: "/challenges", desc: "Open the 54-slot Grand Challenges & World-First Hall of Fame GUI (25 feats across 5 tracks). Aliases: /challenge, /ch, /feats." },
@@ -1319,10 +1336,10 @@ window.SLOP_CODEX = {
     {
       category: "Tavern Games & Wilderness Adventures",
       items: [
-        { cmd: "/poker [join <buyIn>|start|table|leave]", desc: "Play 2-6 player SlopCoins Texas Hold'em Poker with an interactive 54-slot table GUI and zero-inflation chip cashout." },
-        { cmd: "/flip <player> <amount>", desc: "Challenge an online player to a 50/50 SlopCoins coinflip (/flip accept | /flip decline)." },
-        { cmd: "/smuggle <start|status|cancel>", desc: "Haul a Hot Contraband Crate from Spawn 1,400-2,600b into the wild for $750-$1,500 (requires a rival online; spawns route ambush patrols + fuzzy intercept pings)." },
-        { cmd: "/koth", desc: "Check the active King of the Hill Wilderness Capture Zone (auto-triggers every 45m with 2+ players online; $40/15s + $600 bonus + hostile guardian waves & 50% Tank Mob Boss)." }
+        { cmd: "/poker [join <buyIn>|start|table|leave]", desc: "Play 2-6 player SlopCoins Texas Hold'em Poker with an interactive 54-slot table GUI, zero-inflation chip cashout, and server-wide event broadcasts." },
+        { cmd: "/flip <player> <amount>", desc: "Challenge an online player to a 50/50 SlopCoins coinflip (/flip accept | /flip decline) — all challenges, declines, and outcomes broadcast server-wide." },
+        { cmd: "/smuggle <start|status|cancel>", desc: "Haul a Hot Contraband Crate from Spawn 1,400-2,600b into the wild for $750-$1,500 (requires a rival online; spawns route ambush patrols + broadcasts starts, pings, deliveries, interceptions, expirations, and drops)." },
+        { cmd: "/koth", desc: "Check the active King of the Hill Wilderness Capture Zone (auto-triggers every 45m with 2+ players online; $40/15s + $600 bonus + hostile guardian waves, 25%/50%/80% broadcasts, & 50% Tank Mob Boss)." }
       ]
     }
   ],

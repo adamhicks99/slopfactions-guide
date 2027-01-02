@@ -460,31 +460,31 @@ window.SLOP_CODEX = {
       id: "refined_coal",
       name: "Refined Coal",
       category: "vehicles",
-      yield: 1,
+      yield: 2,
       texture: "assets/textures/item/refined_coal.png",
       pdcCustom: true,
-      description: "Compressed from 9 Coal Blocks (81 Coal). Distilled into Slop Gas Cans for vehicles.",
+      description: "Compressed from 4 Coal Blocks (36 Coal -> 2 Refined Coal). Distilled into Slop Gas Cans for vehicles.",
       grid: [
-        "COAL_BLOCK", "COAL_BLOCK", "COAL_BLOCK",
-        "COAL_BLOCK", "COAL_BLOCK", "COAL_BLOCK",
-        "COAL_BLOCK", "COAL_BLOCK", "COAL_BLOCK"
+        null, "COAL_BLOCK", null,
+        "COAL_BLOCK", null, "COAL_BLOCK",
+        null, "COAL_BLOCK", null
       ],
       ingredients: {
         COAL_BLOCK: { label: "Block of Coal", custom: false }
       },
       rawMaterials: [
-        { item: "Coal", count: 81 },
-        { item: "Coal Block (alt)", count: 9 }
+        { item: "Coal", count: 36 },
+        { item: "Coal Block (alt)", count: 4 }
       ]
     },
     {
       id: "gas_can",
       name: "Slop Gas Can",
       category: "vehicles",
-      yield: 1,
+      yield: 2,
       texture: "assets/textures/item/gas_can.png",
       pdcCustom: true,
-      description: "Right-click any vehicle to restore +60.0 fuel. Distilled from 4 Refined Coal (324 raw Coal).",
+      description: "Right-click any vehicle to restore +100.0 fuel. Distilled from 4 Refined Coal (72 raw Coal -> 2 Gas Cans).",
       grid: [
         "IRON_INGOT", "refined_coal", "IRON_INGOT",
         "refined_coal", "BUCKET", "refined_coal",
@@ -496,7 +496,7 @@ window.SLOP_CODEX = {
         BUCKET: { label: "Bucket", custom: false }
       },
       rawMaterials: [
-        { item: "Coal", count: 324 },
+        { item: "Coal", count: 72 },
         { item: "Iron Ingot", count: 4 },
         { item: "Bucket", count: 1 }
       ]
@@ -739,7 +739,7 @@ window.SLOP_CODEX = {
       coalPerRefinedCoal: 81,
       refinedCoalPerGasCan: 4,
       coalBlocksPerGasCan: 36,
-      coalPerGasCan: 324,
+      coalPerGasCan: 36,
       ironIngotsPerGasCan: 4,
       bucketsPerGasCan: 1,
       fuelPerGasCan: 60.0
@@ -753,7 +753,7 @@ window.SLOP_CODEX = {
         "Board: Right-click any part of the vehicle (hull, wings, nose, cockpit, or hood)",
         "Airplane Throttle: Hold W to accelerate, hold S to airbrake, release for cruise hold",
         "Airplane Pitch: Hold Space or look up to take off and climb; look down to descend",
-        "Refuel: Right-click with a Slop Gas Can while parked or seated (+60.0 fuel)",
+        "Refuel: Right-click with a Slop Gas Can while parked or seated (+100.0 fuel)",
         "Condition & Repair: Operation degrades condition (smoke below 35%, breakdown at 0%; airplanes glide safely). Right-click with a Block of Iron (parked or mid-flight) for a 4s repair channel (+50 condition). Condition persists on pickup.",
         "Pickup: Shift+Right-click an empty vehicle with an empty hand (preserves fuel and condition)"
       ]
@@ -765,7 +765,7 @@ window.SLOP_CODEX = {
         role: "All-Terrain Ground Sedan",
         hp: 80,
         maxFuel: 100.0,
-        fuelBurnPerSecond: 0.45,
+        fuelBurnPerSecond: 0.15,
         maxSpeedTicks: 0.52,
         speedBlocksPerSec: 10.4,
         stepHeight: 1.6,
@@ -787,7 +787,7 @@ window.SLOP_CODEX = {
         role: "Long-Range 3D Aircraft",
         hp: 100,
         maxFuel: 120.0,
-        fuelBurnPerSecond: 0.85,
+        fuelBurnPerSecond: 0.25,
         cruiseSpeedTicks: 0.95,
         speedBlocksPerSec: 19.0,
         takeoffSpeed: 0.45,
@@ -932,8 +932,8 @@ window.SLOP_CODEX = {
         weapon: "Heavy Battleaxe (24 Base Melee)",
         buffs: ["Fire Resistance I"],
         spawnWorld: "Overworld (Surface Only)",
-        minDistanceFromSpawn: 600,
-        spawnChance: "0.40%",
+        minDistanceFromSpawn: 520,
+        spawnChance: "2.50%",
         coinReward: 250,
         drops: [
           "1-3x Netherite Scrap (100%)",
@@ -962,8 +962,8 @@ window.SLOP_CODEX = {
         weapon: "Siege Broadsword (22 Base Melee + Strength I)",
         buffs: ["Strength I"],
         spawnWorld: "Overworld (Surface Only)",
-        minDistanceFromSpawn: 750,
-        spawnChance: "0.25%",
+        minDistanceFromSpawn: 560,
+        spawnChance: "1.80%",
         coinReward: 300,
         drops: [
           "3-6x Block of Iron (100%)",
@@ -1310,7 +1310,7 @@ window.SLOP_CODEX = {
       items: [
         { cmd: "Right-click Ground (Vehicle Key)", desc: "Deploy your Grey Honda Civic or Slop Bush Plane." },
         { cmd: "Shift + Right-click Vehicle", desc: "Pick up an empty vehicle into your inventory (fuel and condition preserved)." },
-        { cmd: "Right-click Vehicle (Slop Gas Can)", desc: "Refuel a vehicle while parked or seated (+60.0 fuel)." },
+        { cmd: "Right-click Vehicle (Slop Gas Can)", desc: "Refuel a vehicle while parked or seated (+100.0 fuel)." },
         { cmd: "Right-click Vehicle (Block of Iron)", desc: "Channel a 4s repair (+50 vehicle condition; works parked or mid-flight)." },
         { cmd: "Left-click in Civic", desc: "Honk the horn while driving." },
         { cmd: "Right-click Wild Dino (Bait / Feast)", desc: "Feed Michelin-Star Slop (3-4x) or The $10,000 Happy Meal (3x) to tame." }

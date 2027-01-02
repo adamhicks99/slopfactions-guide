@@ -1118,7 +1118,7 @@ window.SLOP_CODEX = {
       summary: "One deterministic /shop sell item per UTC day pays 2.0× base price with zero diminishing returns."
     },
     diminishingReturns: {
-      appliesTo: "Applies only to server /shop selling. Player [Shop] Chest Shops, Daily Contracts, Biome Discovery, Jackpots, Tank Mobs, Bounties, and Slop Drops always pay 100%.",
+      appliesTo: "Applies only to server /shop selling. Player [Shop] Chest Shops, Daily Contracts, Grand Challenges & World-Firsts, Biome Discovery, Jackpots, Tank Mobs, Bounties, and Slop Drops always pay 100%.",
       formula: "Effective Multiplier = Daily × Monthly × Yearly (UTC calendar windows)",
       daily: [
         { threshold: 0, multiplier: 1.0, label: "$0 – $500" },
@@ -1285,6 +1285,9 @@ window.SLOP_CODEX = {
         { cmd: "/bal [player]", desc: "Check your SlopCoins balance or another player's balance. Alias: /balance." },
         { cmd: "/pay <player> <amount>", desc: "Transfer SlopCoins directly to another player." },
         { cmd: "/contracts", desc: "View your 3 daily SlopCoins contracts and progress (UTC reset, zero diminishing returns). Aliases: /contract, /daily." },
+        { cmd: "/challenges", desc: "Open the 54-slot Grand Challenges & World-First Hall of Fame GUI (25 feats across 5 tracks). Aliases: /challenge, /ch, /feats." },
+        { cmd: "/challenges top", desc: "View the server-wide Grand Challenges leaderboard (completed feats, World-Firsts, and SlopCoins earned)." },
+        { cmd: "/challenges firsts", desc: "List all claimed server-wide World-First Hall of Fame records." },
         { cmd: "/bounty set <player> <amount>", desc: "Place a SlopCoins bounty ($10 min) on another player." },
         { cmd: "/bounty list", desc: "View all active player bounties." },
         { cmd: "/bounty check <player>", desc: "Check the current bounty total on a specific player." }
@@ -1313,5 +1316,83 @@ window.SLOP_CODEX = {
         { cmd: "Right-click Wild Dino (Bait / Feast)", desc: "Feed Michelin-Star Slop (3-4x) or The $10,000 Happy Meal (3x) to tame." }
       ]
     }
-  ]
+  ],
+
+  challenges: {
+    command: "/challenges",
+    aliases: ["/challenge", "/ch", "/feats"],
+    subcommands: [
+      { cmd: "/challenges", desc: "Open the 54-slot interactive Grand Challenges GUI with 5 track tabs, World-First Hall of Fame, and personal progress summary." },
+      { cmd: "/challenges top", desc: "Display the top 10 Grand Challenges leaderboard in chat." },
+      { cmd: "/challenges firsts", desc: "Display the server-wide World-First Hall of Fame list in chat." }
+    ],
+    totalChallenges: 25,
+    worldFirstHallOfFame: {
+      enabled: true,
+      broadcastServerWide: true,
+      summary: "The first player on the server to complete any Grand Challenge claims its permanent World-First Hall of Fame badge, triggers a server-wide gold broadcast, and earns a bonus SlopCoins payout (+50% on top of the base reward, zero diminishing returns)."
+    },
+    tracks: [
+      {
+        id: "APEX_HUNTER",
+        name: "Apex Hunter",
+        summary: "Tank Boss mastery across the Overworld and Nether.",
+        items: [
+          { id: "slop_slayer", name: "Slop Slayer", description: "Slay 3 Slop Titans.", target: 3, rewardCoins: 1500, worldFirstBonusCoins: 750, titleReward: null },
+          { id: "iron_breaker", name: "Iron Breaker", description: "Slay 3 Iron Behemoths.", target: 3, rewardCoins: 2500, worldFirstBonusCoins: 1250, titleReward: null },
+          { id: "nether_conqueror", name: "Nether Conqueror", description: "Slay 2 Nether Colossi.", target: 2, rewardCoins: 3500, worldFirstBonusCoins: 1750, titleReward: null },
+          { id: "titanbane_trinity", name: "Titanbane Trinity", description: "Slay all 3 distinct Tank Boss species (Slop Titan, Iron Behemoth, Nether Colossus).", target: 3, rewardCoins: 5000, worldFirstBonusCoins: 2500, titleReward: "[Titanbane]" },
+          { id: "naked_and_afraid", name: "Naked & Afraid", description: "Slay any Tank Boss while wearing 0 armor pieces.", target: 1, rewardCoins: 4000, worldFirstBonusCoins: 2000, titleReward: "[Fearless]" }
+        ]
+      },
+      {
+        id: "SKY_AND_ASPHALT",
+        name: "Sky & Asphalt",
+        summary: "High-altitude Bush Plane aviation stunts and Civic roadtrips.",
+        items: [
+          { id: "stratosphere_pilot", name: "Stratosphere Pilot", description: "Fly a Slop Bush Plane above Y = 280.", target: 280, rewardCoins: 1500, worldFirstBonusCoins: 750, titleReward: null },
+          { id: "bush_barnstormer", name: "Bush Barnstormer", description: "Fly a Bush Plane for 5,000 total blocks.", target: 5000, rewardCoins: 2500, worldFirstBonusCoins: 1250, titleReward: null },
+          { id: "skydiver_stunt", name: "Skydiver Stunt", description: "Bail out of a Bush Plane above Y = 220 and survive landing on the ground.", target: 1, rewardCoins: 3000, worldFirstBonusCoins: 1500, titleReward: "[Daredevil]" },
+          { id: "civic_roadtrip", name: "Civic Roadtrip", description: "Drive a Grey Honda Civic for 5,000 total blocks.", target: 5000, rewardCoins: 2000, worldFirstBonusCoins: 1000, titleReward: null },
+          { id: "midair_refueler", name: "Midair Refueler", description: "Refuel a Bush Plane mid-air while flying.", target: 1, rewardCoins: 1500, worldFirstBonusCoins: 750, titleReward: null }
+        ]
+      },
+      {
+        id: "HEIST_AND_SIEGE",
+        name: "Heist & Siege",
+        summary: "Faction warfare, stealth infiltration, bounties, and Wilderness Slop Drops.",
+        items: [
+          { id: "ghost_burglar", name: "Ghost Burglar", description: "Complete a Lockpick unlock on an enemy faction's door, chest, or wall.", target: 1, rewardCoins: 2500, worldFirstBonusCoins: 1250, titleReward: null },
+          { id: "thermite_breacher", name: "Thermite Breacher", description: "Melt an enemy faction's wall with Silent Thermite Paste.", target: 1, rewardCoins: 2500, worldFirstBonusCoins: 1250, titleReward: null },
+          { id: "loud_warlord", name: "Loud Warlord", description: "Plant a Siege Banner and trigger a Loud Siege.", target: 1, rewardCoins: 3000, worldFirstBonusCoins: 1500, titleReward: null },
+          { id: "bounty_hunter", name: "Bounty Hunter", description: "Claim 2 player bounties.", target: 2, rewardCoins: 2000, worldFirstBonusCoins: 1000, titleReward: null },
+          { id: "slop_drop_raider", name: "Slop Drop Raider", description: "Unlock and loot 3 Wilderness Slop Drops.", target: 3, rewardCoins: 3000, worldFirstBonusCoins: 1500, titleReward: null }
+        ]
+      },
+      {
+        id: "GRAND_EXPLORER",
+        name: "Grand Explorer",
+        summary: "World cartography, dinosaur taming, custom firearms mastery, and SlopCoins wealth.",
+        items: [
+          { id: "biome_nomad", name: "Biome Nomad", description: "Discover 15 distinct biomes.", target: 15, rewardCoins: 1500, worldFirstBonusCoins: 750, titleReward: null },
+          { id: "world_cartographer", name: "World Cartographer", description: "Discover 30 distinct biomes.", target: 30, rewardCoins: 4000, worldFirstBonusCoins: 2000, titleReward: "[Cartographer]" },
+          { id: "jurassic_park", name: "Jurassic Park", description: "Tame all 4 dinosaur species (Velociraptor, Ankylosaurus, T-Rex, Pterodactyl).", target: 4, rewardCoins: 5000, worldFirstBonusCoins: 2500, titleReward: "[Apex Tamer]" },
+          { id: "arms_dealer", name: "Arms Dealer", description: "Craft or fire all 5 custom firearms.", target: 5, rewardCoins: 3000, worldFirstBonusCoins: 1500, titleReward: null },
+          { id: "slop_mogul", name: "Slop Mogul", description: "Hold $15,000 SlopCoins at once.", target: 15000, rewardCoins: 3500, worldFirstBonusCoins: 1750, titleReward: "[Slop Mogul]" }
+        ]
+      },
+      {
+        id: "DAREDEVIL_FEATS",
+        name: "Daredevil Feats",
+        summary: "Ultimate vanilla boss kills and clutch high-stakes combat feats.",
+        items: [
+          { id: "warden_slayer", name: "Warden Slayer", description: "Slay a Warden in the Deep Dark.", target: 1, rewardCoins: 5000, worldFirstBonusCoins: 2500, titleReward: "[Deep Bane]" },
+          { id: "dragon_conqueror", name: "Dragon Conqueror", description: "Slay the Ender Dragon.", target: 1, rewardCoins: 4000, worldFirstBonusCoins: 2000, titleReward: null },
+          { id: "wither_slayer", name: "Wither Slayer", description: "Slay the Wither.", target: 1, rewardCoins: 3500, worldFirstBonusCoins: 1750, titleReward: null },
+          { id: "clutch_survivor", name: "Clutch Survivor", description: "Kill a Tank Boss or hostile player while at <= 2.0 hearts.", target: 1, rewardCoins: 3500, worldFirstBonusCoins: 1750, titleReward: "[Unkillable]" },
+          { id: "david_vs_goliath", name: "David vs Goliath", description: "Deal the killing blow to a Tank Boss using a Stone Sword or Slop Pistol.", target: 1, rewardCoins: 4000, worldFirstBonusCoins: 2000, titleReward: null }
+        ]
+      }
+    ]
+  }
 };
